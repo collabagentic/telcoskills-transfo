@@ -16,7 +16,8 @@
   "change": [
     "Sans NetworkPolicy, les pods acceptent tout trafic entrant : le défaut est ouvert.",
     "Pour les pods, une règle vise des labels et namespaces, pas des IP (éphémères) ; ipBlock sert aux IP externes au cluster.",
-    "Le « default deny » sert de base : une policy sélectionne tous les pods sans rien autoriser en entrée ; on ajoute ensuite les ouvertures."
+    "Le « default deny » sert de base : une policy sélectionne tous les pods sans rien autoriser en entrée ; on ajoute ensuite les ouvertures.",
+    "Elle ne filtre que le réseau principal des pods : les interfaces Multus ou SR-IOV demandent une MultiNetworkPolicy, ou le pare-feu."
   ],
   "reflexe": "Une IP identifie une machine.",
   "pourquoiNouveau": null,
@@ -142,8 +143,14 @@
     }
   },
   "statut": "brouillon",
-  "misAJour": "2026-11-20",
+  "misAJour": "2026-11-30",
   "historique": [
+    {
+      "date": "2026-11-30",
+      "changement": "Limite ajoutée : une NetworkPolicy ne couvre pas les interfaces secondaires (Multus, SR-IOV) où passent souvent les flux télécom.",
+      "par": "Correction sourcée",
+      "lien": null
+    },
     {
       "date": "2026-11-20",
       "changement": "Relecture sourcée : port 38412 sourcé par l'IANA, formulations trop fortes nuancées (policies additives, ipBlock), pair RAN corrigé en gNB externe, avis d'auteur étiquetés.",
@@ -201,6 +208,10 @@
     {
       "nom": "IANA : registre des ports (ng-control, 38412, SCTP)",
       "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    },
+    {
+      "nom": "MultiNetworkPolicy (k8snetworkplumbingwg) : filtrage des réseaux secondaires",
+      "url": "https://github.com/k8snetworkplumbingwg/multi-networkpolicy"
     }
   ],
   "avisAuteur": [

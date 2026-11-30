@@ -800,3 +800,9 @@ L'auteur : « on comprend pas ce que fait le site ». Trois titres prototypés, 
 - **Accueil** : « Passez au cloud natif sans repartir de zéro », puis trois temps (Dites-nous votre métier · Recevez votre chemin · Apprenez à partir de ce que vous savez) et « gratuit, sans compte ».
 - **Visite guidée** à la première visite (`VisiteGuidee`) : un projecteur glisse sur six blocs de l'accueil avec une bulle ; Passer, Échap, flèches ; ne revient plus une fois vue (`ts:visite-vue`), « Revoir la visite » la relance ; mouvement réduit respecté.
 - **Le projet en mouvement** (`AnimationProjet`, en haut de `/projet`) : les 9 phases défilent, avec les trois rôles les plus présents et le premier livrable ; pause au survol, au clic et au bouton.
+
+## 20. Exemple de l'accueil et métiers de départ (2026-11-30)
+
+- **Exemple de l'accueil** : « cordon et drain » remplace « matrice de flux → NetworkPolicy », jugé discutable par l'auteur. La fiche NetworkPolicy gagne sa limite, sourcée : elle ne filtre que le réseau principal des pods ; les interfaces Multus ou SR-IOV, où passent souvent les flux télécom, demandent une MultiNetworkPolicy ou le pare-feu.
+- **Métiers de départ** : sept activités au lieu de quatre (exploitation et supervision, ingénierie du cœur réseau, réseau IP et transport, système et virtualisation, intégration et validation, architecture et avant-vente, pilotage). « Architecte SI » et « Avant-vente » sont réunis.
+- **Profil cœur réseau** : il ne déclare plus comme acquis l'interfonctionnement 4G/5G, la voix sur IMS, les identifiants 5G ni les traces, qui entraînaient tout le cœur 5G par les prérequis ; le domaine cœur 5G pèse 2. Les fiches 4G → 5G (MME → AMF…) entrent dans son chemin (testé).

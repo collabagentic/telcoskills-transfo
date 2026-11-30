@@ -4,7 +4,7 @@ import { chargerContenu } from "@/contenu/charger";
 export const SITE = process.env.NEXT_PUBLIC_SITE ?? "https://telcoskills-transfo.vercel.app";
 
 /** Fiche montrée en exemple sur l'accueil : identifiant lu depuis content/fiches/, jamais recopiée. */
-export const FICHE_EXEMPLE = "matrice-networkpolicy";
+export const FICHE_EXEMPLE = "drain-noeud";
 
 /** Dépôt public du projet (code et contenu). */
 export const DEPOT = process.env.NEXT_PUBLIC_DEPOT ?? "collabagentic/telcoskills-transfo";
