@@ -200,7 +200,7 @@ describe("telcoskills-c2 : raison par priorité et acquis limités", () => {
     const jeux: { nom: string; reponses: Record<string, string> }[] = [
       { nom: "métier infra", reponses: { metier: "infra" } },
       { nom: "métier cœur", reponses: { metier: "coeur" } },
-      { nom: "métier SI + sécurité hors", reponses: { metier: "si", securite: "hors" } },
+      { nom: "métier architecture + sécurité hors", reponses: { metier: "architecture", securite: "hors" } },
     ];
     for (const j of jeux) {
       const p = priorites(feuillePour(j.reponses));
@@ -211,14 +211,25 @@ describe("telcoskills-c2 : raison par priorité et acquis limités", () => {
   });
 
   it("C2-C1 (même domaine) : trois priorités du même domaine restent deux à deux distinctes", () => {
-    const p = priorites(feuillePour({ metier: "si", securite: "hors" }));
+    const p = priorites(feuillePour({ metier: "architecture", securite: "hors" }));
     expect(p.length).toBe(3);
     expect(new Set(p.map((e) => e.domaine)).size).toBe(1);
     expect(new Set(p.map(texteComplet)).size).toBe(p.length);
   });
 
+  it("un ingénieur cœur réseau voit les fiches qui transposent la 4G vers la 5G (MME → AMF)", () => {
+    const etapes = feuillePour({ metier: "coeur", kubernetes: "lu", objectif: "operer" }).etapes;
+    expect(etapes.some((e) => e.fiches.includes("mme-amf"))).toBe(true);
+  });
+
+  it("chaque métier proposé donne un chemin non vide", () => {
+    for (const o of contenu.orientation.questions.find((q) => q.id === "metier")!.options) {
+      expect(feuillePour({ metier: o.id }).etapes.length, o.id).toBeGreaterThan(0);
+    }
+  });
+
   it("C2-C2 : au plus trois priorités, chacune avec une raison non vide", () => {
-    for (const reponses of [{ metier: "infra" }, { metier: "coeur" }, { metier: "si", securite: "hors" }] as Record<string, string>[]) {
+    for (const reponses of [{ metier: "infra" }, { metier: "coeur" }, { metier: "architecture", securite: "hors" }] as Record<string, string>[]) {
       const p = priorites(feuillePour(reponses));
       expect(p.length).toBeLessThanOrEqual(3);
       for (const e of p) expect(e.pourquoi.length).toBeGreaterThan(0);
