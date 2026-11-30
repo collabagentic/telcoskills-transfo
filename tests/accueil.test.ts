@@ -19,15 +19,12 @@ describe("accueil : la valeur d'abord, un seul bouton vers les questions", () =>
   const accueil = fs.readFileSync(path.join(RACINE, "src/app/page.tsx"), "utf8");
   const vue = fs.readFileSync(path.join(RACINE, "src/composants/AccueilValeur.tsx"), "utf8");
 
-  it("les paires avant / après de l'ouverture sont lues dans des fiches existantes", () => {
-    const ids = [...accueil.match(/const OUVERTURE = \[([^\]]+)\]/)![1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-    const fiches = chargerContenu().fiches;
-    expect(ids.length).toBeGreaterThanOrEqual(3);
-    for (const id of ids) {
-      const f = fiches.find((x) => x.id === id);
-      expect(f, "la fiche « " + id + " » doit exister").toBeDefined();
-      expect(f?.avant && f?.apres, "la fiche « " + id + " » doit avoir un avant et un après").toBeTruthy();
-    }
+  it("l'accroche parle d'objectif, sans paire « avant → après » ni animation en boucle (WCAG 2.2.2)", () => {
+    const css = fs.readFileSync(path.join(RACINE, "src/app/accueil.css"), "utf8");
+    expect(vue).toContain("Fixez votre objectif.");
+    expect(vue).not.toContain("av-morph");
+    expect(accueil).not.toContain("OUVERTURE");
+    expect(css, "aucune animation sans fin sur l'accueil").not.toMatch(/infinite/);
   });
 
   it("le bouton mène aux questions, et la page garde des portes vers le projet, les outils et les compétences", () => {
@@ -66,5 +63,28 @@ describe("lien du dépôt (C1-C5)", () => {
   it("il n'existe qu'une seule définition de DEPOT dans src/", () => {
     const definitions = fichiersSource(path.join(RACINE, "src")).filter((f) => fs.readFileSync(f, "utf8").includes("const DEPOT"));
     expect(definitions.map((f) => path.relative(RACINE, f).replaceAll("\\", "/"))).toEqual(["src/lib/site.ts"]);
+  });
+});
+
+describe("audit du 2026-11-30 : corrections majeures", () => {
+  it("le cockpit reprend l'objectif choisi aux questions, et la compétence visée devient facultative", () => {
+    const c = fs.readFileSync(path.join(RACINE, "src/composants/Cockpit.tsx"), "utf8");
+    expect(c).toContain('libelle("objectif")');
+    expect(c).toContain("Viser une compétence précise (facultatif)");
+    expect(c).not.toContain("Aucun objectif choisi");
+    expect(c).not.toContain('"/roadmap"');
+  });
+
+  it("le stockage refusé garde le parcours en mémoire et un message le dit", () => {
+    const s = fs.readFileSync(path.join(RACINE, "src/lib/stockage.ts"), "utf8");
+    expect(s).toContain("export function useStockageBloque");
+    expect(s).toContain("memoire = brut");
+    const layout = fs.readFileSync(path.join(RACINE, "src/app/layout.tsx"), "utf8");
+    expect(layout).toContain("<StockageBloque />");
+  });
+
+  it("sur écran étroit, les chapitres du chemin sont repliés avec la colonne (pas de décalage de la fiche)", () => {
+    const css = fs.readFileSync(path.join(RACINE, "src/composants/lecon/lecon.css"), "utf8");
+    expect(css).toContain('.lc-rail.rc[data-ferme="oui"] ol.rc-blocs');
   });
 });

@@ -814,3 +814,13 @@ L'auteur : l'accueil mélangeait deux personnes, celle qui découvre et celle qu
 - **Qui découvre** (`/`, `AccueilValeur`) : trois scènes animées au défilement. Ouverture « Vous connaissez déjà le métier. Il a changé de nom. » avec les paires avant / après lues dans six fiches ; « Vous ne repartez pas de zéro » (les 131 compétences triées pour un profil exploitation) ; « Chaque étape a une raison » (la phase du projet où sert une étape). Un seul bouton, « Trouver mon chemin ».
 - **Les questions** (`/commencer`) : une par écran, avec retour ; la dernière réponse ouvre le cockpit.
 - **Qui revient** : dès qu'il a répondu, l'accueil l'envoie sur son cockpit avant de se dessiner ; `/?voir` garde la page de valeur.
+
+## 22. Audit avant mise en production : les sept anomalies majeures (2026-11-30)
+
+Audit en quatre phases (parcours, clarté, prise en main, Go / No-Go) mené sur la production ; corrections demandées par l'auteur.
+- **Accueil** : « Fixez votre objectif. Apprenez seulement ce qui vous en sépare. » L'animation « avant → après » et la flèche qui rebondit sont retirées (WCAG 2.2.2 : rien ne bouge en boucle) ; le public est lisible (14 px) ; le bouton tient dans le premier écran d'un téléphone (563 px sur 812) et d'un portable (546 px sur 720) ; le titre ne s'affiche plus en fondu.
+- **Cockpit** : il s'ouvre sur l'objectif donné à la question 3 (« Objectif : exploiter une plateforme télécom ») et l'écart (étapes, acquises) ; la liste de compétences devient « Viser une compétence précise (facultatif) », repliée ; Imprimer, Modifier et Tout effacer passent en pied, la confirmation d'effacement dit ce qui sera perdu ; l'état vide mène à `/commencer`.
+- **Stockage refusé** : le parcours vit en mémoire le temps de l'onglet, et un message dit quoi faire (`StockageBloque`). Avant, le visiteur répondait puis tombait sur un cockpit vide.
+- **Fiches sur écran étroit** : les chapitres du chemin sont repliés avec la colonne ; décalage de mise en page 0,119 → 0,001, titre remonté de 430 à 301 px.
+- **Bases télécom** (arbitrage de l'auteur) : « Télécoms 101 », « Le réseau mobile en un schéma » et « Vocabulaire opérateur » sont acquis pour l'exploitation, le réseau IP et l'intégration (le cœur réseau les avait déjà). Chemin exploitation + objectif « exploiter » : 60 → 57 étapes, 10 → 13 acquises.
+- Restent (sévérité 2 et moins) : fusion de `/roadmap` dans `/commencer`, un seul nom « Mon chemin », bordures à 3:1, « Je l'avais » réversible, type de l'image de partage, lien « Audit » du pied, canonical, en-têtes de sécurité.

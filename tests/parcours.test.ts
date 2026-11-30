@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { chargerContenu } from "@/contenu/charger";
+import { donneesPubliques } from "@/contenu/publiques";
 import { apercuDomaines, blocsProgramme, competenceFaite, cumulerEffets, detailPriorite, etatsEtapes, fermeture, limiterAcquis, priorites, prochaineEtape, recombiner, restantPour, type CompetenceGraphe, type QuestionLite } from "@/lib/parcours";
 
 const g = (id: string, domaine: string, prerequis: string[] = [], niveau: CompetenceGraphe["niveau"] = "intermediaire", fiches: string[] = []): CompetenceGraphe => ({
@@ -259,5 +260,16 @@ describe("telcoskills-c2 : raison par priorité et acquis limités", () => {
     const prerequis = { pourquoi: "prérequis de « X »", resume: "Résumé ignoré" };
     expect(detailPriorite(prerequis)).toBe("prérequis de « X »");
     expect(detailPriorite(prerequis)).toBe(detailPriorite(prerequis));
+  });
+});
+
+describe("bases télécom (audit du 2026-11-30)", () => {
+  it("un métier télécom (exploitation, réseau IP, intégration) ne se voit pas proposer les bases télécom", () => {
+    const d = donneesPubliques();
+    for (const metier of ["exploitation", "reseau", "integration"]) {
+      const f = recombiner(d.graphe, d.questions, { metier }, d.domaines);
+      const ids = f.etapes.map((e) => e.id);
+      for (const base of ["telco-101", "tel-reseau-mobile", "tel-vocabulaire"]) expect(ids, `${metier} : ${base}`).not.toContain(base);
+    }
   });
 });

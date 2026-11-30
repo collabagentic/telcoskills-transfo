@@ -42,10 +42,10 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
   if (!repondu) {
     return (
       <div className="vide">
-        <h1 className="titre-page">Composez d'abord votre feuille de route</h1>
-        <p>Quelques questions, et le cockpit organise votre programme.</p>
-        <Link className="btn btn-principal" href="/roadmap">
-          Répondre aux questions
+        <h1 className="titre-page">Vous n'avez pas encore de chemin.</h1>
+        <p>Trois questions suffisent pour le composer : votre métier, Kubernetes, votre objectif.</p>
+        <Link className="btn btn-principal" href="/commencer">
+          Trouver mon chemin
         </Link>
       </div>
     );
@@ -55,12 +55,18 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
   const faites = feuille.etapes.filter((e) => competenceFaite(e, avancement)).length;
   const total = feuille.etapes.length;
   const pourcentage = total ? Math.round((faites / total) * 100) : 0;
-  const fichesDeLaFeuille = [...new Set(feuille.etapes.flatMap((e) => e.fiches))];
-  const fichesAcquises = fichesDeLaFeuille.filter((f) => avancement.fiches[f]?.acquis).length;
-  const fichesLues = fichesDeLaFeuille.filter((f) => avancement.fiches[f]?.lu).length;
   const objectif = parcours?.objectif && feuille.etapes.some((e) => e.id === parcours.objectif) ? parcours.objectif : null;
   const reste = objectif ? restantPour(objectif, feuille, avancement) : [];
   const nom = (d: string) => donnees.domaines[d] ?? d;
+  const libelle = (q: string) => donnees.questions.find((x) => x.id === q)?.options.find((o) => o.id === reponses[q])?.libelle ?? null;
+  const but = libelle("objectif");
+  const metier = libelle("metier");
+  const effacer = () => {
+    const n = Object.keys(reponses).length;
+    const f = Object.values(avancement.fiches).filter((x) => x.lu || x.acquis).length;
+    const detail = `${n} réponse${n > 1 ? "s" : ""}${f ? ` et la progression de ${f} fiche${f > 1 ? "s" : ""}` : ""}`;
+    if (window.confirm(`Effacer ${detail} de ce navigateur ? Cette action ne peut pas être annulée.`)) effacerParcours();
+  };
   const marque = (e: Etape) => (etats[e.id] === "faite" ? "faite" : e.id === suivante?.id ? "courant" : etats[e.id] === "disponible" ? "disponible" : "avenir");
   const LIBELLE = { faite: "acquise", courant: "à reprendre", disponible: "disponible", avenir: "à venir" } as const;
   const niveaux = NIVEAUX.map(([niveau, libelle]) => ({
@@ -74,27 +80,14 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
       <div className="lc-cockpit">
         <header className="lc-cockpit-tete">
           <div>
-            <h1 className="lc-titre lc-titre-page">{faites === 0 ? "Votre apprentissage commence ici." : suivante ? "Bon retour." : "Votre feuille de route est terminée."}</h1>
+            <p className="lc-petit-titre">Mon chemin{metier ? ` · ${metier}` : ""}</p>
+            <h1 className="lc-titre lc-titre-page">{but ? `Objectif : ${but.charAt(0).toLowerCase()}${but.slice(1)}.` : faites === 0 ? "Votre chemin est prêt." : "Bon retour."}</h1>
             <p className="lc-chapo-bas">
-              {faites} étape{faites > 1 ? "s" : ""} maîtrisée{faites > 1 ? "s" : ""} sur {total} · {fichesAcquises} fiche{fichesAcquises > 1 ? "s" : ""} acquise{fichesAcquises > 1 ? "s" : ""} sur{" "}
-              {fichesDeLaFeuille.length} ({fichesLues} lue{fichesLues > 1 ? "s" : ""})
+              {suivante ? `${total} étape${total > 1 ? "s" : ""} pour y arriver, ${feuille.acquises.length} déjà acquise${feuille.acquises.length > 1 ? "s" : ""} grâce à votre métier.` : "Toutes les étapes sont faites."}{" "}
+              {faites > 0 ? `${faites} faite${faites > 1 ? "s" : ""} sur ${total}.` : null}{" "}
+              <Link href="/commencer">Changer d'objectif</Link>
             </p>
           </div>
-          <p className="lc-outils no-print">
-            <button type="button" className="lc-lien-bouton" onClick={() => window.print()}>
-              Imprimer
-            </button>
-            <Link href="/roadmap">Modifier mes réponses</Link>
-            <button
-              type="button"
-              className="lc-lien-bouton"
-              onClick={() => {
-                if (window.confirm("Effacer vos réponses et votre progression de ce navigateur ?")) effacerParcours();
-              }}
-            >
-              Tout effacer
-            </button>
-          </p>
         </header>
 
         <div className="lc-barre-fine lc-barre-prog" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={faites} aria-label="Étapes faites">
@@ -109,6 +102,7 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
               </p>
               <p className="lc-reprise-titre">{suivante.titre}</p>
               <p className="lc-ou">Pourquoi : {suivante.pourquoi}</p>
+              {faites === 0 && suivante.fiches.length > 0 ? <p className="lc-ou">Une fiche : votre pratique, ce qui change, un cas. Environ 10 minutes, sans inscription.</p> : null}
             </div>
             <Link className="btn btn-principal" href={lienEtape(suivante)}>
               {suivante.fiches.length > 0 ? "Lire la fiche" : "Ouvrir la compétence"} →
@@ -120,18 +114,19 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
           </div>
         )}
 
-        <div className="lc-objectif">
-          <label htmlFor="objectif">Mon objectif</label>
+        <details className="lc-objectif" open={!!objectif}>
+          <summary>Viser une compétence précise (facultatif)</summary>
+          <label htmlFor="objectif">Compétence visée</label>
           <select id="objectif" className="selecteur" value={objectif ?? ""} onChange={(e) => definirObjectif(e.target.value || null)}>
-            <option value="">Aucun objectif choisi</option>
+            <option value="">Aucune</option>
             {feuille.etapes.map((e) => (
               <option key={e.id} value={e.id}>
                 {e.titre}
               </option>
             ))}
           </select>
-          <p className="lc-ou">{objectif ? (reste.length === 0 ? "Objectif atteint." : `${reste.length} étape${reste.length > 1 ? "s" : ""} restante${reste.length > 1 ? "s" : ""}.`) : "Choisissez une cible : le chemin restant s'affiche."}</p>
-        </div>
+          <p className="lc-ou">{objectif ? (reste.length === 0 ? "Compétence atteinte." : `${reste.length} étape${reste.length > 1 ? "s" : ""} pour y arriver.`) : "Choisissez une compétence : les étapes qui y mènent s'affichent."}</p>
+        </details>
 
         <div className="lc-bascule no-print" role="group" aria-label="Affichage">
           <button type="button" aria-pressed={vue === "programme"} onClick={() => setVue("programme")}>
@@ -186,6 +181,16 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
             </section>
           ))
         )}
+
+        <p className="lc-outils lc-outils-pied no-print">
+          <Link href="/commencer">Modifier mes réponses</Link>
+          <button type="button" className="lc-lien-bouton" onClick={() => window.print()}>
+            Imprimer
+          </button>
+          <button type="button" className="lc-lien-bouton lc-danger" onClick={effacer}>
+            Tout effacer
+          </button>
+        </p>
       </div>
     </div>
   );

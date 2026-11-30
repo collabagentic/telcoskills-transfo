@@ -14,7 +14,10 @@
           "raison": "métier d'exploitation",
           "effets": {
             "acquis": [
-              "niveaux-support"
+              "niveaux-support",
+              "telco-101",
+              "tel-reseau-mobile",
+              "tel-vocabulaire"
             ],
             "domaines": {
               "exploitation": 2,
@@ -50,7 +53,10 @@
           "raison": "métier du réseau",
           "effets": {
             "acquis": [
-              "reseau-ip"
+              "reseau-ip",
+              "telco-101",
+              "tel-reseau-mobile",
+              "tel-vocabulaire"
             ],
             "domaines": {
               "reseau": 2,
@@ -85,7 +91,10 @@
           "raison": "métier d'intégration",
           "effets": {
             "acquis": [
-              "tests-fonctionnels"
+              "tests-fonctionnels",
+              "telco-101",
+              "tel-reseau-mobile",
+              "tel-vocabulaire"
             ],
             "domaines": {
               "livraison": 2,

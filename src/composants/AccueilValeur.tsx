@@ -5,10 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useParcours } from "@/lib/stockage";
 
-export type Paire = { avant: string; apres: string; fiche: string };
 export type Point = { id: string; etat: "acquise" | "chemin" | "hors" };
 export type DonneesValeur = {
-  paires: Paire[];
   points: Point[];
   profil: string;
   nbAcquises: number;
@@ -37,8 +35,8 @@ function useVu<T extends HTMLElement>() {
 }
 
 /**
- * Prototype : la page de valeur pour qui découvre. Trois scènes animées au défilement, un seul bouton.
- * Qui a déjà répondu est envoyé directement sur son cockpit (sauf ?voir dans l'adresse, pour le prototype).
+ * La page de valeur pour qui découvre : la promesse, deux scènes animées au défilement (une fois, sans boucle), un seul bouton.
+ * Qui a déjà répondu est envoyé directement sur son cockpit (sauf ?voir dans l'adresse).
  */
 export function AccueilValeur({ d }: { d: DonneesValeur }) {
   const parcours = useParcours();
@@ -50,7 +48,7 @@ export function AccueilValeur({ d }: { d: DonneesValeur }) {
 
   return (
     <div className="av">
-      <Ouverture paires={d.paires} />
+      <Ouverture />
       <SceneChemin d={d} />
       <SceneRaison d={d} />
       <section className="av-fin">
@@ -69,41 +67,24 @@ export function AccueilValeur({ d }: { d: DonneesValeur }) {
   );
 }
 
-function Ouverture({ paires }: { paires: Paire[] }) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((x) => (x + 1) % paires.length), 2800);
-    return () => clearInterval(t);
-  }, [paires.length]);
-  const p = paires[i];
+function Ouverture() {
   return (
     <section className="av-ouverture">
-      <p className="ae-sur">Telco cloud · plateformes et fonctions réseau</p>
+      <p className="av-public">Telco cloud · pour les équipes qui construisent les plateformes et celles qui y embarquent leurs fonctions réseau</p>
       <h1>
-        Vous connaissez déjà le métier.{" "}
+        Fixez votre objectif.{" "}
         <br />
-        <span>Il a changé de nom.</span>
+        <span>Apprenez seulement ce qui vous en sépare.</span>
       </h1>
-      <div className="av-morph" aria-live="off">
-        <span key={"a" + i} className="av-avant">
-          {p.avant}
-        </span>
-        <span key={"f" + i} className="av-fleche" aria-hidden="true">
-          ↓
-        </span>
-        <span key={"b" + i} className="av-apres">
-          {p.apres}
-        </span>
-      </div>
       <p className="ae-sous">
-        Pour ceux qui construisent les plateformes telco cloud et ceux qui y embarquent leurs fonctions réseau. Le site part de ce que vous faites aujourd&apos;hui
-        et vous montre ce qui change, compétence par compétence.
+        Trois questions sur votre métier et ce que vous visez. Vous obtenez les compétences qui vous manquent, dans l&apos;ordre, chacune reliée à ce que vous faites
+        déjà.
       </p>
       <Link href="/commencer" className="ae-btn">
         Trouver mon chemin
       </Link>
-      <a href="#av-chemin" className="av-defiler" aria-label="Voir comment ça marche">
+      <p className="av-rassure">Gratuit · sans compte · fiches sourcées</p>
+      <a href="#av-chemin" className="av-defiler">
         Comment ça marche ↓
       </a>
     </section>
