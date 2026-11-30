@@ -7,7 +7,7 @@ import "../projet/projet.css";
 
 export const metadata: Metadata = {
   title: "Les outils",
-  description: "Les outils open source d'une pile cloud télécom, groupés par fonction, avec les rôles qui s'en servent.",
+  description: "Les outils open source d'une plateforme telco cloud, groupés par fonction, avec les rôles qui s'en servent.",
 };
 
 export default function PageOutils() {

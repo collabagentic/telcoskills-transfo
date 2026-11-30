@@ -11,7 +11,7 @@ export default function PageAPropos() {
       <p className="pastille">À propos</p>
       <h1>Un site pour dire ce qui change, pas ce qui manque.</h1>
       <p className="chapeau">
-        Les formations proposées aux professionnels du télécom qui passent au cloud natif commencent presque toutes au début. Ce site part de l'autre bout : de ce que vous savez
+        Ce site s'adresse à ceux qui construisent les plateformes telco cloud et à ceux qui y embarquent leurs fonctions réseau. Les formations qu'on leur propose commencent presque toutes au début. Ce site part de l'autre bout : de ce que vous savez
         déjà, et il dit franchement ce qui change de forme, ce qui est vraiment nouveau, et ce qu'il faut lâcher.
       </p>
 

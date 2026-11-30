@@ -2,12 +2,13 @@
 
 import { useSyncExternalStore } from "react";
 import type { Avancement, Reponses } from "./parcours";
+import { CLE_PARCOURS } from "./cle";
 
 /**
  * Stockage local : une seule clé, « ts:parcours », versionnée. Lu seulement après hydratation : le rendu serveur est l'état vide
  * (getServerSnapshot renvoie null), donc rien ne clignote.
  */
-export const CLE = "ts:parcours";
+export const CLE = CLE_PARCOURS;
 const EVENEMENT = "ts:parcours-change";
 
 export type Parcours = Avancement & {

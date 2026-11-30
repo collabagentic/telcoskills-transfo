@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--police-mono", di
 export const metadata: Metadata = {
   title: { default: "TelcoSkills · Transformation", template: "%s · TelcoSkills" },
   metadataBase: new URL(SITE),
-  description: "Vous connaissez déjà le télécom : ce qui reste, ce qui change et ce qu'il faut apprendre pour passer au cloud natif. Une feuille de route sans compte, des fiches sourcées.",
+  description: "Pour ceux qui construisent les plateformes telco cloud et ceux qui y embarquent leurs fonctions réseau : ce qui reste, ce qui change, ce qu'il faut apprendre. Un chemin sans compte, des fiches sourcées.",
   openGraph: { siteName: "TelcoSkills", locale: "fr_FR", type: "website" },
   // Pas d'indexation tant que l'auteur n'a pas dit « on ouvre » (BACKLOG.md E0-4, lot 8).
   robots: { index: false, follow: false },
