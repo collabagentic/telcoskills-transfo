@@ -2744,3 +2744,15 @@ a.barre-fleche:hover {
     width: 100%;
   }
 }
+
+/* Stockage local refusé par le navigateur : le dire, et dire quoi faire. */
+.stockage-bloque {
+  margin: var(--e-4) 0 0;
+  padding: var(--e-3) var(--e-4);
+  border: 1px solid var(--filet-fort);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-m);
+  background: var(--surface-1);
+  font-size: var(--t-s);
+  line-height: 1.5;
+}

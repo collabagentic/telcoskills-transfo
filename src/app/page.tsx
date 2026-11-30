@@ -5,8 +5,6 @@ import { donneesPubliques } from "@/contenu/publiques";
 import { recombiner, type Reponses } from "@/lib/parcours";
 import { CLE_PARCOURS } from "@/lib/cle";
 
-/** Fiches dont la paire avant / après défile à l'ouverture (libellés lus dans les fiches, jamais recopiés). */
-const OUVERTURE = ["matrice-networkpolicy", "drain-noeud", "changement-pr", "actif-passif-replicas", "journaux-conteneurs", "boitier-nf"];
 /** Profil d'illustration de la scène « vous ne repartez pas de zéro ». */
 const PROFIL: Reponses = { metier: "exploitation" };
 
@@ -16,14 +14,10 @@ const PROFIL: Reponses = { metier: "exploitation" };
  */
 const RETOUR = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(CLE_PARCOURS)})||"null");if(p&&p.reponses&&Object.keys(p.reponses).length&&location.search.indexOf("voir")<0)location.replace("/cockpit")}catch(e){}`;
 
-/** Accueil : la valeur du site en trois scènes, un seul bouton vers les questions. */
+/** Accueil : la promesse (un objectif, seulement ce qui manque), deux scènes qui l'expliquent, un seul bouton vers les questions. */
 export default function Accueil() {
   const c = chargerContenu();
   const pub = donneesPubliques();
-  const paires = OUVERTURE.map((id) => c.fiches.find((f) => f.id === id))
-    .filter((f) => !!f && f.avant && f.apres)
-    .map((f) => ({ avant: f!.avant!, apres: f!.apres!, fiche: f!.id }));
-
   const feuille = recombiner(pub.graphe, pub.questions, PROFIL, pub.domaines);
   const acquises = new Set(feuille.acquises);
   const chemin = new Set(feuille.etapes.map((e) => e.id));
@@ -35,7 +29,6 @@ export default function Accueil() {
   const avecPhase = feuille.etapes.find((e) => /phase \d+/.test(e.pourquoi));
   const metier = pub.questions.find((q) => q.id === "metier")?.options.find((o) => o.id === PROFIL.metier)?.libelle ?? "";
   const d: DonneesValeur = {
-    paires,
     points,
     profil: `« ${metier} »`,
     nbAcquises: acquises.size,

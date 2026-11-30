@@ -5,6 +5,7 @@ import { BarreNavigation, type Entree } from "@/composants/BarreNavigation";
 import { chargerContenu } from "@/contenu/charger";
 import { titreFiche } from "@/contenu/lecture";
 import { PiedDePage } from "@/composants/PiedDePage";
+import { StockageBloque } from "@/composants/StockageBloque";
 import { SITE } from "@/lib/site";
 
 const geist = Geist({ subsets: ["latin"], variable: "--police-texte", display: "swap" });
@@ -41,7 +42,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="scene">
           <div className="page">
             <BarreNavigation entrees={entreesRecherche()} />
-            <main id="contenu">{children}</main>
+            <main id="contenu">
+              <StockageBloque />
+              {children}
+            </main>
             <PiedDePage />
           </div>
         </div>

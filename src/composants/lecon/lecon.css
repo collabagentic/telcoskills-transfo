@@ -681,6 +681,7 @@ a.lc-rail-ligne:focus-visible {
     display: none;
   }
   .lc-rail[data-ferme="oui"] ol,
+  .lc-rail.rc[data-ferme="oui"] ol.rc-blocs,
   .lc-rail[data-ferme="oui"] .rc-pos,
   .lc-rail[data-ferme="oui"] .rc-tout,
   .lc-rail[data-ferme="oui"] .rc-note {
@@ -867,4 +868,43 @@ a.lc-rail-ligne:focus-visible {
 .rc-bloc li[data-etat="faite"] a {
   text-decoration: line-through;
   text-decoration-color: var(--filet-fort);
+}
+
+/* Cockpit : outils en pied, compétence visée repliée (audit du 2026-11-30). */
+.lc-outils-pied {
+  margin-top: var(--e-12);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--filet);
+  gap: var(--e-6);
+}
+.lc-outils-pied a,
+.lc-outils-pied button {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+.lc-outils-pied .lc-danger {
+  margin-left: auto;
+}
+.lc-objectif summary {
+  cursor: pointer;
+  color: var(--encre-2);
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  flex-basis: 100%;
+}
+.lc-objectif[open] summary {
+  color: var(--encre);
+}
+details.lc-objectif {
+  display: block;
+}
+details.lc-objectif > label {
+  margin-right: var(--e-2);
+}
+.lc-chapo-bas a {
+  color: var(--accent-texte);
+  text-underline-offset: 3px;
+  white-space: nowrap;
 }

@@ -50,11 +50,20 @@ export function analyserParcours(brut: string | null): Parcours | null {
 let dernierBrut: string | null | undefined;
 let dernier: Parcours | null = null;
 
+/**
+ * Si le navigateur refuse le stockage local (données de site bloquées), le parcours vit en mémoire le temps de l'onglet,
+ * et un message le dit (`useStockageBloque`) : sans cela, le visiteur répondait aux questions puis tombait sur un cockpit vide.
+ */
+let bloque = false;
+let memoire: string | null = null;
+
 function lireBrut(): string | null {
+  if (bloque) return memoire;
   try {
     return window.localStorage.getItem(CLE);
   } catch {
-    return null;
+    bloque = true;
+    return memoire;
   }
 }
 
@@ -76,16 +85,30 @@ function abonner(rappel: () => void): () => void {
   };
 }
 
+/** Vrai quand le stockage local est refusé : le parcours ne survivra pas à la fermeture de l'onglet. */
+export function useStockageBloque(): boolean {
+  return useSyncExternalStore(
+    abonner,
+    () => bloque,
+    () => false,
+  );
+}
+
 /** Le parcours enregistré, ou null (toujours null au rendu serveur et au premier rendu client). */
 export function useParcours(): Parcours | null {
   return useSyncExternalStore(abonner, instantane, () => null);
 }
 
 function ecrire(p: Parcours): void {
-  try {
-    window.localStorage.setItem(CLE, JSON.stringify(p));
-  } catch {
-    /* stockage indisponible (navigation privée) : le parcours ne sera pas conservé */
+  const brut = JSON.stringify(p);
+  memoire = brut;
+  if (!bloque) {
+    try {
+      window.localStorage.setItem(CLE, brut);
+    } catch {
+      /* stockage refusé : le parcours reste en mémoire pour cet onglet, et un message le dit */
+      bloque = true;
+    }
   }
   window.dispatchEvent(new Event(EVENEMENT));
 }
@@ -95,6 +118,7 @@ function courant(): Parcours {
 }
 
 export function effacerParcours(): void {
+  memoire = null;
   try {
     window.localStorage.removeItem(CLE);
   } catch {
