@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AnimationProjet } from "@/composants/AnimationProjet";
 import { ProjetVue } from "@/composants/ProjetVue";
 import { chargerContenu } from "@/contenu/charger";
 import "./projet.css";
@@ -19,11 +20,21 @@ export default function PageProjet() {
     c.competences.filter((x) => citees.has(x.id)).map((x) => [x.id, { titre: x.titre, fiche: premiereFiche.get(x.id) }]),
   );
 
+  const libelle = new Map(p.roles.map((r) => [r.id, r.libelle]));
+  // Pour l'animation : les trois rôles les plus présents dans chaque phase et son premier livrable.
+  const phasesAnimees = p.phases.map((ph) => {
+    const n = new Map<string, number>();
+    for (const a of ph.activites) for (const r of a.roles) n.set(r, (n.get(r) ?? 0) + 1);
+    const roles = [...n.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([r]) => libelle.get(r) ?? r);
+    return { id: ph.id, titre: ph.titre, objectif: ph.objectif, livrable: ph.livrables[0], roles };
+  });
+
   return (
     <article className="projet lecture">
       <p className="sur-titre">Le projet</p>
       <h1>{p.titre}</h1>
       <p className="projet-chapeau">{p.resume}</p>
+      <AnimationProjet phases={phasesAnimees} />
       <p className="projet-hypotheses">
         <strong>Hypothèses.</strong> {p.contexte}
       </p>

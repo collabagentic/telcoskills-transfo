@@ -308,3 +308,233 @@
 .outil-liens a:hover {
   color: var(--encre);
 }
+
+/* ---------- Animation du projet ---------- */
+.ap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--r-l);
+  background: var(--surface-1);
+  padding: var(--e-4) var(--e-6) var(--e-6);
+}
+
+.ap-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--e-4);
+}
+
+.ap-ou,
+.ap-sur {
+  font-family: var(--police-mono), monospace;
+  font-size: var(--t-xs);
+  color: var(--encre-3);
+  margin: 0;
+}
+
+.ap-lecture {
+  font: inherit;
+  font-size: var(--t-xs);
+  color: var(--encre-2);
+  background: none;
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--r-pilule);
+  padding: 2px var(--e-3);
+  cursor: pointer;
+}
+
+.ap-piste {
+  position: relative;
+  margin: 0 0 var(--e-6);
+}
+
+.ap-rail {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 2px;
+  background: var(--filet);
+  translate: 0 -50%;
+}
+
+.ap-rempli {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 600ms var(--courbe);
+}
+
+.ap-noeuds {
+  position: relative;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+}
+
+.ap-noeuds button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--filet-fort);
+  background: var(--surface-1);
+  color: var(--encre-3);
+  font-family: var(--police-mono), monospace;
+  font-size: var(--t-xs);
+  cursor: pointer;
+  transition: transform var(--d-base) var(--courbe), background var(--d-base), border-color var(--d-base), color var(--d-base);
+}
+
+.ap-noeuds button[data-etat="passee"] {
+  border-color: var(--accent);
+  color: var(--accent-texte);
+}
+
+.ap-noeuds button[data-etat="active"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-encre);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px var(--accent-lueur);
+}
+
+.ap-scene > * {
+  animation: ap-entree 500ms var(--courbe) both;
+}
+
+.ap-titre {
+  margin: 0 0 var(--e-1);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.ap-objectif {
+  margin: 0 0 var(--e-4);
+  color: var(--encre-2);
+  line-height: 1.5;
+  animation-delay: 60ms;
+}
+
+.ap-colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--e-4);
+  animation: none !important;
+}
+
+.ap-roles {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1);
+  margin: var(--e-2) 0 0;
+  padding: 0;
+}
+
+.ap-roles li,
+.ap-livrable {
+  animation: ap-entree 420ms var(--courbe) both;
+}
+
+.ap-roles li {
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--r-pilule);
+  padding: 2px var(--e-3);
+  font-size: var(--t-s);
+}
+
+.ap-livrable {
+  display: flex;
+  gap: var(--e-2);
+  align-items: baseline;
+  margin: var(--e-2) 0 0;
+  font-weight: 600;
+}
+
+.ap-livrable span {
+  color: var(--accent-texte);
+}
+
+.ap-lien {
+  display: inline-block;
+  margin-top: var(--e-4);
+  font-size: var(--t-s);
+  color: var(--accent-texte);
+  text-underline-offset: 3px;
+  animation-delay: 500ms;
+}
+
+.ap-minuteur {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: ap-minuteur 3400ms linear both;
+  opacity: 0.6;
+}
+
+@keyframes ap-entree {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ap-minuteur {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-scene > *,
+  .ap-roles li,
+  .ap-livrable,
+  .ap-minuteur {
+    animation: none;
+  }
+  .ap-rempli,
+  .ap-noeuds button {
+    transition: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .ap {
+    padding: var(--e-3) var(--e-4) var(--e-4);
+  }
+  .ap-noeuds button {
+    width: 22px;
+    height: 22px;
+    font-size: 0.6875rem;
+  }
+  .ap-noeuds button[data-etat="active"] {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px var(--accent-lueur);
+  }
+  .ap-titre {
+    font-size: var(--t-l);
+  }
+}
+
+/* L'animation se détache du titre et des hypothèses. */
+.projet .ap {
+  margin: var(--e-6) 0;
+}
