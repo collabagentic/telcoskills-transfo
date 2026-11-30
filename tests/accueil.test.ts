@@ -27,7 +27,7 @@ describe("fiche d'exemple de l'accueil", () => {
 
 describe("accueil : la discussion d'abord, puis les trois portes", () => {
   it("la discussion précède les portes, qui mènent au projet, aux outils et aux compétences", () => {
-    const page = fs.readFileSync(path.join(RACINE, "src/app/page.tsx"), "utf8");
+    const page = fs.readFileSync(path.join(RACINE, "src/composants/SuiteAccueil.tsx"), "utf8");
     const discussion = page.indexOf("<ConversationAccueil");
     const portes = page.indexOf("pa-explorer");
     expect(discussion, "la discussion doit être sur l'accueil").toBeGreaterThanOrEqual(0);

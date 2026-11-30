@@ -793,3 +793,10 @@ Inspiré du « step by step » de GOV.UK, retenu après deux prototypes (colonne
 - « Étape 26 sur 62 » et une barre ; trois chapitres dans l'ordre du chemin (Les fondamentaux, Le cœur du métier, Pour aller loin), numérotation continue, seul le chapitre en cours est déplié, « Tout montrer » déplie le reste ; étapes faites barrées (`src/composants/lecon/RailChemin.tsx`, calcul dans `chemin.ts`).
 - Sans réponse, ou si la fiche n'est pas dans le chemin : le menu du domaine, avec une ligne qui le dit (et invite aux trois questions).
 - Constat à traiter dans le questionnaire : pour « ingénieur cœur réseau », les fiches de transposition 4G → 5G (MME → AMF…) sont hors du chemin, faute de poids sur le domaine cœur 5G.
+
+## 19. Dire ce que fait le site, visite guidée, projet en mouvement (décision de l'auteur, 2026-11-30)
+
+L'auteur : « on comprend pas ce que fait le site ». Trois titres prototypés, retenu **B** :
+- **Accueil** : « Passez au cloud natif sans repartir de zéro », puis trois temps (Dites-nous votre métier · Recevez votre chemin · Apprenez à partir de ce que vous savez) et « gratuit, sans compte ».
+- **Visite guidée** à la première visite (`VisiteGuidee`) : un projecteur glisse sur six blocs de l'accueil avec une bulle ; Passer, Échap, flèches ; ne revient plus une fois vue (`ts:visite-vue`), « Revoir la visite » la relance ; mouvement réduit respecté.
+- **Le projet en mouvement** (`AnimationProjet`, en haut de `/projet`) : les 9 phases défilent, avec les trois rôles les plus présents et le premier livrable ; pause au survol, au clic et au bouton.
