@@ -178,12 +178,41 @@
   animation: ae-entree 700ms var(--courbe) both;
 }
 
-.av-chiffre {
+.av-ouverture h1 span {
+  color: var(--encre-3);
+}
+
+.av-morph {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-1);
+  min-height: 6.5rem;
+  margin: 0 0 var(--e-4);
+  font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.av-avant {
+  color: var(--encre-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  animation: av-tombe 2800ms var(--courbe) both;
+}
+
+.av-fleche {
   color: var(--accent-texte);
+  font-size: var(--t-m);
+  animation: av-monte 2800ms var(--courbe) both;
+}
+
+.av-apres {
+  color: var(--accent-texte);
+  animation: av-monte 2800ms var(--courbe) both;
 }
 
 .av-ouverture .ae-sous {
-  margin-bottom: var(--e-8);
+  margin-bottom: var(--e-6);
 }
 
 .av-defiler {
@@ -423,7 +452,36 @@
   text-underline-offset: 3px;
 }
 
+@keyframes av-tombe {
+  0% {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+  12%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 
+@keyframes av-monte {
+  0%,
+  18% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  32%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 
 @keyframes av-flotte {
   0%,
@@ -437,6 +495,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .av-ouverture h1,
+  .av-avant,
+  .av-apres,
+  .av-fleche,
   .av-defiler {
     animation: none;
   }

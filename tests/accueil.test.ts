@@ -19,12 +19,15 @@ describe("accueil : la valeur d'abord, un seul bouton vers les questions", () =>
   const accueil = fs.readFileSync(path.join(RACINE, "src/app/page.tsx"), "utf8");
   const vue = fs.readFileSync(path.join(RACINE, "src/composants/AccueilValeur.tsx"), "utf8");
 
-  it("l'accroche donne l'écart calculé pour un profil (métier et objectif), sans paire « avant → après » qui ferait croire à un remplacement", () => {
-    expect(accueil).toMatch(/const PROFIL: Reponses = \{ metier: "[a-z-]+", objectif: "[a-z-]+" \}/);
-    expect(vue).toContain("{d.nbChemin} compétences");
-    expect(vue).toContain("pas {d.points.length}");
-    expect(vue).not.toContain("av-morph");
-    expect(accueil).not.toContain("OUVERTURE");
+  it("les paires avant / après de l'ouverture sont lues dans des fiches existantes", () => {
+    const ids = [...accueil.match(/const OUVERTURE = \[([^\]]+)\]/)![1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    const fiches = chargerContenu().fiches;
+    expect(ids.length).toBeGreaterThanOrEqual(3);
+    for (const id of ids) {
+      const f = fiches.find((x) => x.id === id);
+      expect(f, "la fiche « " + id + " » doit exister").toBeDefined();
+      expect(f?.avant && f?.apres, "la fiche « " + id + " » doit avoir un avant et un après").toBeTruthy();
+    }
   });
 
   it("le bouton mène aux questions, et la page garde des portes vers le projet, les outils et les compétences", () => {
