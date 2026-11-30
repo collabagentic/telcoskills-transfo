@@ -806,3 +806,11 @@ L'auteur : « on comprend pas ce que fait le site ». Trois titres prototypés, 
 - **Exemple de l'accueil** : « cordon et drain » remplace « matrice de flux → NetworkPolicy », jugé discutable par l'auteur. La fiche NetworkPolicy gagne sa limite, sourcée : elle ne filtre que le réseau principal des pods ; les interfaces Multus ou SR-IOV, où passent souvent les flux télécom, demandent une MultiNetworkPolicy ou le pare-feu.
 - **Métiers de départ** : sept activités au lieu de quatre (exploitation et supervision, ingénierie du cœur réseau, réseau IP et transport, système et virtualisation, intégration et validation, architecture et avant-vente, pilotage). « Architecte SI » et « Avant-vente » sont réunis.
 - **Profil cœur réseau** : il ne déclare plus comme acquis l'interfonctionnement 4G/5G, la voix sur IMS, les identifiants 5G ni les traces, qui entraînaient tout le cœur 5G par les prérequis ; le domaine cœur 5G pèse 2. Les fiches 4G → 5G (MME → AMF…) entrent dans son chemin (testé).
+
+## 21. Accueil : une page de valeur, puis le cockpit (décision de l'auteur, 2026-11-30)
+
+L'auteur : l'accueil mélangeait deux personnes, celle qui découvre et celle qui suit déjà son chemin. Inspiré des sites d'apprentissage sans rien à vendre (MDN, The Odin Project, GOV.UK) ; deux prototypes, retenu le second. Remplace l'accueil du §19 (trois temps, discussion, visite guidée).
+- **Public dit à l'écran** : ceux qui construisent les plateformes telco cloud et ceux qui y embarquent leurs fonctions réseau, pas « tout le télécom ». Repris dans la description du site, l'image de partage, « À propos » et la page des outils.
+- **Qui découvre** (`/`, `AccueilValeur`) : trois scènes animées au défilement. Ouverture « Vous connaissez déjà le métier. Il a changé de nom. » avec les paires avant / après lues dans six fiches ; « Vous ne repartez pas de zéro » (les 131 compétences triées pour un profil exploitation) ; « Chaque étape a une raison » (la phase du projet où sert une étape). Un seul bouton, « Trouver mon chemin ».
+- **Les questions** (`/commencer`) : une par écran, avec retour ; la dernière réponse ouvre le cockpit.
+- **Qui revient** : dès qu'il a répondu, l'accueil l'envoie sur son cockpit avant de se dessiner ; `/?voir` garde la page de valeur.

@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { chargerContenu } from "@/contenu/charger";
-import { FICHE_EXEMPLE } from "@/lib/site";
 
 const RACINE = path.join(import.meta.dirname, "..");
 
@@ -16,23 +15,34 @@ function fichiersSource(dossier: string): string[] {
   return resultat;
 }
 
-describe("fiche d'exemple de l'accueil", () => {
-  it("FICHE_EXEMPLE pointe une fiche existante, une transposition avec un réflexe", () => {
-    const fiche = chargerContenu().fiches.find((f) => f.id === FICHE_EXEMPLE);
-    expect(fiche, "la fiche « " + FICHE_EXEMPLE + " » doit exister dans content/fiches").toBeDefined();
-    expect(fiche?.genre, "la fiche d'exemple doit être une transposition").toBe("transposition");
-    expect(fiche?.reflexe, "la fiche d'exemple doit avoir un réflexe à lâcher").toBeTruthy();
-  });
-});
+describe("accueil : la valeur d'abord, un seul bouton vers les questions", () => {
+  const accueil = fs.readFileSync(path.join(RACINE, "src/app/page.tsx"), "utf8");
+  const vue = fs.readFileSync(path.join(RACINE, "src/composants/AccueilValeur.tsx"), "utf8");
 
-describe("accueil : la discussion d'abord, puis les trois portes", () => {
-  it("la discussion précède les portes, qui mènent au projet, aux outils et aux compétences", () => {
-    const page = fs.readFileSync(path.join(RACINE, "src/composants/SuiteAccueil.tsx"), "utf8");
-    const discussion = page.indexOf("<ConversationAccueil");
-    const portes = page.indexOf("pa-explorer");
-    expect(discussion, "la discussion doit être sur l'accueil").toBeGreaterThanOrEqual(0);
-    expect(discussion, "la discussion précède les portes").toBeLessThan(portes);
-    for (const href of ['href="/projet"', 'href="/outils"', 'href="/competences"']) expect(page).toContain(href);
+  it("les paires avant / après de l'ouverture sont lues dans des fiches existantes", () => {
+    const ids = [...accueil.match(/const OUVERTURE = \[([^\]]+)\]/)![1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    const fiches = chargerContenu().fiches;
+    expect(ids.length).toBeGreaterThanOrEqual(3);
+    for (const id of ids) {
+      const f = fiches.find((x) => x.id === id);
+      expect(f, "la fiche « " + id + " » doit exister").toBeDefined();
+      expect(f?.avant && f?.apres, "la fiche « " + id + " » doit avoir un avant et un après").toBeTruthy();
+    }
+  });
+
+  it("le bouton mène aux questions, et la page garde des portes vers le projet, les outils et les compétences", () => {
+    expect(vue).toContain('href="/commencer"');
+    for (const href of ['href="/projet"', 'href="/outils"', 'href="/competences"']) expect(vue).toContain(href);
+  });
+
+  it("qui a déjà répondu part sur son cockpit, sauf avec « ?voir »", () => {
+    expect(accueil).toContain('location.replace("/cockpit")');
+    expect(accueil).toContain("voir");
+  });
+
+  it("la dernière question ouvre le cockpit", () => {
+    const q = fs.readFileSync(path.join(RACINE, "src/composants/Commencer.tsx"), "utf8");
+    expect(q).toContain('router.push("/cockpit")');
   });
 });
 

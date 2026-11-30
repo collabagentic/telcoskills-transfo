@@ -1,37 +1,52 @@
 import "./accueil.css";
-import { SuiteAccueil } from "@/composants/SuiteAccueil";
-import { VisiteGuidee } from "@/composants/VisiteGuidee";
+import { AccueilValeur, type DonneesValeur, type Point } from "@/composants/AccueilValeur";
 import { chargerContenu } from "@/contenu/charger";
+import { donneesPubliques } from "@/contenu/publiques";
+import { recombiner, type Reponses } from "@/lib/parcours";
+import { CLE_PARCOURS } from "@/lib/cle";
 
-/** Accueil : ce que fait le site en trois temps, la discussion qui donne un premier pas, trois portes, un exemple ; visite guidée à la première visite. */
+/** Fiches dont la paire avant / après défile à l'ouverture (libellés lus dans les fiches, jamais recopiés). */
+const OUVERTURE = ["matrice-networkpolicy", "drain-noeud", "changement-pr", "actif-passif-replicas", "journaux-conteneurs", "boitier-nf"];
+/** Profil d'illustration de la scène « vous ne repartez pas de zéro ». */
+const PROFIL: Reponses = { metier: "exploitation" };
+
+/**
+ * Qui a déjà répondu part tout de suite sur son cockpit, avant même que la page se dessine (pas de flash).
+ * « ?voir » dans l'adresse garde la page de valeur.
+ */
+const RETOUR = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(CLE_PARCOURS)})||"null");if(p&&p.reponses&&Object.keys(p.reponses).length&&location.search.indexOf("voir")<0)location.replace("/cockpit")}catch(e){}`;
+
+/** Accueil : la valeur du site en trois scènes, un seul bouton vers les questions. */
 export default function Accueil() {
   const c = chargerContenu();
+  const pub = donneesPubliques();
+  const paires = OUVERTURE.map((id) => c.fiches.find((f) => f.id === id))
+    .filter((f) => !!f && f.avant && f.apres)
+    .map((f) => ({ avant: f!.avant!, apres: f!.apres!, fiche: f!.id }));
+
+  const feuille = recombiner(pub.graphe, pub.questions, PROFIL, pub.domaines);
+  const acquises = new Set(feuille.acquises);
+  const chemin = new Set(feuille.etapes.map((e) => e.id));
+  const ordre = c.domaines.map((d) => d.id);
+  const points: Point[] = [...pub.graphe]
+    .sort((a, b) => ordre.indexOf(a.domaine) - ordre.indexOf(b.domaine))
+    .map((g) => ({ id: g.id, etat: acquises.has(g.id) ? "acquise" : chemin.has(g.id) ? "chemin" : "hors" }));
+
+  const avecPhase = feuille.etapes.find((e) => /phase \d+/.test(e.pourquoi));
+  const metier = pub.questions.find((q) => q.id === "metier")?.options.find((o) => o.id === PROFIL.metier)?.libelle ?? "";
+  const d: DonneesValeur = {
+    paires,
+    points,
+    profil: `« ${metier} »`,
+    nbAcquises: acquises.size,
+    nbChemin: chemin.size,
+    phases: c.projet.phases.map((p) => p.titre),
+    etape: avecPhase ? { titre: avecPhase.titre, pourquoi: avecPhase.pourquoi, phase: Number(/phase (\d+)/.exec(avecPhase.pourquoi)![1]) } : null,
+  };
   return (
-    <div className="pa">
-      <section className="pa-tete pa-tete-large">
-        <p className="pa-sur">Du télécom au cloud natif</p>
-        <h1>Passez au cloud natif sans repartir de zéro.</h1>
-        <ol className="pv-temps">
-          <li>
-            <b>Dites-nous votre métier</b>
-            <span>Trois questions, sans compte. Rien ne quitte votre navigateur.</span>
-          </li>
-          <li>
-            <b>Recevez votre chemin</b>
-            <span>Les compétences à apprendre, dans l&apos;ordre, avec la raison de chacune.</span>
-          </li>
-          <li>
-            <b>Apprenez à partir de ce que vous savez</b>
-            <span>Chaque fiche part de votre pratique, montre ce qui change, puis vous met à l&apos;épreuve.</span>
-          </li>
-        </ol>
-        <p className="pa-chiffres">
-          {c.competences.length} compétences · {c.fiches.length} fiches sourcées · un projet type en {c.projet.phases.length} phases · {c.outils.outils.length} outils open
-          source · gratuit, sans compte
-        </p>
-      </section>
-      <SuiteAccueil />
-      <VisiteGuidee />
-    </div>
+    <>
+      <script dangerouslySetInnerHTML={{ __html: RETOUR }} />
+      <AccueilValeur d={d} />
+    </>
   );
 }
