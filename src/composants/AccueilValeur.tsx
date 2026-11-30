@@ -5,14 +5,17 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useParcours } from "@/lib/stockage";
 
-export type Paire = { avant: string; apres: string; fiche: string };
 export type Point = { id: string; etat: "acquise" | "chemin" | "hors" };
 export type DonneesValeur = {
-  paires: Paire[];
   points: Point[];
+  /** Métier du profil d'illustration, entre guillemets. */
   profil: string;
+  /** Objectif du profil d'illustration, en minuscule (« exploiter une plateforme télécom »). */
+  objectif: string;
   nbAcquises: number;
   nbChemin: number;
+  /** Compétences ni acquises ni dans le chemin : elles ne servent pas l'objectif. */
+  nbHors: number;
   phases: string[];
   etape: { titre: string; pourquoi: string; phase: number } | null;
 };
@@ -37,8 +40,8 @@ function useVu<T extends HTMLElement>() {
 }
 
 /**
- * Prototype : la page de valeur pour qui découvre. Trois scènes animées au défilement, un seul bouton.
- * Qui a déjà répondu est envoyé directement sur son cockpit (sauf ?voir dans l'adresse, pour le prototype).
+ * La page de valeur pour qui découvre : l'écart chiffré, deux scènes animées au défilement, un seul bouton.
+ * Qui a déjà répondu est envoyé directement sur son cockpit (sauf ?voir dans l'adresse).
  */
 export function AccueilValeur({ d }: { d: DonneesValeur }) {
   const parcours = useParcours();
@@ -50,7 +53,7 @@ export function AccueilValeur({ d }: { d: DonneesValeur }) {
 
   return (
     <div className="av">
-      <Ouverture paires={d.paires} />
+      <Ouverture d={d} />
       <SceneChemin d={d} />
       <SceneRaison d={d} />
       <section className="av-fin">
@@ -69,36 +72,18 @@ export function AccueilValeur({ d }: { d: DonneesValeur }) {
   );
 }
 
-function Ouverture({ paires }: { paires: Paire[] }) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((x) => (x + 1) % paires.length), 2800);
-    return () => clearInterval(t);
-  }, [paires.length]);
-  const p = paires[i];
+function Ouverture({ d }: { d: DonneesValeur }) {
   return (
     <section className="av-ouverture">
       <p className="ae-sur">Telco cloud · plateformes et fonctions réseau</p>
       <h1>
-        Vous connaissez déjà le métier.{" "}
+        <span className="av-chiffre">{d.nbChemin} compétences</span> à apprendre,{" "}
         <br />
-        <span>Il a changé de nom.</span>
+        pas {d.points.length}.
       </h1>
-      <div className="av-morph" aria-live="off">
-        <span key={"a" + i} className="av-avant">
-          {p.avant}
-        </span>
-        <span key={"f" + i} className="av-fleche" aria-hidden="true">
-          ↓
-        </span>
-        <span key={"b" + i} className="av-apres">
-          {p.apres}
-        </span>
-      </div>
       <p className="ae-sous">
-        Pour ceux qui construisent les plateformes telco cloud et ceux qui y embarquent leurs fonctions réseau. Le site part de ce que vous faites aujourd&apos;hui
-        et vous montre ce qui change, compétence par compétence.
+        C&apos;est l&apos;écart pour un profil {d.profil} qui veut {d.objectif} : son métier lui en a déjà appris {d.nbAcquises}, les {d.nbHors} autres ne
+        servent pas son objectif. Le site calcule cet écart pour vous et l&apos;ordonne.
       </p>
       <Link href="/commencer" className="ae-btn">
         Trouver mon chemin
@@ -117,8 +102,8 @@ function SceneChemin({ d }: { d: DonneesValeur }) {
       <p className="av-num">1</p>
       <h2>Vous ne repartez pas de zéro.</h2>
       <p className="av-texte">
-        Le référentiel compte {d.points.length} compétences. Pour un profil {d.profil}, {d.nbAcquises} sont déjà acquises et {d.nbChemin} restent à apprendre, dans
-        l&apos;ordre.
+        Le référentiel compte {d.points.length} compétences. Pour ce profil, {d.nbAcquises} sont déjà acquises, {d.nbHors} ne servent pas l&apos;objectif, et{" "}
+        {d.nbChemin} restent à apprendre, dans l&apos;ordre.
       </p>
       <div className="av-points" aria-hidden="true">
         {d.points.map((p, k) => (
@@ -128,7 +113,7 @@ function SceneChemin({ d }: { d: DonneesValeur }) {
       <p className="av-legende">
         <span data-etat="acquise">déjà acquises</span>
         <span data-etat="chemin">votre chemin</span>
-        <span data-etat="hors">hors de votre métier</span>
+        <span data-etat="hors">hors de l&apos;objectif</span>
       </p>
     </section>
   );
