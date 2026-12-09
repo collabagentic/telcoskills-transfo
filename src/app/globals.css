@@ -1053,6 +1053,137 @@ details summary {
 .etape-estompee {
   opacity: 0.5;
 }
+/* Vues Arbre et Métro du cockpit (reprises de la v4, 2026-12-09) */
+.vue-arbre,
+.vue-metro {
+  height: 40rem;
+}
+.vue-arbre .etape {
+  padding: var(--e-2) var(--e-3);
+}
+.vue-arbre .etape-titre {
+  -webkit-line-clamp: 2;
+}
+.carte .arete-tronc .react-flow__edge-path {
+  stroke: var(--encre);
+  stroke-width: 4;
+}
+.carte .arete-branche .react-flow__edge-path {
+  stroke: var(--encre-3);
+  stroke-dasharray: 6 4;
+}
+.vue-entete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--e-2);
+  text-align: center;
+  border: 2px solid var(--encre);
+  border-radius: var(--r-m);
+  background: var(--accent-surface-1);
+  color: var(--encre);
+}
+.vue-entete b {
+  font-size: var(--t-s);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.vue-entete span {
+  font-size: var(--t-xs);
+  color: var(--encre-2);
+}
+.ligne-0 { --ligne: var(--ligne-0); }
+.ligne-1 { --ligne: var(--ligne-1); }
+.ligne-2 { --ligne: var(--ligne-2); }
+.ligne-3 { --ligne: var(--ligne-3); }
+.ligne-4 { --ligne: var(--ligne-4); }
+.ligne-5 { --ligne: var(--ligne-5); }
+.ligne-6 { --ligne: var(--ligne-6); }
+.ligne-7 { --ligne: var(--ligne-7); }
+.carte .arete-ligne .react-flow__edge-path {
+  stroke: var(--ligne);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.carte .arete-correspondance .react-flow__edge-path {
+  stroke: var(--encre);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 5;
+}
+.ligne-etiquette {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  padding: 0 var(--e-3);
+  border-radius: var(--r-pilule);
+  background: var(--ligne);
+  color: var(--ligne-encre);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--encre);
+  text-decoration: none;
+  transition: opacity var(--d-base) var(--courbe);
+}
+.station:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.station-point {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.station-point i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 4px solid var(--ligne);
+  background: var(--surface-1);
+  color: var(--ligne-encre);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+.station-faite .station-point i {
+  background: var(--ligne);
+}
+.station-correspondance .station-point i {
+  box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--encre);
+}
+.station-repere .station-point i {
+  width: 28px;
+  height: 28px;
+}
+.station-titre {
+  margin-top: var(--e-1);
+  font-size: var(--t-xs);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.station-titre b {
+  color: var(--accent-texte);
+  font-weight: 600;
+}
+.station:hover .station-titre {
+  text-decoration: underline;
+}
+
 .carte-aide {
   position: absolute;
   left: var(--e-4);

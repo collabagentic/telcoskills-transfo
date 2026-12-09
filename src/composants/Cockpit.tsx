@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CarteTransformation } from "./CarteTransformation";
+import { VueArbre, VueMetro } from "./VuesChemin";
 import "./lecon/lecon.css";
 import { blocsProgramme, competenceFaite, etatsEtapes, prochaineEtape, recombiner, restantPour, type Avancement, type Etape } from "@/lib/parcours";
 import { definirObjectif, effacerParcours, useParcours } from "@/lib/stockage";
@@ -31,7 +32,7 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
   const parcours = useParcours();
   const reponses = parcours?.reponses ?? SANS_REPONSE;
   const avancement: Avancement = parcours ?? VIDE;
-  const [vue, setVue] = useState<"programme" | "carte">("programme");
+  const [vue, setVue] = useState<"programme" | "carte" | "arbre" | "metro">("programme");
   const [ouverts, setOuverts] = useState<Record<string, boolean>>({});
 
   const repondu = Object.keys(reponses).length > 0;
@@ -135,10 +136,21 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
           <button type="button" aria-pressed={vue === "carte"} onClick={() => setVue("carte")}>
             Carte
           </button>
+          <button type="button" aria-pressed={vue === "arbre"} onClick={() => setVue("arbre")}>
+            Arbre
+          </button>
+          <button type="button" aria-pressed={vue === "metro"} onClick={() => setVue("metro")}>
+            Métro
+          </button>
         </div>
 
         {vue === "carte" ? (
           <CarteTransformation feuille={feuille} etats={etats} objectif={objectif} suivante={suivante?.id ?? null} />
+        ) : vue === "arbre" || vue === "metro" ? (
+          (() => {
+            const props = { blocs, etats, suivante: suivante?.id ?? null, objectif, nom, lien: lienEtape };
+            return vue === "arbre" ? <VueArbre {...props} /> : <VueMetro {...props} />;
+          })()
         ) : (
           niveaux.map((n) => (
             <section key={n.niveau} className="lc-niveau">

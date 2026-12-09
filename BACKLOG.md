@@ -702,7 +702,8 @@ L'auteur veut un vrai cockpit, une progression et une carte, à partir du projet
 - **Cockpit** (`/plan`) : où j'en suis (vérifiées, lues), prochaine étape, **objectif** (une fiche à atteindre : étapes restantes et temps de lecture restant, chemin surligné sur la carte). Stocké dans `ts:bilan` (`objectif`, facultatif).
 - **Schémas** (règle 11) : chaque fiche a une chaîne d'étapes « avant » puis « après » (SVG et HTML statique), sauf la nouveauté qui n'a pas d'« avant ».
 - **Ressources** : les ressources d'apprentissage de l'ancien dépôt sont reprises par fiche (`scripts/reprise/ressources.mjs`), le gratuit et le français d'abord ; types `cours` et `video` ajoutés.
-- **Toujours exclus** : heures cumulées, rythme et date d'arrivée estimée (le seul temps affiché est la somme des temps de lecture), parcours complets, rôles cibles, vue Métro, vue Arbre.
+- **Toujours exclus** : heures cumulées, rythme et date d'arrivée estimée (le seul temps affiché est la somme des temps de lecture), parcours complets, rôles cibles. ~~Vue Métro, vue Arbre.~~
+- **Révision du 2026-12-09 (décision de l'auteur)** : les vues **Arbre** et **Métro** de la v4 reviennent dans le cockpit, comme vues secondaires après Programme et Carte. Elles montrent le chemin recomposé (pas un parcours complet), sans verrou ni heures ; chaque étape reste un lien vers sa fiche. Placement maison (`src/lib/vues.ts`), sans dagre.
 
 ---
 

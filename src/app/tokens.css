@@ -37,6 +37,17 @@
   --teinte-decouvrir: #475569;
   --teinte-ok: #0b7a53;
 
+  /* Lignes du plan de métro du cockpit : une couleur par domaine, en boucle (texte blanc lisible sur chacune) */
+  --ligne-0: #1d4ed8;
+  --ligne-1: #0e7490;
+  --ligne-2: #15803d;
+  --ligne-3: #7e22ce;
+  --ligne-4: #b45309;
+  --ligne-5: #be185d;
+  --ligne-6: #475569;
+  --ligne-7: #9a3412;
+  --ligne-encre: #ffffff;
+
   /* Profondeur */
   --ombre-1: none;
   --ombre-2: none;
