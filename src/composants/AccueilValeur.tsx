@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { prochaineQuestion } from "@/lib/demarrage";
 import { useParcours } from "@/lib/stockage";
+import { PupitreTrajet, SceneTrajet, useTrajet } from "./TrajetCnf";
 
 export function AccueilValeur({ questions }: { questions: string[] }) {
   const router = useRouter();
   const parcours = useParcours();
+  const trajet = useTrajet();
 
   useEffect(() => {
     if (!parcours || !Object.keys(parcours.reponses).length || new URLSearchParams(location.search).has("voir")) return;
@@ -28,13 +30,13 @@ export function AccueilValeur({ questions }: { questions: string[] }) {
             </div>
             <small>Trois questions · Sans compte</small>
           </div>
-          <div className="terre-illustration" aria-hidden="true">
-            <div className="terre-grille">
-              {Array.from({ length: 16 }, (_, i) => <i key={i} data-actif={i === 6 || undefined} />)}
-            </div>
+          <div className="terre-illustration">
+            <SceneTrajet actif={trajet.actif} avancer={trajet.avancer} jeu={trajet.jeu} />
           </div>
         </div>
       </section>
+
+      <PupitreTrajet actif={trajet.actif} choisir={trajet.choisir} rejouer={trajet.rejouer} />
 
       <section id="exemple" className="terre-large terre-section">
         <p className="terre-rubrique">Exemple en exploitation</p>

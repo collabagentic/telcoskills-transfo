@@ -20,22 +20,8 @@
 .terre-bouton, .terre-lien { display: inline-flex; min-height: 44px; align-items:center; gap: .8rem; font-weight: 600; }
 .terre-bouton { padding: .8rem 1.35rem; background: var(--terre-claire); color: var(--terre-nuit); border-radius: 2rem; }
 .terre a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.terre-illustration { display: grid; place-items: center; min-width: 0; pointer-events: none; }
-.terre-grille {
-  width: min(90%, 23rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4%;
-  transform: perspective(48rem) rotateX(45deg) rotateZ(-29deg); isolation: isolate;
-}
-.terre-grille i {
-  display:block; aspect-ratio: 1; border-radius: 18%; border: 1px solid var(--terre-trait);
-  background: linear-gradient(140deg, var(--terre-trait), var(--terre-charbon) 25%, var(--terre-nuit));
-  box-shadow: 0 7px 0 var(--terre-nuit); animation: terre-poser .9s ease-out both;
-}
-.terre-grille i:nth-child(3n) { animation-delay: .14s; }
-.terre-grille i[data-actif] {
-  background: linear-gradient(135deg,var(--terre-claire),var(--terre-cuite));
-  box-shadow: 0 0 3rem color-mix(in srgb,var(--terre-cuite) 48%,transparent);
-  border-color: var(--terre-claire); animation-delay: .28s;
-}
+.terre-illustration { display: grid; place-items: center; min-width: 0; }
+.trajet-scene { display: block; width: 100%; height: clamp(18rem, 38vw, 30rem); }
 @keyframes terre-poser { from { opacity: 0; translate: 0 -18px; } to { opacity:1; translate:0 0; } }
 .terre-section { padding-block:clamp(3.8rem,7vw,7.5rem); scroll-margin-top: 5rem; }
 .terre-rubrique { font: 600 .84rem var(--police-mono),monospace; color: var(--terre-argile); margin-bottom: 1.1rem; }
@@ -60,9 +46,24 @@
 .terre-couverture span { font-size:clamp(2rem,3.8vw,4rem); line-height:1; letter-spacing:-.06em; font-weight:600; }
 .terre-anneaux { position:absolute; inset:-30% -80% 16% -35%; z-index:-1; transform:rotate(-25deg); background:repeating-radial-gradient(ellipse at center,transparent 0 14px,var(--terre-nuit) 15px 16px,transparent 17px 22px); }
 .terre-couverture b { align-self:flex-start; background:var(--terre-cuite); padding-inline-end:.4rem; }
+.trajet { border-top: 1px solid var(--terre-brume); }
+.trajet-pupitre { margin-top: 2.4rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+.trajet-etapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--terre-brume); border-left: 1px solid var(--terre-brume); }
+.trajet-etapes button { width: 100%; min-height: 3.25rem; padding: .6rem .8rem; text-align: left; font: inherit; font-weight: 550; color: var(--terre-nuit); background: none; border: 0; border-right: 1px solid var(--terre-brume); border-bottom: 1px solid var(--terre-brume); cursor: pointer; }
+.trajet-etapes button span { font-family: var(--police-mono), monospace; color: var(--terre-argile); margin-right: .35rem; }
+.trajet-etapes button:hover { background: color-mix(in srgb, var(--terre-claire) 18%, transparent); }
+.trajet-etapes button[aria-pressed="true"] { background: var(--terre-nuit); color: var(--terre-papier); }
+.trajet-etapes button[aria-pressed="true"] span { color: var(--terre-claire); }
+.trajet-etapes button:focus-visible { outline: 2px solid var(--terre-cuite); outline-offset: -2px; }
+.trajet-detail { min-height: 9rem; font-size: clamp(1.05rem, 1.35vw, 1.25rem); }
+.trajet-role { font: 600 .84rem var(--police-mono), monospace; color: var(--terre-argile); }
+.trajet-liens { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; font-size: 1rem; }
+.trajet-liens a { color: var(--terre-argile); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+.trajet-liens button { color: var(--terre-nuit); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
 @media (max-width:48rem) {
   .terre-intro { min-height:auto; grid-template-columns:1fr; padding-block:3.75rem 2rem; gap:1.75rem; }
-  .terre-grille { width:min(51vw,13rem); }
+  .trajet-scene { height: min(70vw, 20rem); }
+  .trajet-pupitre { grid-template-columns: 1fr; }
   .terre-etapes,.terre-portes,.terre-edition { grid-template-columns:1fr; gap:1.25rem; }
   .terre-couverture { width:min(100%,19rem); aspect-ratio:1.5; padding:1.5rem; }
 }

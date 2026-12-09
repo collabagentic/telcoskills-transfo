@@ -148,6 +148,55 @@
   color: var(--encre-3);
 }
 
+/* ---------- Première action (après la dernière réponse) ---------- */
+.pa h1 {
+  margin-top: var(--e-2);
+}
+
+.pa-sur {
+  margin: var(--e-8) 0 0;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-texte);
+}
+
+.pa-carte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  margin: var(--e-6) 0;
+  padding: var(--e-4) var(--e-6);
+  border: 1px solid var(--filet-fort);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-l);
+  background: var(--surface-1);
+}
+
+.pa-carte .pa-sur {
+  margin: 0;
+  color: var(--encre-3);
+}
+
+.pa-titre {
+  margin: var(--e-1) 0;
+  font-size: var(--t-l);
+  font-weight: 600;
+}
+
+.pa-detail {
+  margin: 0;
+  font-size: var(--t-s);
+  color: var(--encre-2);
+}
+
+.pa-suite a {
+  font-weight: 500;
+}
+
 .cq-note {
   font-size: var(--t-xs);
   color: var(--encre-3);

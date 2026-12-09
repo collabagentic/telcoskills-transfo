@@ -40,6 +40,7 @@ export function donneesPubliques(): DonneesPubliques {
       fiches: fichesDe.get(x.id) ?? [],
       resume: x.resume,
       usage: raisonProjet(usages.get(x.id)?.[0]),
+      objectif: x.objectifs?.[0],
     })),
     questions: c.orientation.questions.map((q) => ({ id: q.id, texte: q.texte, aide: q.aide, options: q.options })),
     domaines: Object.fromEntries(c.domaines.map((d) => [d.id, d.nom])),

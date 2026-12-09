@@ -47,9 +47,17 @@ describe("accueil : la valeur d'abord, un seul bouton vers les questions", () =>
     expect(vue).toContain('has("voir")');
   });
 
-  it("la dernière question ouvre le cockpit", () => {
+  it("la dernière question affiche la première action, et le cockpit est à un clic", () => {
     const q = fs.readFileSync(path.join(RACINE, "src/composants/Commencer.tsx"), "utf8");
-    expect(q).toContain('router.push("/cockpit")');
+    expect(q).toContain("premiereAction(");
+    expect(q).toContain('href="/cockpit"');
+  });
+
+  it("le trajet d'une CNF ne tourne pas en boucle et respecte « moins d'animations »", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/composants/TrajetCnf.tsx"), "utf8");
+    expect(t).toContain("prefers-reduced-motion: reduce");
+    expect(t).toContain("Rejouer le trajet");
+    expect(vue).toContain("<PupitreTrajet");
   });
 });
 

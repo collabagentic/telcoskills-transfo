@@ -1,38 +1,46 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DonneesPubliques } from "@/contenu/publiques";
+import { recombiner } from "@/lib/parcours";
+import { premiereAction } from "@/lib/premiere-action";
 import { repondre, useParcours } from "@/lib/stockage";
 
 import { prochaineQuestion, questionsDepart } from "@/lib/demarrage";
 
-/** Prototype : une question par écran, comme une page de démarche GOV.UK ; la dernière réponse ouvre le cockpit. */
+/**
+ * Une question par écran, comme une page de démarche GOV.UK.
+ * La dernière réponse affiche la première action concrète, puis le cockpit est à un clic.
+ */
 export function Commencer({ donnees }: { donnees: DonneesPubliques }) {
   const questions = questionsDepart(donnees.questions);
   const parcours = useParcours();
   const reponses = useMemo(() => parcours?.reponses ?? {}, [parcours]);
   const [choix, setI] = useState<number | null>(null);
+  const [fini, setFini] = useState(false);
   const i = choix ?? Math.max(0, prochaineQuestion(questions.map(q => q.id), reponses));
   const titre = useRef<HTMLHeadingElement>(null);
   const aBouge = useRef(false);
 
   useEffect(() => {
     if (aBouge.current) titre.current?.focus();
-  }, [i]);
+  }, [i, fini]);
 
   const aller = (n: number) => {
     aBouge.current = true;
+    setFini(false);
     setI(n);
   };
-  const router = useRouter();
   const choisir = (q: string, o: string) => {
     repondre(q, o);
-    // La dernière réponse ouvre directement le cockpit : c'est là que vit le chemin.
-    if (i + 1 >= questions.length) router.push("/cockpit");
-    else aller(i + 1);
+    if (i + 1 >= questions.length) {
+      aBouge.current = true;
+      setFini(true);
+    } else aller(i + 1);
   };
+
+  if (fini && parcours) return <PremiereAction donnees={donnees} titre={titre} retour={() => aller(questions.length - 1)} />;
 
   const q = questions[i];
   return (
@@ -67,6 +75,60 @@ export function Commencer({ donnees }: { donnees: DonneesPubliques }) {
         ))}
       </div>
       <p className="cq-note">Sans compte. Vos réponses restent dans votre navigateur.</p>
+    </div>
+  );
+}
+
+/** L'écran qui suit la dernière réponse : un geste concret, pourquoi lui, la fiche qui y prépare ; le chemin complet vient ensuite. */
+function PremiereAction({ donnees, titre, retour }: { donnees: DonneesPubliques; titre: React.RefObject<HTMLHeadingElement | null>; retour: () => void }) {
+  const parcours = useParcours();
+  const reponses = parcours?.reponses ?? {};
+  const feuille = recombiner(donnees.graphe, donnees.questions, reponses, donnees.domaines);
+  const action = premiereAction(feuille, parcours ?? { maitrisees: [], fiches: {} }, donnees.graphe, donnees.fiches);
+  const total = feuille.etapes.length;
+
+  return (
+    <div className="cq pa">
+      <div className="cq-haut">
+        <button type="button" className="cq-retour" onClick={retour}>
+          ← Modifier ma réponse
+        </button>
+        <p className="cq-pos">Votre première action</p>
+      </div>
+      <div className="cq-barre" aria-hidden="true">
+        <span style={{ width: "100%" }} />
+      </div>
+      {action ? (
+        <>
+          <p className="pa-sur">Pour commencer</p>
+          <h1 ref={titre} tabIndex={-1}>
+            {action.geste}
+          </h1>
+          <p className="cq-aide">Pourquoi celle-ci : {action.raison}.</p>
+          <div className="pa-carte">
+            <div>
+              <p className="pa-sur">{action.fiche ? `Une fiche · environ ${action.fiche.temps} min` : "La compétence"}</p>
+              <p className="pa-titre">{action.fiche ? action.fiche.titre : action.etape.titre}</p>
+              {action.fiche ? <p className="pa-detail">Votre pratique, ce qui change, puis un cas à raisonner. Sans inscription.</p> : null}
+            </div>
+            <Link className="btn btn-principal" href={action.lien}>
+              {action.fiche ? "Lire la fiche" : "Ouvrir la compétence"} →
+            </Link>
+          </div>
+          <p className="pa-suite">
+            <Link href="/cockpit">Voir tout mon chemin ({total} étape{total > 1 ? "s" : ""}) →</Link>
+          </p>
+        </>
+      ) : (
+        <>
+          <h1 ref={titre} tabIndex={-1}>
+            Vous maîtrisez déjà tout ce chemin.
+          </h1>
+          <p className="pa-suite">
+            <Link href="/cockpit">Voir mon chemin →</Link>
+          </p>
+        </>
+      )}
     </div>
   );
 }

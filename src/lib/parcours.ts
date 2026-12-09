@@ -24,6 +24,8 @@ export type CompetenceGraphe = {
   resume?: string;
   /** Où elle sert dans le projet fil rouge, en une phrase (facultatif) : c'est le « pourquoi » d'une étape choisie par domaine. */
   usage?: string;
+  /** Premier « ce que vous saurez faire » de la compétence (facultatif) : sert de première action concrète. */
+  objectif?: string;
 };
 
 export type EffetsLite = { acquis?: string[]; domaines?: Record<string, number>; cible?: string[]; ecarte?: string[] };
