@@ -11,6 +11,7 @@ export type Lecon = {
   id: string;
   titre: string;
   genre: Fiche["genre"];
+  introduction?: string;
   minutes: number;
   brouillon: boolean;
   domaine: string;
@@ -67,6 +68,7 @@ export function construireLecon(f: Fiche, c: Contenu): Lecon {
     id: f.id,
     titre,
     genre: f.genre,
+    introduction: f.introduction,
     minutes: tempsLecture(f),
     brouillon: f.statut === "brouillon",
     domaine: domaine?.nom ?? "",

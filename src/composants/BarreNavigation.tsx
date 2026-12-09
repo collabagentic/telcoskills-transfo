@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParcours } from "@/lib/stockage";
 
-export type Entree = { t: string; h: string; k: string };
+export type Entree = { t: string; h: string; k: string; mots?: string };
 
 const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -31,7 +31,7 @@ export function BarreNavigation({ entrees }: { entrees: Entree[] }) {
   const resultats = useMemo(() => {
     const mots = sansAccent(q).split(/\s+/).filter(Boolean);
     if (mots.length === 0) return [];
-    return entrees.filter((e) => mots.every((m) => sansAccent(e.t).includes(m))).slice(0, 8);
+    return entrees.filter((e) => mots.every((m) => sansAccent([e.t, e.mots].join(" ")).includes(m))).slice(0, 8);
   }, [q, entrees]);
 
   const liens = [

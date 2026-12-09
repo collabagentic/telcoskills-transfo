@@ -53,7 +53,7 @@ function decoder(chemin) {
 
 // Résout un chemin interne (commençant par « / ») vers un fichier existant, ou null.
 function cheminVersFichier(chemin, dossier) {
-  const relatif = decoder(chemin).replace(/^\/+/, "");
+  const relatif = decoder(chemin.split("?")[0]).replace(/^\/+/, "");
   if (relatif === "") return join(dossier, "index.html");
   const base = join(dossier, relatif);
   const candidats = [base, join(base, "index.html"), base + ".html"];

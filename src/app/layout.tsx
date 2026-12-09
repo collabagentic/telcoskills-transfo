@@ -26,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#f6f8fb" };
 function entreesRecherche(): Entree[] {
   const c = chargerContenu();
   return [
-    ...c.fiches.map((f) => ({ t: titreFiche(f), h: `/fiche/${f.id}`, k: "Fiche" })),
+    ...c.fiches.map((f) => ({ t: titreFiche(f), mots: f.titre ? [f.avant, f.apres].filter(Boolean).join(" ") : undefined, h: `/fiche/${f.id}`, k: "Fiche" })),
     ...c.competences.map((x) => ({ t: x.titre, h: `/competence/${x.id}`, k: "Compétence" })),
     ...c.outils.outils.map((o) => ({ t: o.nom, h: `/outils#${o.id}`, k: "Outil" })),
   ];

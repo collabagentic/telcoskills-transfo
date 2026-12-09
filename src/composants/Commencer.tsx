@@ -6,14 +6,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { DonneesPubliques } from "@/contenu/publiques";
 import { repondre, useParcours } from "@/lib/stockage";
 
-const POSEES = 3;
+import { prochaineQuestion, questionsDepart } from "@/lib/demarrage";
 
 /** Prototype : une question par écran, comme une page de démarche GOV.UK ; la dernière réponse ouvre le cockpit. */
 export function Commencer({ donnees }: { donnees: DonneesPubliques }) {
-  const questions = donnees.questions.slice(0, POSEES);
+  const questions = questionsDepart(donnees.questions);
   const parcours = useParcours();
   const reponses = useMemo(() => parcours?.reponses ?? {}, [parcours]);
-  const [i, setI] = useState(0);
+  const [choix, setI] = useState<number | null>(null);
+  const i = choix ?? Math.max(0, prochaineQuestion(questions.map(q => q.id), reponses));
   const titre = useRef<HTMLHeadingElement>(null);
   const aBouge = useRef(false);
 
@@ -29,7 +30,7 @@ export function Commencer({ donnees }: { donnees: DonneesPubliques }) {
   const choisir = (q: string, o: string) => {
     repondre(q, o);
     // La dernière réponse ouvre directement le cockpit : c'est là que vit le chemin.
-    if (i + 1 >= POSEES) router.push("/cockpit");
+    if (i + 1 >= questions.length) router.push("/cockpit");
     else aller(i + 1);
   };
 
@@ -42,16 +43,16 @@ export function Commencer({ donnees }: { donnees: DonneesPubliques }) {
             ← Retour
           </button>
         ) : (
-          <Link href="/" className="cq-retour">
+          <Link href="/?voir" className="cq-retour">
             ← Accueil
           </Link>
         )}
         <p className="cq-pos">
-          Question {i + 1} sur {POSEES}
+          Question {i + 1} sur {questions.length}
         </p>
       </div>
       <div className="cq-barre" aria-hidden="true">
-        <span style={{ width: `${(i / POSEES) * 100}%` }} />
+        <span style={{ width: `${(i / questions.length) * 100}%` }} />
       </div>
       <h1 ref={titre} tabIndex={-1}>
         {q.texte}

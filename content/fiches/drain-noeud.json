@@ -5,8 +5,8 @@
   "avant": "mise en maintenance d'un serveur",
   "apres": "cordon et drain",
   "resume": {
-    "avant": "Un serveur sorti du service pour maintenance : on déplace ou on arrête ses machines virtuelles, puis on intervient.",
-    "apres": "On marque le nœud non planifiable (cordon), on évacue ses pods (drain) en respectant les budgets de perturbation, puis on intervient."
+    "avant": "Avant d’arrêter le serveur, vous vérifiez quels services en dépendent et si les autres machines peuvent reprendre la charge.",
+    "apres": "Avec cordon, le serveur cesse de recevoir les pods placés par Kubernetes. Avec drain, vous demandez l’évacuation des pods concernés. Avant d’intervenir, vérifiez que le service fonctionne ailleurs."
   },
   "resteVrai": [
     "Prévenir, vider, puis intervenir reste l'ordre des opérations.",
@@ -14,35 +14,59 @@
     "Une maintenance se planifie et se trace."
   ],
   "change": [
-    "« kubectl cordon » marque le nœud non planifiable : aucun nouveau pod n'y est placé.",
-    "« kubectl drain » évince les pods du nœud ; leurs contrôleurs les recréent sur d'autres nœuds.",
-    "L'éviction respecte les PodDisruptionBudgets : si elle ferait passer l'application sous son minimum, elle est refusée."
+    "Cordon retire le serveur des choix possibles pour le placement ordinaire des nouveaux pods. Ceux qui tournent déjà continuent.",
+    "Drain demande l’évacuation des pods concernés. Pour une application gérée par un Deployment, Kubernetes crée des pods de remplacement.",
+    "Une règle appelée PodDisruptionBudget peut bloquer une évacuation si trop peu de copies de l’application resteraient disponibles."
   ],
   "reflexe": "On déplace les machines virtuelles, elles gardent leur état.",
   "pourquoiNouveau": null,
   "piege": "Les pods d'un DaemonSet ne sont pas évincés : drain ne continue qu'avec l'option --ignore-daemonsets. Un pod qu'aucun contrôleur ne gère ne serait recréé nulle part : drain refuse de le supprimer sans --force. Lisez ce que drain signale avant de forcer.",
-  "exemple": "Avant de changer une carte réseau d'un nœud qui porte des pods d'UPF, l'exploitant fait cordon puis drain ; un PodDisruptionBudget garantit qu'il reste assez d'instances pendant l'évacuation.",
+  "exemple": "Vous remplacez la carte réseau d’un serveur qui traite du trafic mobile. Vérifiez que les autres serveurs peuvent reprendre le trafic. Après l’évacuation, contrôlez le service avant d’autoriser l’arrêt.",
   "epreuve": {
-    "cas": "Vous devez changer une carte réseau sur un nœud du cluster. Dans quel ordre procédez-vous, que garantit un PodDisruptionBudget pendant l'opération, et comment remettez-vous le nœud en service ?",
-    "raisonnement": "On marque d'abord le nœud non planifiable (kubectl cordon), puis on l'évacue (kubectl drain) : les pods sont évincés et leurs contrôleurs les recréent sur d'autres nœuds. L'éviction respecte les PodDisruptionBudgets : si évincer un pod faisait passer l'application sous le minimum disponible voulu, l'éviction est refusée et drain réessaie. Après l'intervention, kubectl uncordon rend le nœud de nouveau planifiable.",
+    "cas": "Vous devez changer une carte réseau. Le serveur héberge encore des applications. Que vérifiez-vous avant de l’arrêter ? Que faites-vous si Kubernetes refuse l’évacuation ?",
+    "raisonnement": "Vérifiez la capacité des autres serveurs et le nombre de copies disponibles de l’application. Utilisez cordon pour suspendre les nouveaux placements, puis drain pour demander l’évacuation. Si une règle de disponibilité bloque l’opération, cherchez pourquoi il manque des copies prêtes. Avant l’arrêt, vérifiez où tourne l’application et si elle rend encore le service attendu. Après la maintenance, uncordon autorise à nouveau le placement sur ce serveur.",
     "source": "Kubernetes : vider un nœud en sécurité (kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) ; perturbations et PodDisruptionBudget (kubernetes.io/docs/concepts/workloads/pods/disruptions/)"
   },
   "schema": {
-    "legende": "Sortir un nœud du service sans couper l'application",
+    "legende": "Préparer l’arrêt du serveur puis le remettre en service",
     "avant": [
-      { "texte": "Maintenance", "detail": "planifiée" },
-      { "texte": "Migration", "detail": "machines virtuelles déplacées" },
-      { "texte": "Intervention", "detail": "serveur vide" }
+      {
+        "texte": "Maintenance",
+        "detail": "planifiée"
+      },
+      {
+        "texte": "Migration",
+        "detail": "machines virtuelles déplacées"
+      },
+      {
+        "texte": "Intervention",
+        "detail": "serveur vide"
+      }
     ],
     "apres": [
-      { "texte": "Cordon", "detail": "plus aucun placement" },
-      { "texte": "Drain", "detail": "pods évincés, budgets respectés" },
-      { "texte": "Uncordon", "detail": "nœud remis en service" }
+      {
+        "texte": "Suspendre les placements",
+        "detail": "cordon · les pods présents continuent de tourner"
+      },
+      {
+        "texte": "Demander l’évacuation",
+        "detail": "drain · vérifier la reprise avant l’arrêt"
+      },
+      {
+        "texte": "Rouvrir le serveur",
+        "detail": "uncordon · après la maintenance"
+      }
     ]
   },
   "statut": "brouillon",
-  "misAJour": "2026-11-26",
+  "misAJour": "2026-12-03",
   "historique": [
+    {
+      "date": "2026-12-03",
+      "changement": "Titre métier, explication des commandes et contrôle du service avant l’arrêt.",
+      "par": "Révision assistée par IA",
+      "lien": null
+    },
     {
       "date": "2026-11-26",
       "changement": "Première version, brouillon assisté par IA, appuyé sur la documentation Kubernetes (vider un nœud, perturbations).",
@@ -50,17 +74,60 @@
       "lien": null
     }
   ],
-  "competences": ["capacite-noeuds"],
-  "technos": ["kubernetes"],
+  "competences": [
+    "capacite-noeuds"
+  ],
+  "technos": [
+    "kubernetes"
+  ],
   "plusLoin": [
-    { "type": "doc", "nom": "Kubernetes : vider un nœud en sécurité", "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/", "langue": "en", "acces": "gratuit" },
-    { "type": "doc", "nom": "Kubernetes : configurer un PodDisruptionBudget", "url": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/", "langue": "en", "acces": "gratuit" },
-    { "type": "doc", "nom": "Kubernetes : perturbations", "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/", "langue": "en", "acces": "gratuit" }
+    {
+      "type": "doc",
+      "nom": "Kubernetes : vider un nœud en sécurité",
+      "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "Kubernetes : configurer un PodDisruptionBudget",
+      "url": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "Kubernetes : perturbations",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/",
+      "langue": "en",
+      "acces": "gratuit"
+    }
   ],
   "sources": [
-    { "nom": "Kubernetes : vider un nœud en sécurité", "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/" },
-    { "nom": "Kubernetes : perturbations (PodDisruptionBudget)", "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/" },
-    { "nom": "Kubernetes : kubectl drain", "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_drain/" }
+    {
+      "nom": "Kubernetes : vider un nœud en sécurité",
+      "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/"
+    },
+    {
+      "nom": "Kubernetes : perturbations (PodDisruptionBudget)",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/"
+    },
+    {
+      "nom": "Kubernetes : kubectl drain",
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_drain/"
+    },
+    {
+      "nom": "Kubernetes : les pods",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+    }
   ],
-  "avisAuteur": ["resume", "resteVrai", "reflexe", "schema", "exemple"]
+  "avisAuteur": [
+    "resume",
+    "resteVrai",
+    "reflexe",
+    "schema",
+    "exemple"
+  ],
+  "titre": "Que vérifier avant d’arrêter un serveur Kubernetes ?",
+  "introduction": "Vous devez changer une carte réseau. Dans Kubernetes, le serveur s’appelle un nœud. Il héberge des pods, des groupes d’un ou plusieurs conteneurs. La commande « cordon » empêche le planificateur de lui attribuer de nouveaux pods. La commande « drain » demande l’évacuation de ceux qui peuvent quitter le serveur."
 }

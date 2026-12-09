@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { chargerContenu } from "@/contenu/charger";
+import { prochaineQuestion, questionsDepart } from "@/lib/demarrage";
 
 const RACINE = path.join(import.meta.dirname, "..");
 
@@ -19,9 +20,17 @@ describe("accueil : la valeur d'abord, un seul bouton vers les questions", () =>
   const accueil = fs.readFileSync(path.join(RACINE, "src/app/page.tsx"), "utf8");
   const vue = fs.readFileSync(path.join(RACINE, "src/composants/AccueilValeur.tsx"), "utf8");
 
+  it("reprend la première question manquante et reconnaît un questionnaire court terminé", () => {
+    const ids = questionsDepart(chargerContenu().orientation.questions).map(q => q.id);
+    expect(prochaineQuestion(ids, {})).toBe(0);
+    expect(prochaineQuestion(ids, { metier: "exploitation" })).toBe(1);
+    expect(prochaineQuestion(ids, { objectif: "operer", metier: "exploitation" })).toBe(1);
+    expect(prochaineQuestion(ids, Object.fromEntries(ids.map(id => [id, "réponse"])))).toBe(-1);
+  });
+
   it("l'accroche parle d'objectif, sans paire « avant → après » ni animation en boucle (WCAG 2.2.2)", () => {
-    const css = fs.readFileSync(path.join(RACINE, "src/app/accueil.css"), "utf8");
-    expect(vue).toContain("Fixez votre objectif.");
+    const css = fs.readFileSync(path.join(RACINE, "src/app/terracotta.css"), "utf8");
+    expect(vue).toContain("Qu’apprendre en telco cloud");
     expect(vue).not.toContain("av-morph");
     expect(accueil).not.toContain("OUVERTURE");
     expect(css, "aucune animation sans fin sur l'accueil").not.toMatch(/infinite/);
@@ -33,8 +42,9 @@ describe("accueil : la valeur d'abord, un seul bouton vers les questions", () =>
   });
 
   it("qui a déjà répondu part sur son cockpit, sauf avec « ?voir »", () => {
-    expect(accueil).toContain('location.replace("/cockpit")');
-    expect(accueil).toContain("voir");
+    expect(vue).toContain('router.replace(');
+    expect(vue).toContain('"/cockpit"');
+    expect(vue).toContain('has("voir")');
   });
 
   it("la dernière question ouvre le cockpit", () => {

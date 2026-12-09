@@ -101,6 +101,7 @@ export function FicheLecon({ l, donnees }: { l: Lecon; donnees: DonneesPubliques
           <Link href="/cockpit">Mon cockpit</Link> › {l.domaine}
         </p>
         <h1 className="lc-titre">{l.titre}</h1>
+        {l.introduction && <p className="lc-chapo">{l.introduction}</p>}
         <p className="lc-meta">
           <span>{GENRE[l.genre]}</span>
           <span>{l.minutes} min</span>

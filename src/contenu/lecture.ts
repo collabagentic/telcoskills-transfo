@@ -4,7 +4,8 @@ import type { Fiche } from "./schemas";
  * Titre affiché : « Votre X, version Y. » (« Vos » quand X commence par un pluriel : « Vos compteurs et alarmes ») pour une transposition,
  * l'intitulé de la nouveauté sinon. Importable côté client.
  */
-export function titreFiche(f: Pick<Fiche, "genre" | "avant" | "apres">): string {
+export function titreFiche(f: Pick<Fiche, "genre" | "avant" | "apres" | "titre">): string {
+  if (f.titre) return f.titre;
   if (f.genre !== "transposition" || !f.avant) return `${f.apres}.`;
   const possessif = /^\S+[sx](\s|$)/.test(f.avant) ? "Vos" : "Votre";
   return `${possessif} ${f.avant}, version ${f.apres}.`;

@@ -81,6 +81,24 @@
 
   --lecture: 40rem;
   --page: 72rem;
+
+  /* Prototype « humain » (2026-12-01) : cartes sombres et un mot en dégradé. */
+  --terre-nuit: #141211;
+  --terre-charbon: #24201f;
+  --terre-trait: #4b4542;
+  --terre-papier: #faf8f4;
+  --terre-brume: #c9c3bf;
+  --terre-claire: #f3a995;
+  --terre-cuite: #bb6553;
+  --terre-argile: #894638;
+  --nuit: #0b1220;
+  --nuit-2: #121c31;
+  --nuit-encre: #eef3fc;
+  --nuit-encre-2: #a9b8d3;
+  --nuit-filet: rgba(238, 243, 252, 0.18);
+  --nuit-verre: rgba(238, 243, 252, 0.12);
+  --degrade: linear-gradient(90deg, #1d4ed8 0%, #0e7490 100%);
+  --etiquette-fond: rgba(10, 16, 32, 0.05);
 }
 
 /* Impression : toujours en clair, même si le site est en sombre */

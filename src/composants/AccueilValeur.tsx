@@ -2,140 +2,73 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
+import { prochaineQuestion } from "@/lib/demarrage";
 import { useParcours } from "@/lib/stockage";
 
-export type Point = { id: string; etat: "acquise" | "chemin" | "hors" };
-export type DonneesValeur = {
-  points: Point[];
-  profil: string;
-  nbAcquises: number;
-  nbChemin: number;
-  phases: string[];
-  etape: { titre: string; pourquoi: string; phase: number } | null;
-};
-
-/** Fait apparaître une scène quand elle entre à l'écran (une fois). */
-function useVu<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [vu, setVu] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const o = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setVu(true);
-        o.disconnect();
-      }
-    }, { threshold: 0.35 });
-    o.observe(el);
-    return () => o.disconnect();
-  }, []);
-  return [ref, vu] as const;
-}
-
-/**
- * La page de valeur pour qui découvre : la promesse, deux scènes animées au défilement (une fois, sans boucle), un seul bouton.
- * Qui a déjà répondu est envoyé directement sur son cockpit (sauf ?voir dans l'adresse).
- */
-export function AccueilValeur({ d }: { d: DonneesValeur }) {
-  const parcours = useParcours();
+export function AccueilValeur({ questions }: { questions: string[] }) {
   const router = useRouter();
-  const aRepondu = !!parcours && Object.keys(parcours.reponses).length > 0;
+  const parcours = useParcours();
+
   useEffect(() => {
-    if (aRepondu && !window.location.search.includes("voir")) router.replace("/cockpit");
-  }, [aRepondu, router]);
+    if (!parcours || !Object.keys(parcours.reponses).length || new URLSearchParams(location.search).has("voir")) return;
+    router.replace(prochaineQuestion(questions, parcours.reponses) === -1 ? "/cockpit" : "/commencer");
+  }, [parcours, questions, router]);
 
   return (
-    <div className="av">
-      <Ouverture />
-      <SceneChemin d={d} />
-      <SceneRaison d={d} />
-      <section className="av-fin">
-        <h2>Trois questions. Sans compte.</h2>
-        <p>Vos réponses restent dans votre navigateur. La prochaine fois, vous arrivez directement sur votre chemin.</p>
-        <Link href="/commencer" className="ae-btn">
-          Trouver mon chemin
-        </Link>
-        <nav className="av-autres" aria-label="Découvrir sans s'engager">
-          <Link href="/projet">Le projet type</Link>
-          <Link href="/outils">Les outils</Link>
-          <Link href="/competences">Les compétences</Link>
-        </nav>
+    <div className="terre">
+      <section className="terre-ouverture" aria-labelledby="titre-accueil">
+        <div className="terre-large terre-intro">
+          <div className="terre-promesse">
+            <h1 id="titre-accueil">Qu’apprendre en telco cloud, <em>et dans quel ordre ?</em></h1>
+            <p>Exploiter une plateforme, y intégrer une fonction réseau… Dites-nous ce que vous voulez savoir faire. TelcoSkills part de votre expérience pour vous indiquer par où commencer et quelles compétences travailler ensuite.</p>
+            <div className="terre-actions">
+              <Link className="terre-bouton" href="/commencer">Trouver mon parcours <span aria-hidden="true">→</span></Link>
+              <a className="terre-lien" href="#exemple">Voir un exemple <span aria-hidden="true">↓</span></a>
+            </div>
+            <small>Trois questions · Sans compte</small>
+          </div>
+          <div className="terre-illustration" aria-hidden="true">
+            <div className="terre-grille">
+              {Array.from({ length: 16 }, (_, i) => <i key={i} data-actif={i === 6 || undefined} />)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="exemple" className="terre-large terre-section">
+        <p className="terre-rubrique">Exemple en exploitation</p>
+        <h2>Un serveur à mettre<br />en maintenance.</h2>
+        <p className="terre-chapeau">Cette fois, il héberge des fonctions réseau sur Kubernetes. Comment préparer l’intervention ?</p>
+        <ol className="terre-etapes">
+          <li><h3>Votre expérience</h3><p>Vous savez planifier une intervention et vérifier que les autres serveurs peuvent reprendre la charge.</p></li>
+          <li><h3>Votre objectif</h3><p>Remplacer une carte réseau sur un nœud du cluster et déterminer dans quelles conditions on peut l’arrêter.</p></li>
+          <li><h3>Une première fiche</h3><p>Repérer ce qui tourne sur le nœud et comprendre ce qui peut bloquer son évacuation.</p>
+            <Link href="/fiche/drain-noeud">Voir comment préparer l’arrêt du serveur →</Link></li>
+        </ol>
+      </section>
+
+      <section className="terre-fond">
+        <div className="terre-large terre-section">
+          <p className="terre-rubrique">Ressources</p>
+          <h2>Le travail sur le terrain.</h2>
+          <div className="terre-portes">
+            <Link href="/projet"><h3>Le projet <span aria-hidden="true">↗</span></h3><p>Du cadrage à la mise en service, retrouvez les rôles et les livrables de chaque phase.</p></Link>
+            <Link href="/outils"><h3>Les outils <span aria-hidden="true">↗</span></h3><p>Retrouvez les outils open source utilisés pour intégrer, observer ou exploiter une plateforme.</p></Link>
+            <Link href="/competences"><h3>Les compétences <span aria-hidden="true">↗</span></h3><p>Entrez par un domaine et suivez les liens entre les prérequis et les fiches.</p></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="terre-large terre-section terre-edition" aria-labelledby="titre-dossier">
+        <div className="terre-couverture" aria-hidden="true"><div className="terre-anneaux" /><b>TelcoSkills</b><span>Livres blancs</span></div>
+        <div>
+          <p className="terre-rubrique">Projet de livre blanc</p>
+          <h2 id="titre-dossier">Changer de fournisseur. Que faut-il vraiment déplacer ?</h2>
+          <p className="terre-chapeau">Un angle pour le dossier sur la dépendance fournisseur. Si vous deviez changer de plateforme, quels éléments pourriez-vous reprendre, et lesquels faudrait-il faire qualifier à nouveau ?</p>
+          <Link className="terre-lien" href="/fiche/ao-exigences-cnf">Lire la fiche sur les exigences d’appel d’offres →</Link>
+        </div>
       </section>
     </div>
-  );
-}
-
-function Ouverture() {
-  return (
-    <section className="av-ouverture">
-      <p className="av-public">Telco cloud · pour les équipes qui construisent les plateformes et celles qui y embarquent leurs fonctions réseau</p>
-      <h1>
-        Fixez votre objectif.{" "}
-        <br />
-        <span>Apprenez seulement ce qui vous en sépare.</span>
-      </h1>
-      <p className="ae-sous">
-        Trois questions sur votre métier et ce que vous visez. Vous obtenez les compétences qui vous manquent, dans l&apos;ordre, chacune reliée à ce que vous faites
-        déjà.
-      </p>
-      <Link href="/commencer" className="ae-btn">
-        Trouver mon chemin
-      </Link>
-      <p className="av-rassure">Gratuit · sans compte · fiches sourcées</p>
-      <a href="#av-chemin" className="av-defiler">
-        Comment ça marche ↓
-      </a>
-    </section>
-  );
-}
-
-function SceneChemin({ d }: { d: DonneesValeur }) {
-  const [ref, vu] = useVu<HTMLElement>();
-  return (
-    <section id="av-chemin" ref={ref} className="av-scene" data-vu={vu || undefined}>
-      <p className="av-num">1</p>
-      <h2>Vous ne repartez pas de zéro.</h2>
-      <p className="av-texte">
-        Le référentiel compte {d.points.length} compétences. Pour un profil {d.profil}, {d.nbAcquises} sont déjà acquises et {d.nbChemin} restent à apprendre, dans
-        l&apos;ordre.
-      </p>
-      <div className="av-points" aria-hidden="true">
-        {d.points.map((p, k) => (
-          <i key={p.id} data-etat={p.etat} style={{ "--k": k } as React.CSSProperties} />
-        ))}
-      </div>
-      <p className="av-legende">
-        <span data-etat="acquise">déjà acquises</span>
-        <span data-etat="chemin">votre chemin</span>
-        <span data-etat="hors">hors de votre métier</span>
-      </p>
-    </section>
-  );
-}
-
-function SceneRaison({ d }: { d: DonneesValeur }) {
-  const [ref, vu] = useVu<HTMLElement>();
-  const e = d.etape;
-  return (
-    <section ref={ref} className="av-scene" data-vu={vu || undefined}>
-      <p className="av-num">2</p>
-      <h2>Chaque étape a une raison.</h2>
-      <p className="av-texte">Chaque compétence est rattachée au moment où elle sert, dans un projet type en {d.phases.length} phases.</p>
-      <ol className="av-rail" style={{ "--n": d.phases.length, "--p": e?.phase ?? 1 } as React.CSSProperties}>
-        {d.phases.map((t, k) => (
-          <li key={t} data-cible={e && k + 1 === e.phase ? true : undefined} title={t}>
-            <span>{k + 1}</span>
-          </li>
-        ))}
-      </ol>
-      {e ? (
-        <div className="av-bulle">
-          <b>{e.titre}</b>
-          <span>{e.pourquoi}</span>
-        </div>
-      ) : null}
-    </section>
   );
 }

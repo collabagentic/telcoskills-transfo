@@ -89,6 +89,8 @@ export const ficheSchema = z
   .object({
     id: identifiant,
     genre: z.enum(["transposition", "nouveaute"]),
+    titre: texte(120).optional(),
+    introduction: texte(400).optional(),
     /** Besoin cognitif : décide du canevas de la fiche et du format du prompt à copier. */
     categorie: z.enum(["comprendre", "pratique", "integrer", "diagnostiquer", "decider"]),
     avant: texte(50).nullable(),
