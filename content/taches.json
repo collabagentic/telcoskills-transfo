@@ -140,6 +140,19 @@
       ]
     },
     {
+      "id": "onboarder-nf",
+      "phase": "integration",
+      "titre": "Onboarder une NF d'un nouvel éditeur",
+      "competences": ["onboarding-editeur", "cnf-onboarding", "multi-editeurs"],
+      "fiche": "onboarding-cnf",
+      "gestes": [
+        { "texte": "Faire passer la NF à la CNTi Test Suite : elle l'installe sur Kubernetes, la teste et dit quoi corriger.", "source": { "nom": "CNTi Test Suite", "url": "https://github.com/lfn-cnti/testsuite" } },
+        { "texte": "Lui donner un namespace dédié, borné par un ResourceQuota qui limite sa consommation totale.", "source": { "nom": "Kubernetes : quotas de ressources", "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/" } },
+        { "texte": "Confronter les privilèges que demandent ses pods au niveau de Pod Security du namespace.", "source": { "nom": "Kubernetes : Pod Security Standards", "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/" } },
+        { "texte": "Placer ses images dans votre registre, qui les scanne et les signe, par exemple Harbor.", "source": { "nom": "Harbor", "url": "https://goharbor.io/" } }
+      ]
+    },
+    {
       "id": "recevoir-livrables",
       "phase": "integration",
       "titre": "Recevoir et contrôler les livrables d'un éditeur",
@@ -149,6 +162,17 @@
         { "texte": "Vérifier la signature des images quand l'éditeur les signe, par exemple avec cosign.", "source": { "nom": "Sigstore : documentation", "url": "https://docs.sigstore.dev/" } },
         { "texte": "Afficher les valeurs par défaut du chart avec helm show values.", "source": { "nom": "Helm : helm show values", "url": "https://helm.sh/docs/helm/helm_show_values/" } },
         { "texte": "Générer les manifestes avec helm template pour les relire avant toute installation.", "source": { "nom": "Helm : helm template", "url": "https://helm.sh/docs/helm/helm_template/" } }
+      ]
+    },
+    {
+      "id": "gerer-certificats-secrets",
+      "phase": "integration",
+      "titre": "Gérer les certificats et les secrets d'une NF",
+      "competences": ["sec-secrets"],
+      "gestes": [
+        { "texte": "Émettre les certificats TLS des NF avec cert-manager, qui les renouvelle avant leur expiration.", "source": { "nom": "cert-manager : documentation", "url": "https://cert-manager.io/docs/" } },
+        { "texte": "Garder les secrets dans un gestionnaire de secrets, par exemple OpenBao, qui les chiffre avant de les stocker.", "source": { "nom": "OpenBao", "url": "https://openbao.org/" } },
+        { "texte": "Restreindre par RBAC la lecture des Secrets aux seuls comptes de service qui en ont besoin.", "source": { "nom": "Kubernetes : bonnes pratiques des secrets", "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/" } }
       ]
     },
     {
@@ -280,6 +304,18 @@
         { "texte": "Respecter l'ordre de mise à jour des composants : kube-apiserver d'abord, les kubelet ensuite.", "source": { "nom": "Kubernetes : politique d'écart de versions", "url": "https://kubernetes.io/releases/version-skew-policy/" } },
         { "texte": "Vider les nœuds un par un (kubectl drain), avec des PodDisruptionBudget en place.", "source": { "nom": "Kubernetes : vider un nœud sans risque", "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/" } },
         { "texte": "Scanner les images avec Trivy pour trouver vulnérabilités (CVE) et mauvaises configurations.", "source": { "nom": "Trivy : documentation", "url": "https://trivy.dev/" } }
+      ]
+    },
+    {
+      "id": "sauvegarder-restaurer",
+      "phase": "exploitation",
+      "titre": "Sauvegarder et restaurer la plateforme et les NF",
+      "competences": ["stockage-dr"],
+      "gestes": [
+        { "texte": "Sauvegarder etcd périodiquement : tous les objets Kubernetes y sont stockés.", "source": { "nom": "Kubernetes : exploiter etcd", "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/" } },
+        { "texte": "Sauvegarder les ressources et les volumes persistants des NF, par exemple avec Velero.", "source": { "nom": "Velero : documentation", "url": "https://velero.io/docs/main/" } },
+        { "texte": "Prendre des instantanés des volumes (VolumeSnapshot) quand le stockage le permet.", "source": { "nom": "Kubernetes : instantanés de volumes", "url": "https://kubernetes.io/docs/concepts/storage/volume-snapshots/" } },
+        { "texte": "Juger une sauvegarde à sa restauration : ce qu'on veut, ce sont des restaurations, pas des sauvegardes.", "source": { "nom": "Google SRE : Data Integrity", "url": "https://sre.google/sre-book/data-integrity/" } }
       ]
     }
   ]

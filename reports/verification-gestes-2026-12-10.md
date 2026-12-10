@@ -32,6 +32,18 @@ Chaque geste de `content/taches.json` a été confronté au texte de la page qu'
 - Seule la tâche « Déployer un cluster OpenShift » nomme une distribution : c'est son objet.
 - Un test du site simple garde ces deux règles : aucune distribution hors de la tâche qui la nomme, aucune source en répertoire 3GPP.
 
+## Trois tâches ajoutées (même jour)
+
+Chaque geste a été vérifié dans le texte de sa page avant d'être écrit.
+
+- **Onboarder une NF d'un nouvel éditeur** (intégration). Sources : CNTi Test Suite, ResourceQuota, Pod Security Standards, Harbor.
+- **Gérer les certificats et les secrets d'une NF** (intégration). Sources : cert-manager, OpenBao, bonnes pratiques des secrets Kubernetes.
+  - Pas de geste sur le TLS entre NF : la norme 3GPP TS 33.501 n'a pas pu être téléchargée et lue.
+  - La compétence « sécurité du SBA » n'est pas rattachée, pour ne pas afficher Istio comme seul maillage de services.
+- **Sauvegarder et restaurer la plateforme et les NF** (exploitation). Sources : etcd (Kubernetes), Velero, VolumeSnapshot, Google SRE (*Data Integrity*).
+
+On compte maintenant 26 tâches et 100 gestes. Les 76 adresses répondent.
+
 ## Ce qui reste
 
 - Les verdicts « appuyé » sur certaines pages longues de kubernetes.io reposent sur un résumé de l'outil de lecture, pas sur le texte intégral. Une relecture humaine sur ces pages reste utile.
