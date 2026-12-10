@@ -18,13 +18,14 @@
     {
       "id": "choisir-distribution",
       "phase": "cadrage",
-      "titre": "Choisir la distribution et l'éditeur",
-      "competences": ["evaluation-fournisseurs", "distrib-alt", "ocp-rds"],
-      "fiche": "design-reference",
+      "titre": "Choisir la distribution selon les NF à héberger",
+      "competences": ["evaluation-fournisseurs", "cnf-exigences"],
+      "fiche": "ao-exigences-cnf",
       "gestes": [
-        { "texte": "Vérifier que la distribution est certifiée conforme Kubernetes par la CNCF, pour la version que vous visez.", "source": { "nom": "CNCF : programme de conformité logicielle", "url": "https://www.cncf.io/training/certification/software-conformance/" } },
-        { "texte": "Demander aux éditeurs de NF les distributions et versions qu'ils supportent : l'interopérabilité est la 2e préoccupation des opérateurs.", "source": { "nom": "CNCF : micro-enquête telco (2022)", "url": "https://www.cncf.io/blog/2022/08/02/cncf-telco-microsurvey-cloud-native-network-functions-with-kubernetes-are-coming-but-interoperability-and-portability-are-priorities" } },
-        { "texte": "Comparer le rythme des versions de chaque distribution candidate à celui de Kubernetes, dont seules les trois dernières versions mineures sont maintenues.", "source": { "nom": "Kubernetes : versions et maintenance", "url": "https://kubernetes.io/releases/" } }
+        { "texte": "Partir des NF à héberger : demander à chaque éditeur de NF les distributions et versions qu'il supporte, et sur quelle configuration.", "source": { "nom": "CNCF : micro-enquête telco (2022)", "url": "https://www.cncf.io/blog/2022/08/02/cncf-telco-microsurvey-cloud-native-network-functions-with-kubernetes-are-coming-but-interoperability-and-portability-are-priorities/" } },
+        { "texte": "Croiser les réponses : la distribution candidate doit être supportée par l'éditeur de chaque NF, version comprise.", "source": { "nom": "CNCF : micro-enquête telco (2022)", "url": "https://www.cncf.io/blog/2022/08/02/cncf-telco-microsurvey-cloud-native-network-functions-with-kubernetes-are-coming-but-interoperability-and-portability-are-priorities/" } },
+        { "texte": "Vérifier que la distribution retenue est certifiée conforme Kubernetes par la CNCF, pour la version visée.", "source": { "nom": "CNCF : programme de conformité logicielle", "url": "https://www.cncf.io/training/certification/software-conformance/" } },
+        { "texte": "Comparer le rythme des versions de la distribution à celui de Kubernetes, dont seules les trois dernières versions mineures sont maintenues.", "source": { "nom": "Kubernetes : versions et maintenance", "url": "https://kubernetes.io/releases/" } }
       ]
     },
     {
