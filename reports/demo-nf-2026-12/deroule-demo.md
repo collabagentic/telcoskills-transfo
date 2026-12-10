@@ -5,7 +5,7 @@ Durée : 15 minutes de démo, puis 15 minutes d'échange. Site : https://telcosk
 ## La veille
 
 - [ ] Relire au moins `onboarding-cnf` et `appliance-cnf` (voir `relecture-fiches-nf.md`) et les passer à « relu ».
-- [ ] Décider du rattachement de « Exigences d'infrastructure d'une NF » : sans correction, ce lien ouvre la fiche d'appel d'offres.
+- [x] Rattacher « Exigences d'infrastructure d'une NF » à `onboarding-cnf` (fait le 2026-12-10, à mettre en production).
 - [ ] Relire les six textes du trajet CNF (`src/composants/trajet-cnf.ts`), encore en brouillon.
 - [ ] Tester l'adresse depuis le réseau Orange et le poste de démo : proxy, filtrage de vercel.app.
 - [ ] Prévoir une solution de secours si le réseau bloque : partage d'écran depuis un autre réseau, ou captures.
