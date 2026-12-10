@@ -9,8 +9,13 @@ export const metadata: Metadata = { title: "Mes tâches" };
 export default function PageMesTaches() {
   return (
     <>
-      <h1 className="titre">Mes tâches</h1>
-      <p className="chapo">Dans l'ordre de la NF journey. Cochez « Fait » au fur et à mesure : c'est enregistré dans votre navigateur.</p>
+      <section className="hero">
+        <p className="surtitre">Votre liste</p>
+        <h1 className="hero-titre">
+          Mes <span className="degrade">tâches</span>
+        </h1>
+        <p className="hero-chapo">Dans l'ordre de la NF journey. Cochez « Fait » au fur et à mesure : c'est enregistré dans votre navigateur.</p>
+      </section>
       <MesTaches taches={vuesTaches(chargerContenu())} />
     </>
   );

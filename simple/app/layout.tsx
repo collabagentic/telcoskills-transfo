@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import { LienMesTaches } from "@/composants/LienMesTaches";
 import { chargerContenu } from "@/lib/contenu";
 import { SITE_EXISTANT } from "@/lib/vues";
 
@@ -26,21 +27,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="evitement" href="#contenu">
           Aller au contenu
         </a>
-        <div className="cadre">
-          <header className="entete">
+        <header className="entete">
+          <div className="cadre entete-cadre">
             <Link className="marque" href="/">
-              Telco<span>Skills</span>
+              <span className="marque-signe" aria-hidden="true" />
+              <span>
+                Telco<span className="marque-accent">Skills</span>
+              </span>
             </Link>
-            {statut === "brouillon" ? <span className="etat">Contenu en relecture</span> : null}
-          </header>
-          <main id="contenu">{children}</main>
-          <footer className="pied">
+            <nav className="entete-nav" aria-label="Principale">
+              {statut === "brouillon" ? <span className="etat">En relecture</span> : null}
+              <LienMesTaches />
+            </nav>
+          </div>
+        </header>
+        <main id="contenu" className="cadre">
+          {children}
+        </main>
+        <footer className="pied">
+          <div className="cadre">
             <p>
               Gratuit, sans compte, rien n'est envoyé : vos choix restent dans votre navigateur. Pour aller plus loin, les fiches du{" "}
               <a href={SITE_EXISTANT}>site TelcoSkills complet</a>.
             </p>
-          </footer>
-        </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
