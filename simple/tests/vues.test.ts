@@ -33,6 +33,18 @@ describe("les tâches à l'écran", () => {
     expect(t.gestes[0].texte).toMatch(/éditeur/);
   });
 
+  it("n'affichent une distribution que sur la tâche qui la nomme", () => {
+    for (const t of vues) {
+      if (/openshift/i.test(t.titre)) continue;
+      expect(t.outils.join(" "), t.id).not.toMatch(/openshift|okd|sylva|rancher|tanzu/i);
+      expect(t.gestes.map((g) => g.texte).join(" "), t.id).not.toMatch(/openshift|okd|sylva|rancher|tanzu/i);
+    }
+  });
+
+  it("citent des sources lisibles, jamais un simple répertoire de fichiers 3GPP", () => {
+    for (const t of vues) for (const g of t.gestes) expect(g.source.url, `${t.id} : ${g.texte}`).not.toMatch(/3gpp\.org\/ftp/);
+  });
+
   it("renvoient la fiche choisie à la main vers le site existant", () => {
     expect(vues.find((x) => x.id === "automatiser-deploiement")!.comprendre?.url).toBe(`${SITE_EXISTANT}/fiche/changement-pr`);
   });
