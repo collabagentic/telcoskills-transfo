@@ -42,7 +42,7 @@ Chaque geste a été vérifié dans le texte de sa page avant d'être écrit.
   - La compétence « sécurité du SBA » n'est pas rattachée, pour ne pas afficher Istio comme seul maillage de services.
 - **Sauvegarder et restaurer la plateforme et les NF** (exploitation). Sources : etcd (Kubernetes), Velero, VolumeSnapshot, Google SRE (*Data Integrity*).
 
-On compte maintenant 26 tâches et 100 gestes. Les 76 adresses répondent.
+On compte maintenant 26 tâches et 101 gestes (« Mettre à jour la plateforme » en a gagné un pendant la relecture de neutralité). Les 76 adresses répondent.
 
 ## Ce qui reste
 
