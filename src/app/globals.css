@@ -1058,6 +1058,11 @@ details summary {
 .vue-metro {
   height: 40rem;
 }
+/* React Flow écrit « pointer-events: none » sur les nœuds ni déplaçables ni sélectionnables : le fond de plan
+   recevait le clic. Nos nœuds contiennent des liens vers les fiches ; le lien reprend les clics (Carte, Arbre, Métro). */
+.carte .react-flow__node a[href] {
+  pointer-events: auto;
+}
 .vue-arbre .etape {
   padding: var(--e-2) var(--e-3);
 }

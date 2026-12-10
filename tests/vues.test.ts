@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { donneesPubliques } from "@/contenu/publiques";
 import { blocsProgramme, recombiner } from "@/lib/parcours";
@@ -9,6 +11,11 @@ const blocs = blocsProgramme(feuille);
 const etapes = blocs.flatMap((b) => b.etapes);
 
 describe("vues Arbre et Métro du cockpit", () => {
+  it("les étapes des vues restent cliquables malgré le « pointer-events: none » de React Flow", () => {
+    const css = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
+    expect(css).toMatch(/\.carte \.react-flow__node a\[href\]\s*\{\s*pointer-events:\s*auto;/);
+  });
+
   it("rangs : un prérequis a toujours un rang plus petit", () => {
     const r = rangs(etapes);
     for (const e of etapes) for (const p of e.prerequis) if (r.has(p)) expect(r.get(p)!).toBeLessThan(r.get(e.id)!);
