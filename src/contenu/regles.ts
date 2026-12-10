@@ -119,5 +119,14 @@ export function verifierContenu(c: Contenu): string[] {
     for (const x of o.competences) if (!competences.has(x)) err(17, `outil « ${o.id} » : la compétence « ${x} » n'existe pas.`);
   }
 
+  // 18. Tâches du parcours : identifiants uniques, phase du projet et compétences existantes.
+  const phases = new Set(c.projet.phases.map((p) => p.id));
+  for (const id of new Set(doublons(c.taches.taches.map((t) => t.id)))) err(18, `tâche en double : « ${id} ».`);
+  for (const t of c.taches.taches) {
+    if (!phases.has(t.phase)) err(18, `tâche « ${t.id} » : la phase « ${t.phase} » n'existe pas dans le projet.`);
+    for (const x of t.competences) if (!competences.has(x)) err(18, `tâche « ${t.id} » : la compétence « ${x} » n'existe pas.`);
+    if (t.fiche && !c.fiches.some((f) => f.id === t.fiche)) err(18, `tâche « ${t.id} » : la fiche « ${t.fiche} » n'existe pas.`);
+  }
+
   return erreurs;
 }

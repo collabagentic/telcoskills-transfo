@@ -1,0 +1,360 @@
+/* Parcours par tâches : trois écrans, une seule chose à faire par écran. Couleurs : jetons de tokens.css uniquement. */
+
+.pt {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--e-8) var(--e-4) var(--e-16);
+}
+.pt-tete {
+  max-width: var(--lecture);
+  margin-bottom: var(--e-8);
+}
+.pt-tete h1 {
+  font-size: var(--t-xxl);
+  line-height: 1.1;
+  margin: var(--e-2) 0 var(--e-4);
+  outline: none;
+}
+.pt-rubrique {
+  color: var(--accent-texte);
+  font-weight: 600;
+  font-size: var(--t-s);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pt-chapeau {
+  color: var(--encre-2);
+  font-size: var(--t-l);
+  line-height: 1.5;
+}
+.pt-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--r-pilule);
+  background: var(--accent-surface-1);
+  color: var(--accent-texte);
+  font-size: var(--t-s);
+  font-weight: 700;
+  flex: none;
+}
+
+/* 1. Choix des tâches, le long de la NF journey */
+.pt-journey {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--e-6) var(--e-4);
+}
+.pt-phase h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-size: var(--t-m);
+  margin: 0 0 var(--e-3);
+  padding-bottom: var(--e-2);
+  border-bottom: 2px solid var(--filet);
+}
+.pt-phase ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--e-2);
+}
+.pt-tache {
+  display: flex;
+  gap: var(--e-3);
+  align-items: flex-start;
+  min-height: 44px;
+  padding: var(--e-3);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-l);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: border-color var(--d-rapide) var(--courbe), background var(--d-rapide) var(--courbe);
+}
+.pt-tache:hover {
+  border-color: var(--accent-filet);
+}
+.pt-tache input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.1rem;
+  accent-color: var(--accent);
+  flex: none;
+}
+.pt-tache-cochee {
+  border-color: var(--accent);
+  background: var(--accent-surface-1);
+  font-weight: 600;
+}
+.pt-barre {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-4);
+  margin-top: var(--e-8);
+  padding: var(--e-4);
+  background: var(--barre-fond);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-l);
+  backdrop-filter: blur(8px);
+}
+.pt-barre p {
+  margin: 0;
+  color: var(--encre-2);
+  font-weight: 600;
+}
+.pt-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 52px;
+  padding: var(--e-3) var(--e-6);
+  border: 0;
+  border-radius: var(--r-pilule);
+  background: var(--accent);
+  color: var(--accent-encre);
+  font: inherit;
+  font-size: var(--t-l);
+  font-weight: 700;
+  cursor: pointer;
+}
+.pt-bouton:disabled {
+  background: var(--filet-fort);
+  cursor: not-allowed;
+}
+.pt-lien-bouton {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--accent-texte);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 2. Le paysage des outils */
+.pt-paysage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: var(--e-4);
+}
+.pt-categorie h2 {
+  font-size: var(--t-s);
+  color: var(--encre-2);
+  margin: 0 0 var(--e-2);
+}
+.pt-categorie ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1);
+}
+.pt-outil {
+  padding: var(--e-1) var(--e-2);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-s);
+  background: var(--surface-1);
+  font-size: var(--t-s);
+  animation: pt-apparait var(--d-lente) var(--courbe) both;
+  transition: opacity var(--d-lente) var(--courbe), background var(--d-lente) var(--courbe), color var(--d-lente) var(--courbe), border-color var(--d-lente) var(--courbe);
+}
+.pt-paysage-tri .pt-outil {
+  opacity: 0.25;
+}
+.pt-paysage-tri .pt-outil-allume {
+  opacity: 1;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-encre);
+  font-weight: 600;
+}
+@keyframes pt-apparait {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.pt-suite {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  margin-top: var(--e-8);
+  padding: var(--e-3);
+  min-height: 52px;
+  background: var(--barre-fond);
+  backdrop-filter: blur(8px);
+}
+
+/* 3. Le parcours dédié */
+.pt-fil {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--e-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+.pt-fil li {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--r-pilule);
+  color: var(--encre-3);
+  font-size: var(--t-xs);
+}
+.pt-fil li:not(.pt-fil-actif) .pt-num {
+  background: var(--fond);
+  color: var(--encre-3);
+}
+.pt-fil-actif {
+  background: var(--accent-surface-1);
+  color: var(--encre);
+  font-weight: 600;
+}
+.pt-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--e-4);
+  max-width: 48rem;
+}
+.pt-carte {
+  position: relative;
+  padding: var(--e-6);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-l);
+  background: var(--surface-1);
+}
+.pt-carte-faite {
+  background: var(--fond);
+}
+.pt-carte-faite h2 {
+  color: var(--encre-3);
+  text-decoration: line-through;
+}
+.pt-carte-phase {
+  margin: 0;
+  color: var(--encre-3);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pt-carte h2 {
+  font-size: var(--t-xl);
+  margin: var(--e-1) 0 var(--e-4);
+  padding-right: 5rem;
+}
+.pt-comment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e-2) var(--e-3);
+  padding: var(--e-4);
+  border-radius: var(--r-l);
+  background: var(--accent-surface-1);
+  border: 1px solid var(--accent-filet);
+  color: var(--encre);
+  text-decoration: none;
+}
+.pt-comment:hover .pt-comment-titre {
+  text-decoration: underline;
+}
+.pt-comment-etiquette {
+  color: var(--accent-texte);
+  font-weight: 700;
+  font-size: var(--t-s);
+}
+.pt-comment-titre {
+  font-weight: 600;
+  flex: 1 1 16rem;
+}
+.pt-comment-temps {
+  color: var(--encre-2);
+  font-size: var(--t-s);
+}
+.pt-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  margin: var(--e-4) 0 0;
+  font-size: var(--t-s);
+}
+.pt-outils span {
+  color: var(--encre-2);
+}
+.pt-outils b {
+  padding: var(--e-1) var(--e-2);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-s);
+  font-weight: 600;
+}
+.pt-plus {
+  margin-top: var(--e-4);
+  font-size: var(--t-s);
+  color: var(--encre-2);
+}
+.pt-plus summary {
+  cursor: pointer;
+  min-height: 32px;
+}
+.pt-faite {
+  position: absolute;
+  top: var(--e-6);
+  right: var(--e-6);
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pt-faite input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--teinte-ok);
+}
+.pt-modifier {
+  margin-top: var(--e-8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-outil {
+    animation: none;
+    transition: none;
+  }
+}
+@media (max-width: 40rem) {
+  .pt-tete h1 {
+    font-size: var(--t-xl);
+  }
+  .pt-barre {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pt-bouton {
+    justify-content: center;
+  }
+  .pt-carte h2 {
+    font-size: var(--t-l);
+  }
+  /* Sur petit écran, le fil ne garde que les phases du parcours : les neuf occupaient tout l'écran. */
+  .pt-fil li:not(.pt-fil-actif) {
+    display: none;
+  }
+}

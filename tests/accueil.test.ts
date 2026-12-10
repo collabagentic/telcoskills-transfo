@@ -36,15 +36,14 @@ describe("accueil : la valeur d'abord, un seul bouton vers les questions", () =>
     expect(css, "aucune animation sans fin sur l'accueil").not.toMatch(/infinite/);
   });
 
-  it("le bouton mène aux questions, et la page garde des portes vers le projet, les outils et les compétences", () => {
-    expect(vue).toContain('href="/commencer"');
+  it("le bouton mène au parcours par tâches, et la page garde des portes vers le projet, les outils et les compétences", () => {
+    expect(vue).toContain('href="/parcours"');
     for (const href of ['href="/projet"', 'href="/outils"', 'href="/competences"']) expect(vue).toContain(href);
   });
 
-  it("qui a déjà répondu voit l'accueil, avec un bouton pour reprendre son chemin, sans bascule automatique", () => {
+  it("qui a déjà coché des tâches voit l'accueil, avec un bouton pour reprendre son parcours, sans bascule automatique", () => {
     expect(vue).not.toContain("router.replace(");
-    expect(vue).toContain('"/cockpit"');
-    expect(vue).toContain("Reprendre mon chemin");
+    expect(vue).toContain("Reprendre mon parcours");
   });
 
   it("la dernière question affiche la première action, et le cockpit est à un clic", () => {

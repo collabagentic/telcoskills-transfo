@@ -1,0 +1,29 @@
+{
+  "statut": "brouillon",
+  "source": "Tâches tirées des activités du projet fil rouge (content/projet.json), reformulées en gestes concrets. Elles ne portent aucune affirmation technique : elles renvoient aux fiches et aux compétences sourcées.",
+  "taches": [
+    { "id": "exigences-service", "phase": "cadrage", "titre": "Formuler les exigences de service d'une NF", "competences": ["sre-slo", "archi-5g"], "fiche": "cinq-neuf" },
+    { "id": "choisir-distribution", "phase": "cadrage", "titre": "Choisir la distribution et l'éditeur", "competences": ["evaluation-fournisseurs", "distrib-alt", "ocp-rds"], "fiche": "design-reference" },
+    { "id": "concevoir-caas", "phase": "design", "titre": "Concevoir le CaaS : sites, stockage, haute disponibilité", "competences": ["k8s-archi", "ocp-multicluster", "ceph", "ha-geo"], "fiche": "flotte-clusters" },
+    { "id": "concevoir-reseaux", "phase": "design", "titre": "Concevoir les réseaux de la plateforme", "competences": ["archi-reseau-support", "cni", "multus", "sriov", "lb-bgp"], "fiche": "vlan-reseaux-cluster" },
+    { "id": "traduire-besoins-nf", "phase": "design", "titre": "Traduire les besoins d'une NF en exigences de plateforme", "competences": ["matrice-exigences", "cnf-exigences", "cnf-onboarding"] },
+    { "id": "dimensionner", "phase": "dimensionnement", "titre": "Dimensionner un cluster pour des NF", "competences": ["dimensionnement", "perf-hugepages", "perf-profile"] },
+    { "id": "matrice-flux", "phase": "dimensionnement", "titre": "Écrire la matrice de flux et le plan d'IP", "competences": ["reseau-ip", "sctp-flux", "hld-lld"], "fiche": "matrice-networkpolicy" },
+    { "id": "deployer-openshift", "phase": "plateforme", "titre": "Déployer un cluster OpenShift", "competences": ["ocp-install", "ocp-operators", "k8s-archi", "linux"] },
+    { "id": "reseaux-secondaires", "phase": "plateforme", "titre": "Configurer les réseaux secondaires et SR-IOV", "competences": ["multus", "sriov", "dpdk"] },
+    { "id": "automatiser-deploiement", "phase": "plateforme", "titre": "Automatiser le déploiement", "competences": ["gitops", "ansible-python", "git-ci"], "fiche": "changement-pr" },
+    { "id": "durcir-plateforme", "phase": "plateforme", "titre": "Durcir la plateforme", "competences": ["sec-durcissement", "sec-secrets", "sec-reseau"] },
+    { "id": "recevoir-livrables", "phase": "integration", "titre": "Recevoir et contrôler les livrables d'un éditeur", "competences": ["onboarding-editeur", "helm-cnf", "helm"] },
+    { "id": "deployer-coeur-lab", "phase": "integration", "titre": "Déployer un cœur 5G en laboratoire", "competences": ["deploiement-lab", "amf", "smf-upf", "nrf-scp"] },
+    { "id": "chaine-cicd", "phase": "integration", "titre": "Brancher une chaîne CI/CD d'intégration", "competences": ["ci-cd-integration", "tests-config", "gitops"] },
+    { "id": "simuler-terminaux", "phase": "tests", "titre": "Simuler des terminaux et le réseau d'accès", "competences": ["simulation-ran-ue", "enregistrement"] },
+    { "id": "mesurer-performance", "phase": "tests", "titre": "Mesurer la performance d'une NF", "competences": ["tests-perf", "bench-dimensionnement"] },
+    { "id": "eprouver-resilience", "phase": "tests", "titre": "Éprouver la résilience d'une NF", "competences": ["chaos", "resilience-nf"] },
+    { "id": "derouler-recette", "phase": "recette", "titre": "Dérouler la recette d'une NF", "competences": ["recette", "kpi-5gc"] },
+    { "id": "ecrire-runbooks", "phase": "recette", "titre": "Écrire les runbooks et préparer l'astreinte", "competences": ["runbooks", "incident-astreinte"] },
+    { "id": "mettre-en-production", "phase": "production", "titre": "Mettre une NF en production sans coupure", "competences": ["upgrade-nf", "gestion-changement"] },
+    { "id": "superviser-nf", "phase": "exploitation", "titre": "Superviser une NF", "competences": ["obs-metrics", "alerting-utile", "obs-dash", "kpi-5gc"] },
+    { "id": "diagnostiquer-incident", "phase": "exploitation", "titre": "Diagnostiquer un incident", "competences": ["analyse-incident", "k8s-troubleshoot", "traces"] },
+    { "id": "mettre-a-jour", "phase": "exploitation", "titre": "Mettre à jour la plateforme sans coupure", "competences": ["ocp-upgrade", "upgrade-nf", "gestion-vulns"] }
+  ]
+}

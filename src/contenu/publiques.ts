@@ -2,6 +2,22 @@ import { chargerContenu } from "./charger";
 import { raisonProjet, usagesProjet } from "./projet";
 import { tempsLecture, titreFiche } from "./lecture";
 import type { CompetenceGraphe, QuestionLite } from "@/lib/parcours";
+import type { DonneesTaches } from "@/lib/taches";
+
+/** Données légères du parcours par tâches : phases de la NF journey, tâches, paysage des outils, fiches. */
+export function donneesTaches(): DonneesTaches {
+  const c = chargerContenu();
+  const fichesDe = new Map<string, string[]>();
+  for (const f of c.fiches) for (const id of f.competences) fichesDe.set(id, [...(fichesDe.get(id) ?? []), f.id]);
+  return {
+    phases: c.projet.phases.map((p) => ({ id: p.id, titre: p.titre })),
+    taches: c.taches.taches,
+    categories: c.outils.categories.map((k) => ({ id: k.id, libelle: k.libelle })),
+    outils: c.outils.outils.map((o) => ({ id: o.id, nom: o.nom, categorie: o.categorie, competences: o.competences })),
+    graphe: c.competences.map((x) => ({ id: x.id, titre: x.titre, prerequis: x.prerequis, fiches: fichesDe.get(x.id) ?? [] })),
+    fiches: Object.fromEntries(c.fiches.map((f) => [f.id, { id: f.id, titre: titreFiche(f), temps: tempsLecture(f) }])),
+  };
+}
 
 /** Données légères passées aux composants client (jamais le contenu entier : les textes de fiche restent dans le HTML statique). */
 export type FicheLite = {

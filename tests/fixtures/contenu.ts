@@ -38,6 +38,7 @@ const competence = (id: string, prerequis: string[] = []) => ({
 export function contenuValide(): Contenu {
   const fiches = [fiche("f1"), fiche("n1", "nouveaute", ["c2"])];
   return {
+    taches: { statut: "brouillon", source: "Source.", taches: [{ id: "t1", phase: "ph1", titre: "Tâche 1", competences: ["c1"] }] },
     projet: {
       id: "p",
       titre: "Projet",

@@ -250,9 +250,33 @@ export const outilsSchema = z
   .strict();
 export type Outils = z.infer<typeof outilsSchema>;
 
+/** Les tâches à cocher du parcours par tâches : chacune rattachée à une phase de la NF journey et à des compétences. */
+export const tachesSchema = z
+  .object({
+    statut,
+    source: texte(400),
+    taches: z
+      .array(
+        z
+          .object({
+            id: identifiant,
+            phase: identifiant,
+            titre: texte(80),
+            competences: z.array(identifiant).min(1),
+            /** Fiche « Comment faire » choisie à la main ; sinon, la première fiche des compétences. */
+            fiche: identifiant.optional(),
+          })
+          .strict(),
+      )
+      .min(1),
+  })
+  .strict();
+export type Taches = z.infer<typeof tachesSchema>;
+
 export type Contenu = {
   projet: Projet;
   outils: Outils;
+  taches: Taches;
   contexte: Contexte;
   domaines: Domaine[];
   competences: Competence[];
