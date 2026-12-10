@@ -71,7 +71,8 @@
   "competences": [
     "onboarding-editeur",
     "dossier-integration",
-    "matrice-exigences"
+    "matrice-exigences",
+    "cnf-exigences"
   ],
   "technos": [
     "helm"
