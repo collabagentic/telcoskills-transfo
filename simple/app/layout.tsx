@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
-import { chargerContenu, SITE_EXISTANT } from "@/lib/contenu";
+import { chargerContenu } from "@/lib/contenu";
+import { SITE_EXISTANT } from "@/lib/vues";
 
 const geist = Geist({ subsets: ["latin"], variable: "--police-texte", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--police-mono", display: "swap" });

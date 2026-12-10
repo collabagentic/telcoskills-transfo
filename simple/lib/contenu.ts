@@ -4,9 +4,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 
-/** Adresse du site existant, où vivent les fiches « Pour comprendre ». */
-export const SITE_EXISTANT = "https://telcoskills-transfo.vercel.app";
-
 const identifiant = z.string().regex(/^[a-z0-9-]+$/);
 const texte = (max: number) => z.string().trim().min(1).max(max);
 
@@ -38,14 +35,14 @@ const outilsSchema = z
   })
   .passthrough();
 const ficheSchema = z
-  .object({ id: identifiant, genre: z.string(), titre: z.string().nullish(), avant: z.string().nullish(), apres: z.string() })
+  .object({ id: identifiant, genre: z.string(), titre: z.string().nullish(), avant: z.string().nullish(), apres: z.string(), competences: z.array(identifiant).optional() })
   .passthrough();
 
 export type Geste = z.infer<typeof gesteSchema>;
 export type Tache = z.infer<typeof tacheSchema>;
 export type Phase = { id: string; titre: string };
 export type Outil = { id: string; nom: string; categorie: string; competences: string[] };
-export type FicheLite = { id: string; titre: string };
+export type FicheLite = { id: string; titre: string; competences: string[] };
 
 export type Contenu = {
   statut: "brouillon" | "relu";
@@ -111,7 +108,7 @@ export function chargerContenu(dossier = trouverDossierContenu()): Contenu {
     .readdirSync(dossierFiches)
     .filter((f) => f.endsWith(".json"))
     .map((f) => ficheSchema.parse(lire(path.join(dossierFiches, f))))
-    .map((f) => ({ id: f.id, titre: titreFiche(f) }));
+    .map((f) => ({ id: f.id, titre: titreFiche(f), competences: f.competences ?? [] }));
   const dossierCompetences = path.join(dossier, "competences");
   const competences = fs
     .readdirSync(dossierCompetences)

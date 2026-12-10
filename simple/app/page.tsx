@@ -1,30 +1,18 @@
+import { Choisir } from "@/composants/Choisir";
 import { chargerContenu } from "@/lib/contenu";
+import { vuesPhases } from "@/lib/vues";
 
-// Socle : la NF journey et ses tâches, en lecture. La sélection (cases à cocher) arrive à l'étape des écrans.
+/** Écran « Choisir » : on coche ce qu'on veut faire, le long de la NF journey. */
 export default function Accueil() {
-  const { phases, taches } = chargerContenu();
+  const c = chargerContenu();
   return (
     <>
       <h1 className="titre">Que voulez-vous faire ?</h1>
       <p className="chapo">
-        Déployer un cluster, automatiser le déploiement, superviser une fonction réseau… Le long de la NF journey, chaque tâche donne
-        ses gestes concrets, chacun avec sa documentation officielle.
+        Cochez vos tâches, le long de la NF journey. Pour chacune, vous obtenez les gestes concrets, chacun avec sa documentation
+        officielle.
       </p>
-      <ol className="phases">
-        {phases.map((p, i) => (
-          <li key={p.id} className="phase">
-            <span className="phase-num">Phase {i + 1}</span>
-            <h2>{p.titre}</h2>
-            <ul>
-              {taches
-                .filter((t) => t.phase === p.id)
-                .map((t) => (
-                  <li key={t.id}>{t.titre}</li>
-                ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+      <Choisir phases={vuesPhases(c)} taches={c.taches.map((t) => ({ id: t.id, titre: t.titre, phase: t.phase }))} />
     </>
   );
 }
