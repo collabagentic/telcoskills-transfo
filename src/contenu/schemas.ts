@@ -263,8 +263,10 @@ export const tachesSchema = z
             phase: identifiant,
             titre: texte(80),
             competences: z.array(identifiant).min(1),
-            /** Fiche « Comment faire » choisie à la main ; sinon, la première fiche des compétences. */
+            /** Fiche « Pour comprendre » choisie à la main ; sinon, la première fiche des compétences. */
             fiche: identifiant.optional(),
+            /** « Comment faire » : trois à cinq gestes concrets, chacun appuyé sur une documentation officielle. */
+            gestes: z.array(z.object({ texte: texte(160), source: sourceSchema }).strict()).min(3).max(5),
           })
           .strict(),
       )

@@ -23,6 +23,14 @@ describe("parcours par tâches", () => {
     }
   });
 
+  it("chaque tâche a trois à cinq gestes, chacun avec une source en https", () => {
+    for (const t of d.taches) {
+      expect(t.gestes.length, t.id).toBeGreaterThanOrEqual(3);
+      expect(t.gestes.length, t.id).toBeLessThanOrEqual(5);
+      for (const g of t.gestes) expect(g.source.url, `${t.id} : ${g.texte}`).toMatch(/^https:\/\//);
+    }
+  });
+
   it("une fiche choisie à la main passe avant la première fiche des compétences", () => {
     const [e] = construireParcours(d, ["automatiser-deploiement"]);
     expect(e.commentFaire.href).toBe("/fiche/changement-pr");

@@ -38,8 +38,11 @@ Chaque écran du parcours montre ce fil, pour que la personne voie où se situen
 
 ## Ce qui est neuf, et donc en brouillon
 
-- `content/taches.json` : la liste des tâches, leur phase, leurs compétences. Une tâche ne porte aucune affirmation technique : elle renvoie aux fiches sourcées.
-- **À rédiger ensuite, pour aller au bout de « pas de théorie » :** trois à cinq gestes par tâche, chacun sourcé (documentation officielle). Les fiches actuelles sont des transpositions (« votre X, version Y ») : utiles, mais plus explicatives que pratiques.
+- `content/taches.json` : la liste des tâches, leur phase et leurs compétences.
+- **Les gestes (rédigés le 2026-12-10) :** trois à cinq par tâche, 89 en tout. Chacun cite une documentation officielle (Kubernetes, OKD, Helm, 3GPP, Prometheus, Google SRE…).
+  - Les 65 adresses citées répondent.
+  - Les gestes les plus précis, ceux qui nomment une commande, un objet ou un chiffre, ont été confrontés au texte de leur page ; six ont été resserrés.
+- À l'écran, les gestes sont le « Comment faire ». La fiche devient « Pour comprendre », en second.
 
 ## Limites connues du prototype
 

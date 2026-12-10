@@ -66,7 +66,7 @@ function Choix({
         <h1 ref={titre} tabIndex={-1}>
           Que voulez-vous faire ?
         </h1>
-        <p className="pt-chapeau">Cochez vos tâches, de la conception à l’exploitation. Nous vous construisons un parcours dédié : une fiche concrète par tâche, les outils qui servent, rien de plus.</p>
+        <p className="pt-chapeau">Cochez vos tâches, de la conception à l’exploitation. Nous vous construisons un parcours dédié : les gestes à faire pour chaque tâche, les outils qui servent, rien de plus.</p>
       </header>
 
       <ol className="pt-journey">
@@ -198,7 +198,7 @@ function Parcours({
           {elements.length} tâche{elements.length > 1 ? "s" : ""}, dans l’ordre du trajet.
         </h1>
         <p className="pt-chapeau">
-          Pour chaque tâche : la fiche qui dit comment faire, et les outils qui servent. {nbFaites > 0 ? `${nbFaites} sur ${elements.length} déjà faite${nbFaites > 1 ? "s" : ""}.` : ""}
+          Pour chaque tâche : les gestes à faire, chacun avec sa documentation officielle, et les outils qui servent. {nbFaites > 0 ? `${nbFaites} sur ${elements.length} déjà faite${nbFaites > 1 ? "s" : ""}.` : ""}
         </p>
       </header>
 
@@ -218,8 +218,20 @@ function Parcours({
             <li key={e.tache.id} className={`pt-carte${faite ? " pt-carte-faite" : ""}`}>
               <p className="pt-carte-phase">{e.phase.titre}</p>
               <h2>{e.tache.titre}</h2>
+              <h3 className="pt-gestes-titre">Comment faire</h3>
+              <ol className="pt-gestes">
+                {e.tache.gestes.map((g) => (
+                  <li key={g.texte}>
+                    <span>{g.texte}</span>{" "}
+                    <a className="pt-source" href={g.source.url} target="_blank" rel="noopener noreferrer">
+                      {g.source.nom}
+                      <span className="sr-only"> (ouvre un nouvel onglet)</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
               <Link className="pt-comment" href={e.commentFaire.href}>
-                <span className="pt-comment-etiquette">Comment faire</span>
+                <span className="pt-comment-etiquette">Pour comprendre</span>
                 <span className="pt-comment-titre">{e.commentFaire.titre}</span>
                 {e.commentFaire.temps ? <span className="pt-comment-temps">{e.commentFaire.temps} min</span> : null}
                 <span aria-hidden="true">→</span>

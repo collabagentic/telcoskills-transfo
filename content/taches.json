@@ -1,29 +1,284 @@
 {
   "statut": "brouillon",
-  "source": "Tâches tirées des activités du projet fil rouge (content/projet.json), reformulées en gestes concrets. Elles ne portent aucune affirmation technique : elles renvoient aux fiches et aux compétences sourcées.",
+  "source": "Tâches tirées des activités du projet fil rouge (content/projet.json), reformulées en gestes concrets. Chaque geste renvoie à une documentation officielle ; les explications restent dans les fiches sourcées.",
   "taches": [
-    { "id": "exigences-service", "phase": "cadrage", "titre": "Formuler les exigences de service d'une NF", "competences": ["sre-slo", "archi-5g"], "fiche": "cinq-neuf" },
-    { "id": "choisir-distribution", "phase": "cadrage", "titre": "Choisir la distribution et l'éditeur", "competences": ["evaluation-fournisseurs", "distrib-alt", "ocp-rds"], "fiche": "design-reference" },
-    { "id": "concevoir-caas", "phase": "design", "titre": "Concevoir le CaaS : sites, stockage, haute disponibilité", "competences": ["k8s-archi", "ocp-multicluster", "ceph", "ha-geo"], "fiche": "flotte-clusters" },
-    { "id": "concevoir-reseaux", "phase": "design", "titre": "Concevoir les réseaux de la plateforme", "competences": ["archi-reseau-support", "cni", "multus", "sriov", "lb-bgp"], "fiche": "vlan-reseaux-cluster" },
-    { "id": "traduire-besoins-nf", "phase": "design", "titre": "Traduire les besoins d'une NF en exigences de plateforme", "competences": ["matrice-exigences", "cnf-exigences", "cnf-onboarding"] },
-    { "id": "dimensionner", "phase": "dimensionnement", "titre": "Dimensionner un cluster pour des NF", "competences": ["dimensionnement", "perf-hugepages", "perf-profile"] },
-    { "id": "matrice-flux", "phase": "dimensionnement", "titre": "Écrire la matrice de flux et le plan d'IP", "competences": ["reseau-ip", "sctp-flux", "hld-lld"], "fiche": "matrice-networkpolicy" },
-    { "id": "deployer-openshift", "phase": "plateforme", "titre": "Déployer un cluster OpenShift", "competences": ["ocp-install", "ocp-operators", "k8s-archi", "linux"] },
-    { "id": "reseaux-secondaires", "phase": "plateforme", "titre": "Configurer les réseaux secondaires et SR-IOV", "competences": ["multus", "sriov", "dpdk"] },
-    { "id": "automatiser-deploiement", "phase": "plateforme", "titre": "Automatiser le déploiement", "competences": ["gitops", "ansible-python", "git-ci"], "fiche": "changement-pr" },
-    { "id": "durcir-plateforme", "phase": "plateforme", "titre": "Durcir la plateforme", "competences": ["sec-durcissement", "sec-secrets", "sec-reseau"] },
-    { "id": "recevoir-livrables", "phase": "integration", "titre": "Recevoir et contrôler les livrables d'un éditeur", "competences": ["onboarding-editeur", "helm-cnf", "helm"] },
-    { "id": "deployer-coeur-lab", "phase": "integration", "titre": "Déployer un cœur 5G en laboratoire", "competences": ["deploiement-lab", "amf", "smf-upf", "nrf-scp"] },
-    { "id": "chaine-cicd", "phase": "integration", "titre": "Brancher une chaîne CI/CD d'intégration", "competences": ["ci-cd-integration", "tests-config", "gitops"] },
-    { "id": "simuler-terminaux", "phase": "tests", "titre": "Simuler des terminaux et le réseau d'accès", "competences": ["simulation-ran-ue", "enregistrement"] },
-    { "id": "mesurer-performance", "phase": "tests", "titre": "Mesurer la performance d'une NF", "competences": ["tests-perf", "bench-dimensionnement"] },
-    { "id": "eprouver-resilience", "phase": "tests", "titre": "Éprouver la résilience d'une NF", "competences": ["chaos", "resilience-nf"] },
-    { "id": "derouler-recette", "phase": "recette", "titre": "Dérouler la recette d'une NF", "competences": ["recette", "kpi-5gc"] },
-    { "id": "ecrire-runbooks", "phase": "recette", "titre": "Écrire les runbooks et préparer l'astreinte", "competences": ["runbooks", "incident-astreinte"] },
-    { "id": "mettre-en-production", "phase": "production", "titre": "Mettre une NF en production sans coupure", "competences": ["upgrade-nf", "gestion-changement"] },
-    { "id": "superviser-nf", "phase": "exploitation", "titre": "Superviser une NF", "competences": ["obs-metrics", "alerting-utile", "obs-dash", "kpi-5gc"] },
-    { "id": "diagnostiquer-incident", "phase": "exploitation", "titre": "Diagnostiquer un incident", "competences": ["analyse-incident", "k8s-troubleshoot", "traces"] },
-    { "id": "mettre-a-jour", "phase": "exploitation", "titre": "Mettre à jour la plateforme sans coupure", "competences": ["ocp-upgrade", "upgrade-nf", "gestion-vulns"] }
+    {
+      "id": "exigences-service",
+      "phase": "cadrage",
+      "titre": "Formuler les exigences de service d'une NF",
+      "competences": ["sre-slo", "archi-5g"],
+      "fiche": "cinq-neuf",
+      "gestes": [
+        { "texte": "Écrire chaque exigence comme un objectif de service : un indicateur mesurable, une cible et une fenêtre de temps.", "source": { "nom": "Google SRE : Service Level Objectives", "url": "https://sre.google/sre-book/service-level-objectives/" } },
+        { "texte": "Calculer le budget d'erreur qui découle de chaque cible de disponibilité, et dire ce qui se passe s'il est épuisé.", "source": { "nom": "Google SRE Workbook : Error Budget Policy", "url": "https://sre.google/workbook/error-budget-policy/" } },
+        { "texte": "Faire valider les objectifs par ceux qui portent le service avant de concevoir la plateforme.", "source": { "nom": "Google SRE Workbook : Implementing SLOs", "url": "https://sre.google/workbook/implementing-slos/" } },
+        { "texte": "Lister les fonctions du cœur concernées et leurs interfaces, à partir de l'architecture de référence 5G.", "source": { "nom": "3GPP TS 23.501 : architecture du système 5G", "url": "https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/" } }
+      ]
+    },
+    {
+      "id": "choisir-distribution",
+      "phase": "cadrage",
+      "titre": "Choisir la distribution et l'éditeur",
+      "competences": ["evaluation-fournisseurs", "distrib-alt", "ocp-rds"],
+      "fiche": "design-reference",
+      "gestes": [
+        { "texte": "Vérifier que la distribution est certifiée conforme Kubernetes par la CNCF, pour la version que vous visez.", "source": { "nom": "CNCF : programme de conformité logicielle", "url": "https://www.cncf.io/training/certification/software-conformance/" } },
+        { "texte": "Demander aux éditeurs de NF les distributions et versions qu'ils supportent : l'interopérabilité est la 2e préoccupation des opérateurs.", "source": { "nom": "CNCF : micro-enquête telco (2022)", "url": "https://www.cncf.io/blog/2022/08/02/cncf-telco-microsurvey-cloud-native-network-functions-with-kubernetes-are-coming-but-interoperability-and-portability-are-priorities" } },
+        { "texte": "Regarder si la distribution suit un cadre ouvert pour le télécom, comme le projet Sylva de la Linux Foundation.", "source": { "nom": "Sylva : site du projet", "url": "https://sylvaproject.org/" } }
+      ]
+    },
+    {
+      "id": "concevoir-caas",
+      "phase": "design",
+      "titre": "Concevoir le CaaS : sites, stockage, haute disponibilité",
+      "competences": ["k8s-archi", "ocp-multicluster", "ceph", "ha-geo"],
+      "fiche": "flotte-clusters",
+      "gestes": [
+        { "texte": "Prévoir au moins trois nœuds de plan de contrôle pour un cluster hautement disponible.", "source": { "nom": "Kubernetes : options de topologie hautement disponible", "url": "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/" } },
+        { "texte": "Répartir les nœuds entre domaines de panne et les déclarer par des labels de topologie.", "source": { "nom": "Kubernetes : fonctionner dans plusieurs zones", "url": "https://kubernetes.io/docs/setup/best-practices/multiple-zones/" } },
+        { "texte": "Déclarer chaque type de stockage par une StorageClass : bloc, fichier ou objet, selon les besoins des NF.", "source": { "nom": "Kubernetes : StorageClass", "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/" } },
+        { "texte": "Décider comment la flotte de clusters sera gérée d'un point central, par exemple avec Open Cluster Management.", "source": { "nom": "Open Cluster Management", "url": "https://open-cluster-management.io/" } }
+      ]
+    },
+    {
+      "id": "concevoir-reseaux",
+      "phase": "design",
+      "titre": "Concevoir les réseaux de la plateforme",
+      "competences": ["archi-reseau-support", "cni", "multus", "sriov", "lb-bgp"],
+      "fiche": "vlan-reseaux-cluster",
+      "gestes": [
+        { "texte": "Choisir le plugin réseau principal du cluster (CNI) : il porte le réseau des pods.", "source": { "nom": "Kubernetes : plugins réseau", "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/" } },
+        { "texte": "Prévoir les interfaces secondaires des NF avec Multus, qui attache plusieurs réseaux à un pod.", "source": { "nom": "Multus CNI", "url": "https://github.com/k8snetworkplumbingwg/multus-cni" } },
+        { "texte": "Prévoir SR-IOV pour les interfaces à haut débit, et le gérer avec le SR-IOV Network Operator.", "source": { "nom": "SR-IOV Network Operator", "url": "https://github.com/k8snetworkplumbingwg/sriov-network-operator" } },
+        { "texte": "Prévoir comment les services sont annoncés hors du cluster sur du bare metal, par exemple MetalLB en BGP.", "source": { "nom": "MetalLB : concepts", "url": "https://metallb.io/concepts/" } }
+      ]
+    },
+    {
+      "id": "traduire-besoins-nf",
+      "phase": "design",
+      "titre": "Traduire les besoins d'une NF en exigences de plateforme",
+      "competences": ["matrice-exigences", "cnf-exigences", "cnf-onboarding"],
+      "gestes": [
+        { "texte": "Lire le chart et ses valeurs pour relever ressources, volumes, comptes de service et réseaux demandés.", "source": { "nom": "Helm : bonnes pratiques des charts", "url": "https://helm.sh/docs/chart_best_practices/" } },
+        { "texte": "Relever les requests et limits de CPU et de mémoire de chaque conteneur.", "source": { "nom": "Kubernetes : ressources des conteneurs", "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" } },
+        { "texte": "Repérer les privilèges demandés et les confronter au niveau de Pod Security accepté par le cluster.", "source": { "nom": "Kubernetes : Pod Security Standards", "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/" } },
+        { "texte": "Passer la CNF au CNTI test catalog pour vérifier ses bonnes pratiques cloud natives.", "source": { "nom": "CNTI test catalog", "url": "https://github.com/lfn-cnti/testsuite" } }
+      ]
+    },
+    {
+      "id": "dimensionner",
+      "phase": "dimensionnement",
+      "titre": "Dimensionner un cluster pour des NF",
+      "competences": ["dimensionnement", "perf-hugepages", "perf-profile"],
+      "gestes": [
+        { "texte": "Additionner les requests de chaque NF : c'est sur elles, pas sur les limits, que l'ordonnanceur place les pods.", "source": { "nom": "Kubernetes : ressources des conteneurs", "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" } },
+        { "texte": "Réserver sur chaque nœud les ressources du système et de Kubernetes, puis dimensionner sur ce qui reste.", "source": { "nom": "Kubernetes : réserver des ressources de calcul", "url": "https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/" } },
+        { "texte": "Prévoir des CPU dédiés, avec la politique statique du CPU Manager, pour les NF sensibles à la latence.", "source": { "nom": "Kubernetes : politiques du CPU Manager", "url": "https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/" } },
+        { "texte": "Préallouer sur les nœuds les HugePages que demandent les NF.", "source": { "nom": "Kubernetes : gérer les HugePages", "url": "https://kubernetes.io/docs/tasks/manage-hugepages/scheduling-hugepages/" } }
+      ]
+    },
+    {
+      "id": "matrice-flux",
+      "phase": "dimensionnement",
+      "titre": "Écrire la matrice de flux et le plan d'IP",
+      "competences": ["reseau-ip", "sctp-flux", "hld-lld"],
+      "fiche": "matrice-networkpolicy",
+      "gestes": [
+        { "texte": "Lister chaque flux : source, destination, protocole et port.", "source": { "nom": "Kubernetes : NetworkPolicy", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/" } },
+        { "texte": "Repérer la signalisation N2, transportée en SCTP et non en TCP.", "source": { "nom": "3GPP TS 38.412 : transport de signalisation NG", "url": "https://www.3gpp.org/ftp/Specs/archive/38_series/38.412/" } },
+        { "texte": "Repérer N4 (PFCP), transporté en UDP, entre SMF et UPF.", "source": { "nom": "3GPP TS 29.244 : PFCP", "url": "https://www.3gpp.org/ftp/Specs/archive/29_series/29.244/" } },
+        { "texte": "Traduire la matrice en NetworkPolicy en partant d'un refus par défaut, sur un plugin réseau qui les applique.", "source": { "nom": "Kubernetes : NetworkPolicy", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/" } }
+      ]
+    },
+    {
+      "id": "deployer-openshift",
+      "phase": "plateforme",
+      "titre": "Déployer un cluster OpenShift",
+      "competences": ["ocp-install", "ocp-operators", "k8s-archi", "linux"],
+      "gestes": [
+        { "texte": "Choisir la méthode d'installation : assistée, par agent, automatisée (infrastructure créée par l'installateur) ou en contrôle complet.", "source": { "nom": "OKD : vue d'ensemble de l'installation", "url": "https://docs.okd.io/latest/installing/overview/index.html" } },
+        { "texte": "Si vous fournissez l'infrastructure, préparer vous-même équilibreurs de charge, enregistrements DNS et sous-réseaux.", "source": { "nom": "OKD : vue d'ensemble de l'installation", "url": "https://docs.okd.io/latest/installing/overview/index.html" } },
+        { "texte": "Écrire et conserver le fichier install-config.yaml : l'installateur en tire les manifestes du cluster.", "source": { "nom": "OKD : vue d'ensemble de l'installation", "url": "https://docs.okd.io/latest/installing/overview/index.html" } },
+        { "texte": "Après l'installation, vérifier l'état des opérateurs du cluster (oc get clusteroperator).", "source": { "nom": "OKD : référence des opérateurs du cluster", "url": "https://docs.okd.io/latest/operators/operator-reference.html" } }
+      ]
+    },
+    {
+      "id": "reseaux-secondaires",
+      "phase": "plateforme",
+      "titre": "Configurer les réseaux secondaires et SR-IOV",
+      "competences": ["multus", "sriov", "dpdk"],
+      "gestes": [
+        { "texte": "Décrire chaque réseau secondaire par une NetworkAttachmentDefinition.", "source": { "nom": "Multus CNI : mode d'emploi", "url": "https://github.com/k8snetworkplumbingwg/multus-cni/blob/master/docs/how-to-use.md" } },
+        { "texte": "Rattacher un pod à un réseau secondaire par l'annotation k8s.v1.cni.cncf.io/networks.", "source": { "nom": "Multus CNI : mode d'emploi", "url": "https://github.com/k8snetworkplumbingwg/multus-cni/blob/master/docs/how-to-use.md" } },
+        { "texte": "Configurer les cartes SR-IOV des nœuds avec une SriovNetworkNodePolicy.", "source": { "nom": "SR-IOV Network Operator", "url": "https://github.com/k8snetworkplumbingwg/sriov-network-operator" } },
+        { "texte": "Pour les NF en DPDK, prévoir des HugePages sur les nœuds concernés : DPDK en a besoin pour ses tampons de paquets.", "source": { "nom": "DPDK : prérequis système (HugePages)", "url": "https://doc.dpdk.org/guides/linux_gsg/sys_reqs.html" } }
+      ]
+    },
+    {
+      "id": "automatiser-deploiement",
+      "phase": "plateforme",
+      "titre": "Automatiser le déploiement",
+      "competences": ["gitops", "ansible-python", "git-ci"],
+      "fiche": "changement-pr",
+      "gestes": [
+        { "texte": "Mettre dans Git l'état voulu de chaque environnement : manifestes et fichiers de valeurs.", "source": { "nom": "OpenGitOps : principes", "url": "https://opengitops.dev/" } },
+        { "texte": "Laisser un contrôleur GitOps, comme Argo CD, appliquer en continu ce qui est dans Git.", "source": { "nom": "Argo CD : documentation", "url": "https://argo-cd.readthedocs.io/en/stable/" } },
+        { "texte": "Faire passer chaque changement par une merge request revue, avec un pipeline qui valide.", "source": { "nom": "GitLab : merge requests", "url": "https://docs.gitlab.com/user/project/merge_requests/" } },
+        { "texte": "Automatiser la préparation des nœuds et des équipements avec Ansible.", "source": { "nom": "Ansible : documentation", "url": "https://docs.ansible.com/" } }
+      ]
+    },
+    {
+      "id": "durcir-plateforme",
+      "phase": "plateforme",
+      "titre": "Durcir la plateforme",
+      "competences": ["sec-durcissement", "sec-secrets", "sec-reseau"],
+      "gestes": [
+        { "texte": "Appliquer le niveau « restricted » des Pod Security Standards partout où les NF le permettent.", "source": { "nom": "Kubernetes : Pod Security Standards", "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/" } },
+        { "texte": "Donner des droits minimaux par RBAC, namespace par namespace.", "source": { "nom": "Kubernetes : bonnes pratiques RBAC", "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/" } },
+        { "texte": "Isoler les flux par NetworkPolicy, en partant d'un refus par défaut.", "source": { "nom": "Kubernetes : NetworkPolicy", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/" } },
+        { "texte": "Protéger les secrets : chiffrement au repos, accès restreint, jamais en clair dans Git.", "source": { "nom": "Kubernetes : bonnes pratiques des secrets", "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/" } }
+      ]
+    },
+    {
+      "id": "recevoir-livrables",
+      "phase": "integration",
+      "titre": "Recevoir et contrôler les livrables d'un éditeur",
+      "competences": ["onboarding-editeur", "helm-cnf", "helm"],
+      "gestes": [
+        { "texte": "Scanner les images livrées pour leurs vulnérabilités, par exemple avec Trivy.", "source": { "nom": "Trivy : documentation", "url": "https://trivy.dev/" } },
+        { "texte": "Vérifier la signature des images quand l'éditeur les signe, par exemple avec cosign.", "source": { "nom": "Sigstore : documentation", "url": "https://docs.sigstore.dev/" } },
+        { "texte": "Lire les valeurs par défaut du chart (helm show values) et écrire votre propre fichier de valeurs.", "source": { "nom": "Helm : helm show values", "url": "https://helm.sh/docs/helm/helm_show_values/" } },
+        { "texte": "Générer les manifestes avec helm template pour les relire avant toute installation.", "source": { "nom": "Helm : helm template", "url": "https://helm.sh/docs/helm/helm_template/" } }
+      ]
+    },
+    {
+      "id": "deployer-coeur-lab",
+      "phase": "integration",
+      "titre": "Déployer un cœur 5G en laboratoire",
+      "competences": ["deploiement-lab", "amf", "smf-upf", "nrf-scp"],
+      "gestes": [
+        { "texte": "Monter un cluster jetable pour le laboratoire, par exemple avec kind.", "source": { "nom": "kind : démarrage rapide", "url": "https://kind.sigs.k8s.io/docs/user/quick-start/" } },
+        { "texte": "Déployer un cœur 5G open source avec des charts Helm, par exemple ceux de towards5gs-helm.", "source": { "nom": "Orange Open Source : towards5gs-helm", "url": "https://github.com/Orange-OpenSource/towards5gs-helm" } },
+        { "texte": "Vérifier que chaque fonction s'est enregistrée auprès de la NRF.", "source": { "nom": "3GPP TS 29.510 : services de la NRF", "url": "https://www.3gpp.org/ftp/Specs/archive/29_series/29.510/" } },
+        { "texte": "Raccorder un simulateur de gNB et de terminal (UERANSIM) pour tester un premier enregistrement.", "source": { "nom": "UERANSIM", "url": "https://github.com/aligungr/UERANSIM" } }
+      ]
+    },
+    {
+      "id": "chaine-cicd",
+      "phase": "integration",
+      "titre": "Brancher une chaîne CI/CD d'intégration",
+      "competences": ["ci-cd-integration", "tests-config", "gitops"],
+      "gestes": [
+        { "texte": "Déclencher un pipeline à chaque changement de version ou de valeurs d'une NF.", "source": { "nom": "GitLab CI/CD : documentation", "url": "https://docs.gitlab.com/ci/" } },
+        { "texte": "Valider le chart avec helm lint avant tout déploiement.", "source": { "nom": "Helm : helm lint", "url": "https://helm.sh/docs/helm/helm_lint/" } },
+        { "texte": "Déployer en intégration puis lancer les tests fonctionnels automatisés, par exemple avec Robot Framework.", "source": { "nom": "Robot Framework", "url": "https://robotframework.org/" } },
+        { "texte": "Promouvoir vers l'environnement suivant par un changement dans Git, pas par une commande à la main.", "source": { "nom": "OpenGitOps : principes", "url": "https://opengitops.dev/" } }
+      ]
+    },
+    {
+      "id": "simuler-terminaux",
+      "phase": "tests",
+      "titre": "Simuler des terminaux et le réseau d'accès",
+      "competences": ["simulation-ran-ue", "enregistrement"],
+      "gestes": [
+        { "texte": "Configurer le gNB et le terminal simulés avec le PLMN, les identifiants et le DNN de vos abonnés de test.", "source": { "nom": "UERANSIM", "url": "https://github.com/aligungr/UERANSIM" } },
+        { "texte": "Lancer le gNB, puis le terminal, et vérifier l'enregistrement auprès de l'AMF.", "source": { "nom": "UERANSIM", "url": "https://github.com/aligungr/UERANSIM" } },
+        { "texte": "Établir une session PDU et faire passer du trafic par l'interface créée par le simulateur.", "source": { "nom": "UERANSIM", "url": "https://github.com/aligungr/UERANSIM" } },
+        { "texte": "Capturer la signalisation et la lire avec Wireshark.", "source": { "nom": "Wireshark : documentation", "url": "https://www.wireshark.org/docs/" } }
+      ]
+    },
+    {
+      "id": "mesurer-performance",
+      "phase": "tests",
+      "titre": "Mesurer la performance d'une NF",
+      "competences": ["tests-perf", "bench-dimensionnement"],
+      "gestes": [
+        { "texte": "Générer du trafic plan usager à débit maîtrisé avec un générateur comme TRex.", "source": { "nom": "TRex : documentation", "url": "https://trex-tgn.cisco.com/trex/doc/" } },
+        { "texte": "Mesurer aussi les nœuds pendant le test (CPU, mémoire, réseau), pas seulement les compteurs de la NF.", "source": { "nom": "Prometheus : Node Exporter", "url": "https://prometheus.io/docs/guides/node-exporter/" } },
+        { "texte": "Relever les indicateurs de la NF pendant le test parmi les KPI normalisés du cœur 5G.", "source": { "nom": "3GPP TS 28.554 : KPI de bout en bout 5G", "url": "https://www.3gpp.org/ftp/Specs/archive/28_series/28.554/" } }
+      ]
+    },
+    {
+      "id": "eprouver-resilience",
+      "phase": "tests",
+      "titre": "Éprouver la résilience d'une NF",
+      "competences": ["chaos", "resilience-nf"],
+      "gestes": [
+        { "texte": "Écrire l'hypothèse avant l'expérience : ce qui doit rester vrai pendant la panne.", "source": { "nom": "Principles of Chaos Engineering", "url": "https://principlesofchaos.org/" } },
+        { "texte": "Provoquer la panne d'un pod ou d'un nœud avec LitmusChaos, d'abord en intégration.", "source": { "nom": "LitmusChaos : documentation", "url": "https://docs.litmuschaos.io/" } },
+        { "texte": "Protéger le service avec des réplicas et un PodDisruptionBudget, puis vérifier qu'il tient.", "source": { "nom": "Kubernetes : interruptions", "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/" } },
+        { "texte": "Limiter l'étendue de l'expérience et prévoir comment l'arrêter.", "source": { "nom": "Principles of Chaos Engineering", "url": "https://principlesofchaos.org/" } }
+      ]
+    },
+    {
+      "id": "derouler-recette",
+      "phase": "recette",
+      "titre": "Dérouler la recette d'une NF",
+      "competences": ["recette", "kpi-5gc"],
+      "gestes": [
+        { "texte": "Choisir les indicateurs de la recette parmi les KPI normalisés du cœur 5G, avec un seuil pour chacun.", "source": { "nom": "3GPP TS 28.554 : KPI de bout en bout 5G", "url": "https://www.3gpp.org/ftp/Specs/archive/28_series/28.554/" } },
+        { "texte": "Automatiser les cas de test pour pouvoir rejouer toute la recette, par exemple avec Robot Framework.", "source": { "nom": "Robot Framework", "url": "https://robotframework.org/" } },
+        { "texte": "Relever les indicateurs pendant la recette avec Prometheus, pour garder une trace chiffrée.", "source": { "nom": "Prometheus : vue d'ensemble", "url": "https://prometheus.io/docs/introduction/overview/" } }
+      ]
+    },
+    {
+      "id": "ecrire-runbooks",
+      "phase": "recette",
+      "titre": "Écrire les runbooks et préparer l'astreinte",
+      "competences": ["runbooks", "incident-astreinte"],
+      "gestes": [
+        { "texte": "Alerter sur les symptômes, relier chaque alerte aux consoles utiles, et écrire à côté ce qu'elle signifie et que faire.", "source": { "nom": "Prometheus : bonnes pratiques d'alerte", "url": "https://prometheus.io/docs/practices/alerting/" } },
+        { "texte": "Automatiser les gestes répétés du runbook, par exemple avec Ansible.", "source": { "nom": "Ansible : documentation", "url": "https://docs.ansible.com/" } },
+        { "texte": "Organiser l'astreinte et l'escalade, et s'entraîner sur un incident fictif.", "source": { "nom": "Google SRE Workbook : On-Call", "url": "https://sre.google/workbook/on-call/" } },
+        { "texte": "Après chaque incident, écrire un postmortem sans recherche de coupable.", "source": { "nom": "Google SRE : Postmortem Culture", "url": "https://sre.google/sre-book/postmortem-culture/" } }
+      ]
+    },
+    {
+      "id": "mettre-en-production",
+      "phase": "production",
+      "titre": "Mettre une NF en production sans coupure",
+      "competences": ["upgrade-nf", "gestion-changement"],
+      "gestes": [
+        { "texte": "Préparer le retour arrière avant la bascule : la révision précédente doit pouvoir revenir (helm rollback).", "source": { "nom": "Helm : helm rollback", "url": "https://helm.sh/docs/helm/helm_rollback/" } },
+        { "texte": "Mettre à jour progressivement (rolling update), en s'appuyant sur les sondes de disponibilité.", "source": { "nom": "Kubernetes : Deployments", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" } },
+        { "texte": "Protéger le service pendant l'opération avec un PodDisruptionBudget.", "source": { "nom": "Kubernetes : interruptions", "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/" } },
+        { "texte": "Basculer d'abord une petite part du trafic, et décider avant le seuil qui déclenche l'arrêt.", "source": { "nom": "Google SRE Workbook : Canarying Releases", "url": "https://sre.google/workbook/canarying-releases/" } }
+      ]
+    },
+    {
+      "id": "superviser-nf",
+      "phase": "exploitation",
+      "titre": "Superviser une NF",
+      "competences": ["obs-metrics", "alerting-utile", "obs-dash", "kpi-5gc"],
+      "gestes": [
+        { "texte": "Collecter les métriques de la NF et de la plateforme avec Prometheus.", "source": { "nom": "Prometheus : vue d'ensemble", "url": "https://prometheus.io/docs/introduction/overview/" } },
+        { "texte": "Alerter sur les symptômes que voient les usagers, pas sur chaque cause possible.", "source": { "nom": "Google SRE : Monitoring Distributed Systems", "url": "https://sre.google/sre-book/monitoring-distributed-systems/" } },
+        { "texte": "Construire un tableau de bord par NF dans Grafana.", "source": { "nom": "Grafana : tableaux de bord", "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/" } },
+        { "texte": "Suivre les KPI normalisés du cœur 5G en plus des métriques techniques.", "source": { "nom": "3GPP TS 28.554 : KPI de bout en bout 5G", "url": "https://www.3gpp.org/ftp/Specs/archive/28_series/28.554/" } }
+      ]
+    },
+    {
+      "id": "diagnostiquer-incident",
+      "phase": "exploitation",
+      "titre": "Diagnostiquer un incident",
+      "competences": ["analyse-incident", "k8s-troubleshoot", "traces"],
+      "gestes": [
+        { "texte": "Commencer par l'état des pods et leurs événements (kubectl describe pod).", "source": { "nom": "Kubernetes : déboguer les pods", "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/" } },
+        { "texte": "Lire les journaux, y compris ceux du conteneur précédent après un redémarrage (kubectl logs --previous).", "source": { "nom": "Kubernetes : kubectl logs", "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/" } },
+        { "texte": "Capturer le trafic de signalisation et le lire avec Wireshark.", "source": { "nom": "Wireshark : documentation", "url": "https://www.wireshark.org/docs/" } },
+        { "texte": "Écrire la chronologie et la cause racine dans un postmortem.", "source": { "nom": "Google SRE : Postmortem Culture", "url": "https://sre.google/sre-book/postmortem-culture/" } }
+      ]
+    },
+    {
+      "id": "mettre-a-jour",
+      "phase": "exploitation",
+      "titre": "Mettre à jour la plateforme sans coupure",
+      "competences": ["ocp-upgrade", "upgrade-nf", "gestion-vulns"],
+      "gestes": [
+        { "texte": "Lire les notes de version et vérifier que le chemin de mise à jour vers la version cible est supporté.", "source": { "nom": "OKD : mettre à jour un cluster", "url": "https://docs.okd.io/latest/updating/index.html" } },
+        { "texte": "Vider les nœuds un par un (kubectl drain), avec des PodDisruptionBudget en place.", "source": { "nom": "Kubernetes : vider un nœud sans risque", "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/" } },
+        { "texte": "Scanner les images en continu et appliquer les correctifs de sécurité, par exemple avec Trivy.", "source": { "nom": "Trivy : documentation", "url": "https://trivy.dev/" } }
+      ]
+    }
   ]
 }

@@ -5,7 +5,8 @@ import type { CompetenceGraphe } from "./parcours";
  * et reçoit un parcours dédié. Fonctions pures, sans accès au contenu : utilisables côté client.
  */
 
-export type TacheLite = { id: string; phase: string; titre: string; competences: string[]; fiche?: string };
+export type Geste = { texte: string; source: { nom: string; url: string } };
+export type TacheLite = { id: string; phase: string; titre: string; competences: string[]; fiche?: string; gestes: Geste[] };
 export type PhaseLite = { id: string; titre: string };
 export type CategorieLite = { id: string; libelle: string };
 export type OutilLite = { id: string; nom: string; categorie: string; competences: string[] };
@@ -25,7 +26,7 @@ export type Lien = { titre: string; href: string };
 export type ElementParcours = {
   tache: TacheLite;
   phase: PhaseLite;
-  /** « Comment faire » : la première fiche qui traite la tâche, sinon la page de la première compétence. */
+  /** « Pour comprendre » : la fiche choisie, sinon la première fiche qui traite la tâche, sinon la page de la première compétence. */
   commentFaire: Lien & { temps: number | null };
   /** Les autres fiches utiles, au plus deux. */
   autresFiches: Lien[];
