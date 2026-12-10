@@ -1,4 +1,4 @@
-﻿// Chargement et validation du contenu partagé (../content), au build uniquement.
+// Chargement et validation du contenu partagé (../content), au build uniquement.
 // Ne jamais importer ce fichier dans un composant client : il lit le disque.
 import fs from "node:fs";
 import path from "node:path";
