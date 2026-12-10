@@ -24,7 +24,7 @@
       "gestes": [
         { "texte": "Vérifier que la distribution est certifiée conforme Kubernetes par la CNCF, pour la version que vous visez.", "source": { "nom": "CNCF : programme de conformité logicielle", "url": "https://www.cncf.io/training/certification/software-conformance/" } },
         { "texte": "Demander aux éditeurs de NF les distributions et versions qu'ils supportent : l'interopérabilité est la 2e préoccupation des opérateurs.", "source": { "nom": "CNCF : micro-enquête telco (2022)", "url": "https://www.cncf.io/blog/2022/08/02/cncf-telco-microsurvey-cloud-native-network-functions-with-kubernetes-are-coming-but-interoperability-and-portability-are-priorities" } },
-        { "texte": "Regarder si la distribution suit un cadre ouvert pour le télécom, comme le projet Sylva de la Linux Foundation.", "source": { "nom": "Sylva : site du projet", "url": "https://sylvaproject.org/" } }
+        { "texte": "Comparer le rythme des versions de chaque distribution candidate à celui de Kubernetes, dont seules les trois dernières versions mineures sont maintenues.", "source": { "nom": "Kubernetes : versions et maintenance", "url": "https://kubernetes.io/releases/" } }
       ]
     },
     {
