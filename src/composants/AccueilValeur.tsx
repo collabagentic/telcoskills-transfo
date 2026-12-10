@@ -1,21 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { prochaineQuestion } from "@/lib/demarrage";
 import { useParcours } from "@/lib/stockage";
 import { PupitreTrajet, SceneTrajet, useTrajet } from "./TrajetCnf";
 
+/**
+ * L'accueil s'affiche toujours, même pour qui a déjà répondu : pas de bascule automatique.
+ * Avec des réponses enregistrées, le bouton principal reprend le chemin là où il en est.
+ */
 export function AccueilValeur({ questions }: { questions: string[] }) {
-  const router = useRouter();
   const parcours = useParcours();
   const trajet = useTrajet();
-
-  useEffect(() => {
-    if (!parcours || !Object.keys(parcours.reponses).length || new URLSearchParams(location.search).has("voir")) return;
-    router.replace(prochaineQuestion(questions, parcours.reponses) === -1 ? "/cockpit" : "/commencer");
-  }, [parcours, questions, router]);
+  const dejaRepondu = !!parcours && Object.keys(parcours.reponses).length > 0;
+  const complet = dejaRepondu && prochaineQuestion(questions, parcours.reponses) === -1;
 
   return (
     <div className="terre">
@@ -24,11 +22,25 @@ export function AccueilValeur({ questions }: { questions: string[] }) {
           <div className="terre-promesse">
             <h1 id="titre-accueil">Qu’apprendre en telco cloud, <em>et dans quel ordre ?</em></h1>
             <p>Exploiter une plateforme, y intégrer une fonction réseau… Dites-nous ce que vous voulez savoir faire. TelcoSkills part de votre expérience pour vous indiquer par où commencer et quelles compétences travailler ensuite.</p>
-            <div className="terre-actions">
-              <Link className="terre-bouton" href="/commencer">Trouver mon parcours <span aria-hidden="true">→</span></Link>
-              <a className="terre-lien" href="#exemple">Voir un exemple <span aria-hidden="true">↓</span></a>
-            </div>
-            <small>Trois questions · Sans compte</small>
+            {dejaRepondu ? (
+              <>
+                <div className="terre-actions">
+                  <Link className="terre-bouton terre-bouton-fort" href={complet ? "/cockpit" : "/commencer"}>
+                    {complet ? "Reprendre mon chemin" : "Terminer mes réponses"} <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link className="terre-lien" href="/commencer">Refaire les trois questions</Link>
+                </div>
+                <small>Vos réponses sont gardées dans ce navigateur</small>
+              </>
+            ) : (
+              <>
+                <div className="terre-actions">
+                  <Link className="terre-bouton" href="/commencer">Trouver mon parcours <span aria-hidden="true">→</span></Link>
+                  <a className="terre-lien" href="#exemple">Voir un exemple <span aria-hidden="true">↓</span></a>
+                </div>
+                <small>Trois questions · Sans compte</small>
+              </>
+            )}
           </div>
           <div className="terre-illustration">
             <SceneTrajet actif={trajet.actif} avancer={trajet.avancer} jeu={trajet.jeu} />

@@ -41,10 +41,10 @@ describe("accueil : la valeur d'abord, un seul bouton vers les questions", () =>
     for (const href of ['href="/projet"', 'href="/outils"', 'href="/competences"']) expect(vue).toContain(href);
   });
 
-  it("qui a déjà répondu part sur son cockpit, sauf avec « ?voir »", () => {
-    expect(vue).toContain('router.replace(');
+  it("qui a déjà répondu voit l'accueil, avec un bouton pour reprendre son chemin, sans bascule automatique", () => {
+    expect(vue).not.toContain("router.replace(");
     expect(vue).toContain('"/cockpit"');
-    expect(vue).toContain('has("voir")');
+    expect(vue).toContain("Reprendre mon chemin");
   });
 
   it("la dernière question affiche la première action, et le cockpit est à un clic", () => {

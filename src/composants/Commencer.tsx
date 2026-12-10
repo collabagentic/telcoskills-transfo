@@ -51,7 +51,7 @@ export function Commencer({ donnees }: { donnees: DonneesPubliques }) {
             ← Retour
           </button>
         ) : (
-          <Link href="/?voir" className="cq-retour">
+          <Link href="/" className="cq-retour">
             ← Accueil
           </Link>
         )}
