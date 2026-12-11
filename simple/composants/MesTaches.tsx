@@ -30,7 +30,7 @@ export function MesTaches({ taches }: { taches: VueTache[] }) {
     return (
       <div className="vide">
         <p>Vous n'avez encore choisi aucune tâche.</p>
-        <Link className="bouton" href="/">
+        <Link className="bouton" href="/choisir">
           Choisir mes tâches <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -48,7 +48,7 @@ export function MesTaches({ taches }: { taches: VueTache[] }) {
             {nbFaites} sur {choisies.length}
           </strong>{" "}
           faite{nbFaites > 1 ? "s" : ""}
-          <Link className="avancement-lien" href="/">
+          <Link className="avancement-lien" href="/choisir">
             Modifier mes tâches
           </Link>
         </div>

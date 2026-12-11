@@ -10,8 +10,8 @@ export default function PageMesTaches() {
   return (
     <>
       <section className="hero">
-        <p className="surtitre">Votre liste</p>
-        <h1 className="hero-titre">
+        <p className="surtitre">Étape 2 sur 2 · votre liste</p>
+        <h1 className="hero-titre hero-titre-moyen">
           Mes <span className="degrade">tâches</span>
         </h1>
         <p className="hero-chapo">Dans l'ordre de la NF journey. Cochez « Fait » au fur et à mesure : c'est enregistré dans votre navigateur.</p>

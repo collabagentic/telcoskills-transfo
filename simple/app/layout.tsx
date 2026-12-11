@@ -10,7 +10,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--police-texte", display: "
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--police-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "TelcoSkills · Que voulez-vous faire ?", template: "%s · TelcoSkills" },
+  title: { default: "TelcoSkills · Les bons gestes pour déployer vos NF sur Kubernetes", template: "%s · TelcoSkills" },
   description: "Cochez ce que vous voulez faire le long de la NF journey : TelcoSkills vous donne les gestes concrets, chacun avec sa documentation officielle.",
   openGraph: { siteName: "TelcoSkills", locale: "fr_FR", type: "website" },
   // Pas d'indexation tant que l'auteur n'a pas dit « on ouvre ».
@@ -37,6 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="entete-nav" aria-label="Principale">
               {statut === "brouillon" ? <span className="etat">En relecture</span> : null}
+              <Link className="entete-lien entete-choisir" href="/choisir">
+                Choisir mes tâches
+              </Link>
               <LienMesTaches />
             </nav>
           </div>
