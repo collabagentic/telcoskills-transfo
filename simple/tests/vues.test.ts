@@ -83,7 +83,7 @@ describe("le stockage local", () => {
 
 describe("le vocabulaire à l'écran", () => {
   it("n'emploie ni « parcours », ni « roadmap », ni « landscape »", () => {
-    const fichiers = ["app/page.tsx", "app/mes-taches/page.tsx", "app/tache/[id]/page.tsx", "composants/Choisir.tsx", "composants/MesTaches.tsx", "composants/CarteTache.tsx", "composants/ActionsTache.tsx"];
+    const fichiers = ["app/page.tsx", "app/mes-taches/page.tsx", "app/tache/[id]/page.tsx", "composants/Choisir.tsx", "composants/MesTaches.tsx", "composants/Metro.tsx", "app/choisir/page.tsx","composants/CarteTache.tsx", "composants/ActionsTache.tsx"];
     for (const f of fichiers) {
       const texte = fs.readFileSync(path.join(ICI, "..", f), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
       expect(texte, f).not.toMatch(/parcours|roadmap|landscape/i);

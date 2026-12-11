@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { CarteTache } from "@/composants/CarteTache";
+import { Metro } from "@/composants/Metro";
 import { useHydrate } from "@/lib/hydrate";
 import { basculerFaite, useEtat } from "@/lib/stockage";
-import { dansLOrdre, type VueTache } from "@/lib/vues";
+import { dansLOrdre, type VuePhase, type VueTache } from "@/lib/vues";
 
 /** Case « Fait » d'une tâche. */
 export function CaseFait({ id, faite }: { id: string; faite: boolean }) {
@@ -17,7 +18,7 @@ export function CaseFait({ id, faite }: { id: string; faite: boolean }) {
 }
 
 /** Écran « Mes tâches » : les tâches cochées, rangées sur la NF journey. */
-export function MesTaches({ taches }: { taches: VueTache[] }) {
+export function MesTaches({ taches, toutesPhases }: { taches: VueTache[]; toutesPhases: VuePhase[] }) {
   const pret = useHydrate();
   const etat = useEtat();
   if (!pret) return <p className="attente">Chargement de vos tâches…</p>;
@@ -57,6 +58,8 @@ export function MesTaches({ taches }: { taches: VueTache[] }) {
         </div>
       </div>
 
+      <Metro phases={toutesPhases} choisies={choisies} faites={faites} />
+
       <ol className="journey journey-taches">
         {phases.map((p) => (
           <li key={p.id} className="etape etape-active">
@@ -69,7 +72,7 @@ export function MesTaches({ taches }: { taches: VueTache[] }) {
                 {choisies
                   .filter((t) => t.phase.id === p.id)
                   .map((t) => (
-                    <li key={t.id}>
+                    <li key={t.id} id={t.id} className="ancre">
                       <CarteTache t={t} faite={faites.has(t.id)} actions={<CaseFait id={t.id} faite={faites.has(t.id)} />} />
                     </li>
                   ))}

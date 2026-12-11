@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MesTaches } from "@/composants/MesTaches";
 import { chargerContenu } from "@/lib/contenu";
-import { vuesTaches } from "@/lib/vues";
+import { vuesPhases, vuesTaches } from "@/lib/vues";
 
 export const metadata: Metadata = { title: "Mes tâches" };
 
@@ -16,7 +16,7 @@ export default function PageMesTaches() {
         </h1>
         <p className="hero-chapo">Dans l'ordre de la NF journey. Cochez « Fait » au fur et à mesure : c'est enregistré dans votre navigateur.</p>
       </section>
-      <MesTaches taches={vuesTaches(chargerContenu())} />
+      <MesTaches taches={vuesTaches(chargerContenu())} toutesPhases={vuesPhases(chargerContenu())} />
     </>
   );
 }
