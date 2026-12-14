@@ -16,9 +16,10 @@
   "profils": [
     { "titre": "Vous cadrez l'arrivée d'une NF", "texte": "Questionnaire à l'éditeur, contrôle des exigences, conformité, dimensionnement, flux, réseaux, secrets, projet.", "de": 1, "a": 1 },
     { "titre": "Vous arrivez sur la plateforme", "texte": "Se connecter aux consoles par le SSO, lire et ranger ses secrets.", "de": 2, "a": 2 },
-    { "titre": "Vous livrez la NF", "texte": "Construire l'image dans GitLab CI, la contrôler avec ACS, la ranger dans Quay, passer par Nexus.", "de": 3, "a": 3 }
+    { "titre": "Vous livrez la NF", "texte": "Construire l'image dans GitLab CI, la contrôler avec ACS, la ranger dans Quay, passer par Nexus.", "de": 3, "a": 3 },
+    { "titre": "Vous la déployez", "texte": "Suivre le cluster dans ACM, installer le chart Helm, passer en GitOps avec Argo CD, diagnostiquer avec oc.", "de": 4, "a": 4 }
   ],
-  "journeyTitre": "Trois phases rédigées : cadrer, accéder, livrer. Les autres suivent.",
+  "journeyTitre": "Quatre phases rédigées : cadrer, accéder, livrer, déployer.",
   "garanties": [
     { "titre": "Une source par geste", "texte": "Chaque geste a été confronté au texte de sa page : Kubernetes, OKD et Red Hat, HashiCorp, cert-manager, External Secrets." },
     { "titre": "Les briques en place, sans comparatif", "texte": "On nomme les briques parce qu'elles sont celles de la plateforme. Quand deux font la même chose, on dit à quoi sert chacune, sans trancher." },

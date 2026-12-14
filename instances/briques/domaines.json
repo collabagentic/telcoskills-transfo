@@ -4,5 +4,6 @@
   { "id": "reseau", "nom": "Réseau" },
   { "id": "stockage", "nom": "Stockage" },
   { "id": "securite", "nom": "Identité, secrets et certificats" },
-  { "id": "livraison", "nom": "Construction et livraison" }
+  { "id": "livraison", "nom": "Construction et livraison" },
+  { "id": "deploiement", "nom": "Installation et déploiement" }
 ]

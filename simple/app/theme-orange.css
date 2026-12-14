@@ -3,8 +3,10 @@
  * Repris des principes de la charte : orange #ff7900, noir et blanc, angles droits, typographie Helvetica,
  * boutons orange à texte noir. Le orange n'est jamais une couleur de petit texte sur blanc (contraste insuffisant) :
  * le petit texte reste noir, l'orange accessible #f16e00 est réservé aux grands titres.
+ * Sélecteur html[...] : même poids que le bloc Orange de tokens.css (partagé avec le grand site) ;
+ * ce fichier, importé après, l'emporte (ici l'en-tête est noir).
  */
-[data-theme="orange"] {
+html[data-theme="orange"] {
   --fond: #ffffff;
   --surface-1: #ffffff;
   --filet: #dddddd;

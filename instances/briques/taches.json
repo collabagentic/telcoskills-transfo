@@ -168,6 +168,56 @@
         { "texte": "Déployer par digest plutôt que par tag : un tag peut bouger, un digest est immuable.", "source": { "nom": "Kubernetes : images", "url": "https://kubernetes.io/docs/concepts/containers/images/" } },
         { "texte": "Régler imagePullPolicy en connaissance de cause : IfNotPresent ne retire pas une image déjà présente.", "source": { "nom": "Kubernetes : images", "url": "https://kubernetes.io/docs/concepts/containers/images/" } }
       ]
+    },
+    {
+      "id": "suivre-clusters-acm",
+      "phase": "installer",
+      "titre": "Créer, importer et suivre un cluster avec ACM",
+      "competences": ["multicluster"],
+      "gestes": [
+        { "texte": "Créer un cluster depuis le hub ACM, par la console ou en CLI avec une ClusterDeployment.", "source": { "nom": "Red Hat ACM : clusters", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.13/html-single/clusters/index" } },
+        { "texte": "Importer un cluster existant pour le gérer depuis le hub.", "source": { "nom": "Red Hat ACM : clusters", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.13/html-single/clusters/index" } },
+        { "texte": "Sur le hub, chaque cluster est un ManagedCluster ; l'agent klusterlet y remonte son état.", "source": { "nom": "Open Cluster Management : ManagedCluster", "url": "https://open-cluster-management.io/docs/concepts/cluster-inventory/managedcluster/" } },
+        { "texte": "Grouper les clusters en ManagedClusterSet, puis viser un groupe par une Placement.", "source": { "nom": "Open Cluster Management : Placement", "url": "https://open-cluster-management.io/docs/concepts/content-placement/placement/" } },
+        { "texte": "Auditer ou imposer la même configuration sur tous les clusters par des politiques.", "source": { "nom": "Open Cluster Management : politiques", "url": "https://open-cluster-management.io/docs/getting-started/integration/policy-controllers/" } }
+      ]
+    },
+    {
+      "id": "deployer-gitops",
+      "phase": "installer",
+      "titre": "Déployer une application avec OpenShift GitOps",
+      "competences": ["gitops"],
+      "gestes": [
+        { "texte": "OpenShift GitOps est un opérateur qui embarque Argo CD : c'est Argo CD qu'on apprend.", "source": { "nom": "Red Hat OpenShift GitOps", "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/1.16/html-single/understanding_openshift_gitops/index" } },
+        { "texte": "Décrire la NF par une Application : l'état cible vit dans Git, Argo CD le compare à l'état réel.", "source": { "nom": "Argo CD : concepts", "url": "https://argo-cd.readthedocs.io/en/stable/core_concepts/" } },
+        { "texte": "En synchronisation automatique, rien n'est supprimé du cluster sans l'option prune : l'activer en connaissance de cause.", "source": { "nom": "Argo CD : synchronisation automatique", "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/" } },
+        { "texte": "Ordonner le déploiement par l'annotation argocd.argoproj.io/sync-wave : de la vague la plus basse à la plus haute.", "source": { "nom": "Argo CD : vagues de synchronisation", "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/" } },
+        { "texte": "Même NF sur plusieurs clusters : une ApplicationSet génère les Applications.", "source": { "nom": "Argo CD : ApplicationSet", "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/" } }
+      ]
+    },
+    {
+      "id": "installer-helm",
+      "phase": "installer",
+      "titre": "Installer la NF avec son chart Helm",
+      "competences": ["helm"],
+      "gestes": [
+        { "texte": "Lister ce qui se règle dans le chart de l'éditeur : helm show values.", "source": { "nom": "Helm : utiliser Helm", "url": "https://helm.sh/docs/intro/using_helm/" } },
+        { "texte": "Relire les manifestes avant d'installer : helm template les produit en local.", "source": { "nom": "Helm : helm template", "url": "https://helm.sh/docs/helm/helm_template/" } },
+        { "texte": "Passer ses réglages par un fichier de valeurs (--values) ; helm get values montre ceux d'une release.", "source": { "nom": "Helm : utiliser Helm", "url": "https://helm.sh/docs/intro/using_helm/" } },
+        { "texte": "Mettre à jour avec helm upgrade ; en cas d'échec, helm rollback revient à une révision précédente.", "source": { "nom": "Helm : utiliser Helm", "url": "https://helm.sh/docs/intro/using_helm/" } }
+      ]
+    },
+    {
+      "id": "diagnostiquer-oc",
+      "phase": "installer",
+      "titre": "Diagnostiquer la NF sur le cluster avec oc",
+      "competences": ["diagnostic"],
+      "gestes": [
+        { "texte": "Un pod bloqué en Pending ne trouve pas de nœud, souvent faute de ressources : lire son describe.", "source": { "nom": "Kubernetes : déboguer les pods", "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/" } },
+        { "texte": "Lire les événements du projet avec oc events, les journaux d'un conteneur avec oc logs.", "source": { "nom": "OKD : commandes de la CLI", "url": "https://docs.okd.io/latest/cli_reference/openshift_cli/developer-cli-commands.html" } },
+        { "texte": "Ouvrir une copie du pod pour le déboguer avec oc debug.", "source": { "nom": "OKD : commandes de la CLI", "url": "https://docs.okd.io/latest/cli_reference/openshift_cli/developer-cli-commands.html" } },
+        { "texte": "Pour un ticket au support, joindre la collecte de oc adm must-gather.", "source": { "nom": "OKD : collecter les données du cluster", "url": "https://docs.okd.io/latest/support/gathering-cluster-data.html" } }
+      ]
     }
   ]
 }

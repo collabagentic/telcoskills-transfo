@@ -2,7 +2,7 @@
   "id": "accueil-nf",
   "titre": "Accueillir une NF sur la plateforme",
   "resume": "De la première demande à l'éditeur à l'image livrée sur le cluster : qui fait quoi, avec quelles briques, à chaque phase.",
-  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Trois phases rédigées sur huit.",
+  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Quatre phases rédigées sur huit.",
   "source": "Cadrage de l'instance Briques avec l'équipe (2026-12-14) : phases, rôles et difficultés rapportés par l'équipe. Organisation à relire par l'auteur ; les gestes techniques sont sourcés dans chaque tâche.",
   "statut": "brouillon",
   "roles": [
@@ -51,6 +51,20 @@
       ],
       "jalon": { "titre": "Images livrables", "criteres": ["Le contrôle ACS passe", "Le cluster tire les images par digest"] },
       "risques": ["Image refusée par les politiques ACS en fin de chaîne"]
+    },
+    {
+      "id": "installer",
+      "titre": "Installer et déployer",
+      "objectif": "La NF tourne sur le bon cluster, dans l'état décrit dans Git, et l'équipe sait la diagnostiquer.",
+      "livrables": ["Cluster suivi dans ACM", "Fichier de valeurs Helm de la NF", "Application Argo CD de la NF"],
+      "activites": [
+        { "titre": "Créer ou importer le cluster cible", "roles": ["plateforme"], "competences": ["multicluster"] },
+        { "titre": "Installer la NF avec son chart", "roles": ["integrateur", "editeur"], "competences": ["helm"] },
+        { "titre": "Passer le déploiement en GitOps", "roles": ["integrateur", "plateforme"], "competences": ["gitops"] },
+        { "titre": "Diagnostiquer les premiers démarrages", "roles": ["integrateur", "plateforme"], "competences": ["diagnostic"] }
+      ],
+      "jalon": { "titre": "NF déployée", "criteres": ["L'Application Argo CD de la NF est synchronisée", "Tous les pods de la NF sont prêts"] },
+      "risques": ["Réglages du chart découverts au déploiement", "Écart entre Git et le cluster après une intervention à la main"]
     }
   ]
 }

@@ -7,8 +7,8 @@
       "texte": "Que faites-vous aujourd'hui ?",
       "aide": "Choisissez ce qui ressemble le plus à votre travail.",
       "options": [
-        { "id": "integration", "libelle": "Intégration de NF", "detail": "accueillir les NF des éditeurs", "raison": "intégration de NF", "effets": { "domaines": { "conformite": 3, "reseau": 2, "plateforme": 2 } } },
-        { "id": "plateforme", "libelle": "Exploitation de la plateforme", "detail": "cluster, réseau, stockage", "raison": "exploitation de la plateforme", "effets": { "acquis": ["identite"], "domaines": { "plateforme": 3, "stockage": 2, "reseau": 2 } } },
+        { "id": "integration", "libelle": "Intégration de NF", "detail": "accueillir les NF des éditeurs", "raison": "intégration de NF", "effets": { "domaines": { "conformite": 3, "reseau": 2, "plateforme": 2, "deploiement": 2 } } },
+        { "id": "plateforme", "libelle": "Exploitation de la plateforme", "detail": "cluster, réseau, stockage", "raison": "exploitation de la plateforme", "effets": { "acquis": ["identite"], "domaines": { "plateforme": 3, "stockage": 2, "reseau": 2, "deploiement": 1 } } },
         { "id": "securite", "libelle": "Sécurité", "detail": "accès, secrets, certificats", "raison": "sécurité", "effets": { "domaines": { "securite": 3, "livraison": 1 } } },
         { "id": "livraison", "libelle": "Chaîne de livraison", "detail": "CI, registres, images", "raison": "chaîne de livraison", "effets": { "domaines": { "livraison": 3, "securite": 1 } } }
       ]
@@ -18,8 +18,8 @@
       "texte": "OpenShift, où en êtes-vous ?",
       "options": [
         { "id": "decouverte", "libelle": "Je découvre", "raison": "découverte d'OpenShift", "effets": {} },
-        { "id": "quotidien", "libelle": "Je m'en sers au quotidien", "raison": "pratique d'OpenShift", "effets": { "acquis": ["identite", "projet"] } },
-        { "id": "administration", "libelle": "J'administre des clusters", "raison": "administration d'OpenShift", "effets": { "acquis": ["identite", "projet", "dimensionnement"] } }
+        { "id": "quotidien", "libelle": "Je m'en sers au quotidien", "raison": "pratique d'OpenShift", "effets": { "acquis": ["identite", "projet", "diagnostic"] } },
+        { "id": "administration", "libelle": "J'administre des clusters", "raison": "administration d'OpenShift", "effets": { "acquis": ["identite", "projet", "dimensionnement", "diagnostic"] } }
       ]
     },
     {
@@ -29,6 +29,8 @@
         { "id": "cadrer", "libelle": "Cadrer l'arrivée d'une NF", "raison": "objectif : cadrer une NF", "effets": { "cible": ["exigences", "dimensionnement", "flux", "reseau-secondaire"] } },
         { "id": "acceder", "libelle": "Prendre en main la plateforme", "raison": "objectif : prendre en main", "effets": { "cible": ["identite", "projet", "secrets"] } },
         { "id": "livrer", "libelle": "Livrer une NF", "raison": "objectif : livrer", "effets": { "cible": ["chaine-ci"] } },
+        { "id": "deployer", "libelle": "Installer et déployer une NF", "raison": "objectif : déployer", "effets": { "cible": ["helm", "gitops", "diagnostic"] } },
+        { "id": "parc", "libelle": "Gérer un parc de clusters", "raison": "objectif : parc de clusters", "effets": { "cible": ["multicluster"] } },
         { "id": "securiser", "libelle": "Sécuriser secrets et certificats", "raison": "objectif : sécuriser", "effets": { "cible": ["secrets", "certificats"] } }
       ]
     },

@@ -159,5 +159,69 @@
     "origine": [],
     "statut": "brouillon",
     "objectifs": ["Construire l'image dans GitLab CI et la pousser dans Quay", "Contrôler l'image avant de la livrer", "Permettre au cluster de tirer l'image"]
+  },
+  {
+    "id": "diagnostic",
+    "titre": "Diagnostiquer une NF sur le cluster",
+    "domaine": "plateforme",
+    "niveau": "fondamental",
+    "prerequis": ["identite"],
+    "resume": "Lire l'état d'un pod et ses événements, ses journaux, ouvrir une copie de débogage (oc debug) et, pour le support, collecter les données du cluster avec oc adm must-gather. Un pod en Pending ne trouve pas de nœud, le plus souvent faute de ressources.",
+    "ressources": [
+      { "type": "doc", "nom": "Kubernetes : déboguer les pods", "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "OKD : commandes de la CLI", "url": "https://docs.okd.io/latest/cli_reference/openshift_cli/developer-cli-commands.html", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "OKD : collecter les données du cluster", "url": "https://docs.okd.io/latest/support/gathering-cluster-data.html", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Diagnostiquer la NF sur le cluster avec oc"]
+  },
+  {
+    "id": "helm",
+    "titre": "Installer une NF avec Helm",
+    "domaine": "deploiement",
+    "niveau": "intermediaire",
+    "prerequis": ["projet"],
+    "resume": "Installer le chart de l'éditeur en connaissant ses réglages (helm show values), en relisant le rendu (helm template), avec un fichier de valeurs ; puis mettre à jour (helm upgrade) et revenir en arrière (helm rollback).",
+    "ressources": [
+      { "type": "doc", "nom": "Helm : utiliser Helm", "url": "https://helm.sh/docs/intro/using_helm/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Helm : helm template", "url": "https://helm.sh/docs/helm/helm_template/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Installer la NF avec son chart Helm"]
+  },
+  {
+    "id": "gitops",
+    "titre": "Déployer en GitOps avec Argo CD",
+    "domaine": "deploiement",
+    "niveau": "intermediaire",
+    "prerequis": ["helm"],
+    "resume": "OpenShift GitOps embarque Argo CD : une Application décrit l'état cible dans Git, Argo CD le compare à l'état réel et synchronise. Comprendre la synchronisation automatique et son option prune, les vagues de synchronisation, et les ApplicationSet pour plusieurs clusters.",
+    "ressources": [
+      { "type": "doc", "nom": "Red Hat OpenShift GitOps", "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/1.16/html-single/understanding_openshift_gitops/index", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Argo CD : concepts", "url": "https://argo-cd.readthedocs.io/en/stable/core_concepts/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Argo CD : synchronisation automatique", "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Argo CD : ApplicationSet", "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Déployer une application avec OpenShift GitOps"]
+  },
+  {
+    "id": "multicluster",
+    "titre": "Gérer un parc de clusters avec ACM",
+    "domaine": "plateforme",
+    "niveau": "avance",
+    "prerequis": ["projet"],
+    "resume": "Depuis le hub ACM, créer ou importer des clusters, les suivre (chaque cluster géré est un ManagedCluster dont l'agent klusterlet remonte l'état), les grouper en ManagedClusterSet, viser un groupe par une Placement et y appliquer des politiques.",
+    "ressources": [
+      { "type": "doc", "nom": "Red Hat ACM : clusters", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.13/html-single/clusters/index", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Open Cluster Management : ManagedCluster", "url": "https://open-cluster-management.io/docs/concepts/cluster-inventory/managedcluster/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Open Cluster Management : Placement", "url": "https://open-cluster-management.io/docs/concepts/content-placement/placement/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Créer, importer et suivre un cluster avec ACM"]
   }
 ]
