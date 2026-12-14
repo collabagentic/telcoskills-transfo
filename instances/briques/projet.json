@@ -1,7 +1,56 @@
 {
+  "id": "accueil-nf",
+  "titre": "Accueillir une NF sur la plateforme",
+  "resume": "De la première demande à l'éditeur à l'image livrée sur le cluster : qui fait quoi, avec quelles briques, à chaque phase.",
+  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Trois phases rédigées sur huit.",
+  "source": "Cadrage de l'instance Briques avec l'équipe (2026-12-14) : phases, rôles et difficultés rapportés par l'équipe. Organisation à relire par l'auteur ; les gestes techniques sont sourcés dans chaque tâche.",
+  "statut": "brouillon",
+  "roles": [
+    { "id": "integrateur", "libelle": "Intégrateur NF", "description": "Porte l'arrivée de la NF : exigences, conformité, flux, livraison." },
+    { "id": "editeur", "libelle": "Éditeur de la NF", "description": "Fournit la NF, répond au questionnaire d'exigences, corrige les écarts." },
+    { "id": "plateforme", "libelle": "Équipe plateforme", "description": "Opère le cluster, le réseau et le stockage ; prépare le projet de la NF." },
+    { "id": "securite", "libelle": "Sécurité", "description": "Accès, secrets, certificats, contrôle des images." }
+  ],
   "phases": [
-    { "id": "cadrage", "titre": "Cadrer l'arrivée d'une NF" },
-    { "id": "acces", "titre": "Accéder" },
-    { "id": "livrer", "titre": "Construire et livrer" }
+    {
+      "id": "cadrage",
+      "titre": "Cadrer l'arrivée d'une NF",
+      "objectif": "Savoir tout ce que la NF demande avant qu'elle arrive, et avoir préparé sa place sur le cluster.",
+      "livrables": ["Questionnaire d'exigences rempli", "Matrice de conformité", "Dimensionnement", "Matrice de flux", "Plan des réseaux secondaires et des adresses", "Projet de la NF créé"],
+      "activites": [
+        { "titre": "Envoyer le questionnaire et contrôler les réponses", "roles": ["integrateur", "editeur"], "competences": ["exigences"] },
+        { "titre": "Dimensionner calcul et stockage", "roles": ["integrateur", "plateforme"], "competences": ["dimensionnement", "stockage"] },
+        { "titre": "Écrire la matrice de flux et le plan réseau", "roles": ["integrateur", "plateforme"], "competences": ["flux", "reseau-secondaire"] },
+        { "titre": "Définir certificats et secrets", "roles": ["integrateur", "securite"], "competences": ["certificats", "secrets"] },
+        { "titre": "Préparer le projet sur le cluster", "roles": ["plateforme"], "competences": ["projet"] }
+      ],
+      "jalon": { "titre": "Exigences closes", "criteres": ["Chaque point de la matrice de conformité est clos ou accepté", "Flux et dimensionnement validés par l'équipe plateforme"] },
+      "risques": ["Exigences incomplètes à l'arrivée", "Allers-retours avec l'éditeur", "Dimensionnement sous-estimé", "Flux découverts au déploiement"]
+    },
+    {
+      "id": "acces",
+      "titre": "Accéder",
+      "objectif": "Chaque intervenant se connecte aux consoles par le SSO et trouve ses secrets dans Vault.",
+      "livrables": ["Comptes et droits ouverts", "Secrets de la NF rangés dans Vault"],
+      "activites": [
+        { "titre": "Se connecter aux consoles par le SSO", "roles": ["integrateur", "plateforme"], "competences": ["identite"] },
+        { "titre": "Ranger et lire les secrets de la NF", "roles": ["integrateur", "securite"], "competences": ["secrets"] }
+      ],
+      "jalon": { "titre": "Accès ouverts", "criteres": ["Chaque intervenant se connecte sans compte local", "Chaque secret de la NF a son chemin et sa politique dans Vault"] },
+      "risques": ["Droits demandés trop tard"]
+    },
+    {
+      "id": "livrer",
+      "titre": "Construire et livrer",
+      "objectif": "Les images de la NF sont construites, contrôlées, rangées et tirées par le cluster.",
+      "livrables": ["Pipeline GitLab CI", "Images dans Quay, tags verrouillés", "Rapport de contrôle ACS"],
+      "activites": [
+        { "titre": "Construire et pousser les images", "roles": ["integrateur"], "competences": ["chaine-ci"] },
+        { "titre": "Contrôler les images", "roles": ["integrateur", "securite"], "competences": ["chaine-ci"] },
+        { "titre": "Faire tirer les images par le cluster", "roles": ["integrateur", "plateforme"], "competences": ["chaine-ci"] }
+      ],
+      "jalon": { "titre": "Images livrables", "criteres": ["Le contrôle ACS passe", "Le cluster tire les images par digest"] },
+      "risques": ["Image refusée par les politiques ACS en fin de chaîne"]
+    }
   ]
 }

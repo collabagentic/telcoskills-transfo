@@ -1,0 +1,62 @@
+{
+  "_aide": "BROUILLON à relire par l'auteur. Les trois premières questions forment le questionnaire court. Les ids « metier » et « objectif » sont repris par le cockpit.",
+  "statut": "brouillon",
+  "questions": [
+    {
+      "id": "metier",
+      "texte": "Que faites-vous aujourd'hui ?",
+      "aide": "Choisissez ce qui ressemble le plus à votre travail.",
+      "options": [
+        { "id": "integration", "libelle": "Intégration de NF", "detail": "accueillir les NF des éditeurs", "raison": "intégration de NF", "effets": { "domaines": { "conformite": 3, "reseau": 2, "plateforme": 2 } } },
+        { "id": "plateforme", "libelle": "Exploitation de la plateforme", "detail": "cluster, réseau, stockage", "raison": "exploitation de la plateforme", "effets": { "acquis": ["identite"], "domaines": { "plateforme": 3, "stockage": 2, "reseau": 2 } } },
+        { "id": "securite", "libelle": "Sécurité", "detail": "accès, secrets, certificats", "raison": "sécurité", "effets": { "domaines": { "securite": 3, "livraison": 1 } } },
+        { "id": "livraison", "libelle": "Chaîne de livraison", "detail": "CI, registres, images", "raison": "chaîne de livraison", "effets": { "domaines": { "livraison": 3, "securite": 1 } } }
+      ]
+    },
+    {
+      "id": "openshift",
+      "texte": "OpenShift, où en êtes-vous ?",
+      "options": [
+        { "id": "decouverte", "libelle": "Je découvre", "raison": "découverte d'OpenShift", "effets": {} },
+        { "id": "quotidien", "libelle": "Je m'en sers au quotidien", "raison": "pratique d'OpenShift", "effets": { "acquis": ["identite", "projet"] } },
+        { "id": "administration", "libelle": "J'administre des clusters", "raison": "administration d'OpenShift", "effets": { "acquis": ["identite", "projet", "dimensionnement"] } }
+      ]
+    },
+    {
+      "id": "objectif",
+      "texte": "Quel est votre objectif ?",
+      "options": [
+        { "id": "cadrer", "libelle": "Cadrer l'arrivée d'une NF", "raison": "objectif : cadrer une NF", "effets": { "cible": ["exigences", "dimensionnement", "flux", "reseau-secondaire"] } },
+        { "id": "acceder", "libelle": "Prendre en main la plateforme", "raison": "objectif : prendre en main", "effets": { "cible": ["identite", "projet", "secrets"] } },
+        { "id": "livrer", "libelle": "Livrer une NF", "raison": "objectif : livrer", "effets": { "cible": ["chaine-ci"] } },
+        { "id": "securiser", "libelle": "Sécuriser secrets et certificats", "raison": "objectif : sécuriser", "effets": { "cible": ["secrets", "certificats"] } }
+      ]
+    },
+    {
+      "id": "reseau",
+      "texte": "Réseaux secondaires (Multus, SR-IOV) : vous en avez déjà configuré ?",
+      "options": [
+        { "id": "non", "libelle": "Pas encore", "raison": "réseaux secondaires à apprendre", "effets": {} },
+        { "id": "oui", "libelle": "Oui, je sais faire", "raison": "réseaux secondaires pratiqués", "effets": { "acquis": ["flux", "reseau-secondaire"] } },
+        { "id": "inutile", "libelle": "Mes NF n'en ont pas besoin", "raison": "pas de réseau secondaire", "effets": { "ecarte": ["reseau-secondaire"] } }
+      ]
+    },
+    {
+      "id": "vault",
+      "texte": "Vault : vous y rangez et lisez déjà des secrets ?",
+      "options": [
+        { "id": "non", "libelle": "Pas encore", "raison": "Vault à apprendre", "effets": {} },
+        { "id": "oui", "libelle": "Oui, au quotidien", "raison": "Vault pratiqué", "effets": { "acquis": ["secrets"] } }
+      ]
+    },
+    {
+      "id": "chaine",
+      "texte": "GitLab CI et Quay : vous construisez déjà des images ?",
+      "options": [
+        { "id": "non", "libelle": "Pas encore", "raison": "chaîne de livraison à apprendre", "effets": {} },
+        { "id": "oui", "libelle": "Oui, je sais faire", "raison": "chaîne de livraison pratiquée", "effets": { "acquis": ["chaine-ci"] } },
+        { "id": "pas-concerne", "libelle": "Ce n'est pas mon rôle", "raison": "hors de votre rôle", "effets": { "ecarte": ["chaine-ci"] } }
+      ]
+    }
+  ]
+}

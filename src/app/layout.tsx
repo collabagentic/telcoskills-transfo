@@ -7,18 +7,22 @@ import { titreFiche } from "@/contenu/lecture";
 import { PiedDePage } from "@/composants/PiedDePage";
 import { StockageBloque } from "@/composants/StockageBloque";
 import { SITE } from "@/lib/site";
+import { instance } from "@/lib/instance";
 
 const geist = Geist({ subsets: ["latin"], variable: "--police-texte", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--police-mono", display: "swap" });
 
-export const metadata: Metadata = {
-  title: { default: "TelcoSkills · Transformation", template: "%s · TelcoSkills" },
-  metadataBase: new URL(SITE),
-  description: "Pour ceux qui construisent les plateformes telco cloud et ceux qui y embarquent leurs fonctions réseau : ce qui reste, ce qui change, ce qu'il faut apprendre. Un chemin sans compte, des fiches sourcées.",
-  openGraph: { siteName: "TelcoSkills", locale: "fr_FR", type: "website" },
-  // Pas d'indexation tant que l'auteur n'a pas dit « on ouvre » (BACKLOG.md E0-4, lot 8).
-  robots: { index: false, follow: false },
-};
+export function generateMetadata(): Metadata {
+  const i = instance();
+  return {
+    title: { default: i.titre, template: `%s · ${i.marque}` },
+    metadataBase: new URL(SITE),
+    description: i.description,
+    openGraph: { siteName: i.marque, locale: "fr_FR", type: "website" },
+    // Pas d'indexation tant que l'auteur n'a pas dit « on ouvre » (BACKLOG.md E0-4, lot 8).
+    robots: { index: false, follow: false },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#f6f8fb" };
 
@@ -34,14 +38,14 @@ function entreesRecherche(): Entree[] {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="fr" className={`${geist.variable} ${geistMono.variable}`} data-theme={instance().theme}>
       <body>
         <a className="evitement" href="#contenu">
           Aller au contenu
         </a>
         <div className="scene">
           <div className="page">
-            <BarreNavigation entrees={entreesRecherche()} />
+            <BarreNavigation entrees={entreesRecherche()} marque={instance().marque} initiale={instance().initiale} />
             <main id="contenu">
               <StockageBloque />
               {children}

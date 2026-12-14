@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { chargerContenu } from "@/contenu/charger";
 import { prochaineQuestion, questionsDepart } from "@/lib/demarrage";
+import { INSTANCE_NF } from "@/lib/instance";
 
 const RACINE = path.join(import.meta.dirname, "..");
 
@@ -30,7 +31,8 @@ describe("accueil : la valeur d'abord, un seul bouton vers les questions", () =>
 
   it("l'accroche parle d'objectif, sans paire « avant → après » ni animation en boucle (WCAG 2.2.2)", () => {
     const css = fs.readFileSync(path.join(RACINE, "src/app/terracotta.css"), "utf8");
-    expect(vue).toContain("Qu’apprendre en telco cloud");
+    expect(INSTANCE_NF.accueil.titre.join("")).toContain("Qu’apprendre en telco cloud");
+    expect(vue).toContain("accueil.titre");
     expect(vue).not.toContain("av-morph");
     expect(accueil).not.toContain("OUVERTURE");
     expect(css, "aucune animation sans fin sur l'accueil").not.toMatch(/infinite/);

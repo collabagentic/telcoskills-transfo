@@ -1,0 +1,8 @@
+[
+  { "id": "conformite", "nom": "Exigences et conformité" },
+  { "id": "plateforme", "nom": "Plateforme OpenShift" },
+  { "id": "reseau", "nom": "Réseau" },
+  { "id": "stockage", "nom": "Stockage" },
+  { "id": "securite", "nom": "Identité, secrets et certificats" },
+  { "id": "livraison", "nom": "Construction et livraison" }
+]

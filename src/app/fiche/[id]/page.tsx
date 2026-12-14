@@ -8,8 +8,10 @@ import { donneesPubliques } from "@/contenu/publiques";
 
 type Props = { params: Promise<{ id: string }> };
 
+/** Une instance peut n'avoir encore aucune fiche : l'export statique exige au moins une page, d'où une page « introuvable ». */
 export function generateStaticParams() {
-  return chargerContenu().fiches.map((f) => ({ id: f.id }));
+  const ids = chargerContenu().fiches.map((f) => ({ id: f.id }));
+  return ids.length > 0 ? ids : [{ id: "aucune" }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

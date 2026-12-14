@@ -1,12 +1,163 @@
 [
-  { "id": "exigences" },
-  { "id": "dimensionnement" },
-  { "id": "stockage" },
-  { "id": "flux" },
-  { "id": "reseau-secondaire" },
-  { "id": "certificats" },
-  { "id": "secrets" },
-  { "id": "projet" },
-  { "id": "identite" },
-  { "id": "chaine-ci" }
+  {
+    "id": "exigences",
+    "titre": "Recueillir et contrôler les exigences d'une NF",
+    "domaine": "conformite",
+    "niveau": "fondamental",
+    "prerequis": [],
+    "resume": "Savoir ce qu'une NF demande à la plateforme avant qu'elle arrive : ressources par conteneur, HugePages, réseaux secondaires, capacités Linux, volumes et sondes de santé. Le guide Red Hat Best Practices for Kubernetes sert de liste de vérification ; certsuite et la CNTi Test Suite mesurent les écarts.",
+    "ressources": [
+      { "type": "doc", "nom": "Red Hat Best Practices for Kubernetes", "url": "https://redhat-best-practices-for-k8s.github.io/guide/", "langue": "en", "acces": "gratuit" },
+      { "type": "opensource", "nom": "certsuite", "url": "https://redhat-best-practices-for-k8s.github.io/certsuite/", "langue": "en", "acces": "gratuit" },
+      { "type": "opensource", "nom": "CNTi Test Suite", "url": "https://github.com/lfn-cnti/testsuite", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Kubernetes : gérer les HugePages", "url": "https://kubernetes.io/docs/tasks/manage-hugepages/scheduling-hugepages/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Envoyer à l'éditeur un questionnaire d'exigences complet", "Contrôler les exigences reçues", "Tenir une matrice de conformité"]
+  },
+  {
+    "id": "dimensionnement",
+    "titre": "Dimensionner la plateforme pour une NF",
+    "domaine": "plateforme",
+    "niveau": "intermediaire",
+    "prerequis": ["exigences"],
+    "resume": "Passer des requests de la NF à une capacité de cluster : le planificateur place les pods d'après leurs requests, sur la part allocatable de chaque nœud (une part est réservée au système). Un ResourceQuota plafonne la consommation totale du projet.",
+    "ressources": [
+      { "type": "doc", "nom": "Kubernetes : ressources des conteneurs", "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Kubernetes : réserver des ressources au système", "url": "https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Kubernetes : quotas de ressources", "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Dimensionner la plateforme pour la NF"]
+  },
+  {
+    "id": "stockage",
+    "titre": "Prévoir le stockage persistant d'une NF",
+    "domaine": "stockage",
+    "niveau": "intermediaire",
+    "prerequis": ["exigences"],
+    "resume": "Connaître les modes d'accès des volumes persistants (ReadWriteOnce, ReadWriteMany…) et la règle de croissance d'OpenShift Data Foundation : par multiples de trois nœuds, un dans chaque domaine de panne.",
+    "ressources": [
+      { "type": "doc", "nom": "Kubernetes : volumes persistants", "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Red Hat ODF : planifier le déploiement", "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/4.18/html-single/planning_your_deployment/index", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon"
+  },
+  {
+    "id": "flux",
+    "titre": "Écrire et appliquer la matrice de flux",
+    "domaine": "reseau",
+    "niveau": "intermediaire",
+    "prerequis": ["exigences"],
+    "resume": "Traduire chaque flux de la NF (source, destination, port, protocole TCP, UDP ou SCTP) en NetworkPolicy, à partir d'un refus par défaut. Exposer les flux entrants non HTTP par une adresse de LoadBalancer, que MetalLB fournit sur bare metal.",
+    "ressources": [
+      { "type": "doc", "nom": "Kubernetes : NetworkPolicy", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/", "langue": "en", "acces": "gratuit" },
+      { "type": "opensource", "nom": "MetalLB", "url": "https://metallb.io/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Écrire la matrice de flux de la NF"]
+  },
+  {
+    "id": "reseau-secondaire",
+    "titre": "Brancher une NF sur des réseaux secondaires",
+    "domaine": "reseau",
+    "niveau": "avance",
+    "prerequis": ["flux"],
+    "resume": "Donner à un pod d'autres interfaces que celle du cluster : une NetworkAttachmentDefinition par réseau, attachée par Multus ; SR-IOV pour découper une carte en fonctions virtuelles ; Whereabouts pour attribuer les adresses à l'échelle du cluster.",
+    "ressources": [
+      { "type": "doc", "nom": "OKD : comprendre les réseaux multiples", "url": "https://docs.okd.io/latest/networking/multiple_networks/understanding-multiple-networks.html", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "OKD : à propos de SR-IOV", "url": "https://docs.okd.io/latest/networking/hardware_networks/about-sriov.html", "langue": "en", "acces": "gratuit" },
+      { "type": "opensource", "nom": "Whereabouts", "url": "https://github.com/k8snetworkplumbingwg/whereabouts", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Kubernetes : DNS des services et des pods", "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Spécifier les réseaux secondaires, le plan d'IP et le DNS"]
+  },
+  {
+    "id": "identite",
+    "titre": "S'authentifier sur la plateforme par le SSO",
+    "domaine": "securite",
+    "niveau": "fondamental",
+    "prerequis": [],
+    "resume": "Comprendre la chaîne de connexion : un realm Keycloak gère ses utilisateurs, rôles et groupes ; chaque console y est déclarée comme client ; OpenShift délègue la connexion à Keycloak par OpenID Connect. En ligne de commande : oc login.",
+    "ressources": [
+      { "type": "doc", "nom": "Keycloak : guide d'administration", "url": "https://www.keycloak.org/docs/latest/server_admin/index.html", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "OKD : fournisseur d'identité OpenID Connect", "url": "https://docs.okd.io/latest/authentication/identity_providers/configuring-oidc-identity-provider.html", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "OKD : premiers pas avec la CLI", "url": "https://docs.okd.io/latest/cli_reference/openshift_cli/getting-started-cli.html", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["S'authentifier sur les consoles par le SSO"]
+  },
+  {
+    "id": "projet",
+    "titre": "Préparer le projet d'une NF sur le cluster",
+    "domaine": "plateforme",
+    "niveau": "fondamental",
+    "prerequis": ["identite"],
+    "resume": "Un projet dédié par NF, jamais les projets par défaut ; un ResourceQuota pour borner sa consommation ; des droits par Role et RoleBinding, qui ne valent que dans leur namespace ; les privilèges de la NF accordés par une SCC.",
+    "ressources": [
+      { "type": "doc", "nom": "OKD : travailler avec les projets", "url": "https://docs.okd.io/latest/applications/projects/working-with-projects.html", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Kubernetes : RBAC", "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "OKD : gérer les SCC", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Préparer le projet de la NF sur le cluster"]
+  },
+  {
+    "id": "secrets",
+    "titre": "Gérer les secrets avec Vault",
+    "domaine": "securite",
+    "niveau": "intermediaire",
+    "prerequis": ["identite"],
+    "resume": "Se connecter à Vault, ranger et lire un secret dans le moteur KV v2 (chaque écriture crée une version), comprendre que les politiques interdisent tout par défaut. Puis livrer les secrets aux pods : External Secrets, l'agent Vault injecté ou l'opérateur Vault.",
+    "ressources": [
+      { "type": "doc", "nom": "Vault : commande login", "url": "https://developer.hashicorp.com/vault/docs/commands/login", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Vault : politiques", "url": "https://developer.hashicorp.com/vault/docs/concepts/policies", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "External Secrets : HashiCorp Vault", "url": "https://external-secrets.io/latest/provider/hashicorp-vault/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Vault : Agent Injector", "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/injector", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Vault : Secrets Operator", "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Lire et ranger un secret dans Vault"]
+  },
+  {
+    "id": "certificats",
+    "titre": "Faire signer les certificats par Vault",
+    "domaine": "securite",
+    "niveau": "avance",
+    "prerequis": ["secrets"],
+    "resume": "cert-manager demande les certificats à Vault, qui joue l'autorité de certification, par un Issuer de type Vault.",
+    "ressources": [
+      { "type": "doc", "nom": "cert-manager : émetteur Vault", "url": "https://cert-manager.io/docs/configuration/vault/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Définir les certificats et les secrets de la NF"]
+  },
+  {
+    "id": "chaine-ci",
+    "titre": "Construire, contrôler et livrer une image",
+    "domaine": "livraison",
+    "niveau": "intermediaire",
+    "prerequis": ["identite"],
+    "resume": "Construire l'image dans GitLab CI, la pousser dans Quay avec un compte robot, la contrôler avec ACS (roxctl image check) et le scan Clair, passer par Nexus pour les images externes, puis la faire tirer par le cluster avec imagePullSecrets, par digest.",
+    "ressources": [
+      { "type": "doc", "nom": "GitLab : variables CI/CD", "url": "https://docs.gitlab.com/ci/variables/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Quay : comptes robots", "url": "https://docs.quay.io/glossary/robot-accounts.html", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Red Hat ACS : intégrer à la CI", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/integrating/index", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Nexus : registre Docker", "url": "https://help.sonatype.com/en/docker-registry.html", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Kubernetes : images", "url": "https://kubernetes.io/docs/concepts/containers/images/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Construire l'image dans GitLab CI et la pousser dans Quay", "Contrôler l'image avant de la livrer", "Permettre au cluster de tirer l'image"]
+  }
 ]

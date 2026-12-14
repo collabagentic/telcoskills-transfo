@@ -9,7 +9,18 @@ import { competenceSchema, contexteSchema, domaineSchema, ficheSchema, orientati
  * Toute erreur de schéma ou de règle fait échouer le build, avec le nom du fichier et du champ.
  */
 
-const RACINE = path.join(process.cwd(), "content");
+/**
+ * Le dossier du contenu : `content/` par défaut, ou celui de la variable CONTENU (une instance, comme `instances/briques`),
+ * relatif à la racine du dépôt.
+ */
+export function dossierContenu(depart = process.cwd(), choisi = process.env.CONTENU): string {
+  if (!choisi) return path.join(depart, "content");
+  const dossier = path.resolve(depart, choisi);
+  if (!fs.existsSync(path.join(dossier, "taches.json"))) throw new Error(`CONTENU=${choisi} : pas de taches.json dans ${dossier}.`);
+  return dossier;
+}
+
+const RACINE = dossierContenu();
 
 function lireJson(fichier: string): unknown {
   return JSON.parse(fs.readFileSync(fichier, "utf8"));

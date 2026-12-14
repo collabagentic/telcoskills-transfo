@@ -2772,6 +2772,14 @@ a.barre-fleche:hover {
   font-size: var(--t-xs);
 }
 
+/* Habillage Orange : le carré de marque en orange, chiffre noir */
+[data-theme="orange"] .barre-marque {
+  background: var(--accent);
+  color: var(--accent-encre);
+  font-family: var(--police-texte), sans-serif;
+  font-weight: 700;
+}
+
 .barre-liens {
   display: flex;
   flex-wrap: wrap;

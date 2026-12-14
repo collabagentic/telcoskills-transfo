@@ -112,6 +112,64 @@
   --etiquette-fond: rgba(10, 16, 32, 0.05);
 }
 
+/*
+ * Habillage Orange, pour les instances à usage interne (grand.json : "theme": "orange").
+ * Repris des principes de la charte : orange #ff7900, noir et blanc, angles droits, Helvetica.
+ * Le orange n'est jamais une couleur de petit texte sur blanc : liens et petits textes restent noirs.
+ * html[...] l'emporte sur la classe de police posée par next/font.
+ */
+html[data-theme="orange"] {
+  --police-texte: "Helvetica Neue", Helvetica, Arial;
+
+  --fond: #ffffff;
+  --surface-1: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #ffffff;
+  --filet: #dddddd;
+  --filet-fort: #999999;
+
+  --encre: #000000;
+  --encre-2: #333333;
+  --encre-3: #595959;
+
+  --accent: #ff7900;
+  --accent-encre: #000000;
+  --accent-texte: #000000;
+  --focus: #000000;
+  --accent-lueur: rgba(255, 121, 0, 0.3);
+  --accent-surface-1: #fff2e5;
+  --accent-surface-2: #ffffff;
+  --accent-filet: #ffc999;
+
+  --teinte-forme: #1d4ed8;
+  --teinte-nouveau: #8a5a00;
+  --teinte-lacher: #be185d;
+  --teinte-ok: #0b7a53;
+
+  --r-s: 0;
+  --r-m: 0;
+  --r-l: 0;
+
+  --barre-fond: rgba(255, 255, 255, 0.94);
+  --ombre-fine: rgba(0, 0, 0, 0.12);
+  --ombre-menu: 0 12px 32px rgba(0, 0, 0, 0.16);
+
+  --terre-nuit: #000000;
+  --terre-charbon: #1a1a1a;
+  --terre-trait: #4d4d4d;
+  --terre-papier: #ffffff;
+  --terre-brume: #cccccc;
+  --terre-claire: #ff7900;
+  --terre-cuite: #ff7900;
+  --terre-argile: #000000;
+  --nuit: #000000;
+  --nuit-2: #1a1a1a;
+  --nuit-encre: #ffffff;
+  --nuit-encre-2: #cccccc;
+  --degrade: linear-gradient(90deg, #f16e00 0%, #f16e00 100%);
+  --etiquette-fond: rgba(0, 0, 0, 0.05);
+}
+
 /* Impression : toujours en clair, même si le site est en sombre */
 @media print {
   :root {

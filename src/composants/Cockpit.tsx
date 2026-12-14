@@ -44,7 +44,7 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
     return (
       <div className="vide">
         <h1 className="titre-page">Vous n'avez pas encore de chemin.</h1>
-        <p>Trois questions suffisent pour le composer : votre métier, Kubernetes, votre objectif.</p>
+        <p>Quelques questions suffisent pour le composer : ce que vous faites aujourd'hui, ce que vous savez déjà, votre objectif.</p>
         <Link className="btn btn-principal" href="/commencer">
           Trouver mon chemin
         </Link>
@@ -84,7 +84,7 @@ export function Cockpit({ donnees }: { donnees: DonneesPubliques }) {
             <p className="lc-petit-titre">Mon chemin{metier ? ` · ${metier}` : ""}</p>
             <h1 className="lc-titre lc-titre-page">{but ? `Objectif : ${but.charAt(0).toLowerCase()}${but.slice(1)}.` : faites === 0 ? "Votre chemin est prêt." : "Bon retour."}</h1>
             <p className="lc-chapo-bas">
-              {suivante ? `${total} étape${total > 1 ? "s" : ""} pour y arriver, ${feuille.acquises.length} déjà acquise${feuille.acquises.length > 1 ? "s" : ""} grâce à votre métier.` : "Toutes les étapes sont faites."}{" "}
+              {suivante ? `${total} étape${total > 1 ? "s" : ""} pour y arriver, ${feuille.acquises.length} déjà acquise${feuille.acquises.length > 1 ? "s" : ""} d'après vos réponses.` : "Toutes les étapes sont faites."}{" "}
               {faites > 0 ? `${faites} faite${faites > 1 ? "s" : ""} sur ${total}.` : null}{" "}
               <Link href="/commencer">Changer d'objectif</Link>
             </p>

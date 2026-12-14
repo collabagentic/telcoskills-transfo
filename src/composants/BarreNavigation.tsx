@@ -9,7 +9,7 @@ export type Entree = { t: string; h: string; k: string; mots?: string };
 const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 /** Barre de navigation permanente, avec une recherche (⌘K) sur les fiches, les compétences et les outils. */
-export function BarreNavigation({ entrees }: { entrees: Entree[] }) {
+export function BarreNavigation({ entrees, marque, initiale }: { entrees: Entree[]; marque: string; initiale: string }) {
   const parcours = useParcours();
   const commence = parcours !== null && Object.keys(parcours.reponses).length > 0;
   const [q, setQ] = useState("");
@@ -45,9 +45,9 @@ export function BarreNavigation({ entrees }: { entrees: Entree[] }) {
     <header className="barre">
       <Link href="/" className="barre-logo">
         <span className="barre-marque" aria-hidden="true">
-          T
+          {initiale}
         </span>
-        TelcoSkills
+        {marque}
       </Link>
       <nav className="barre-liens" aria-label="Sections">
         {liens.map((l) => (

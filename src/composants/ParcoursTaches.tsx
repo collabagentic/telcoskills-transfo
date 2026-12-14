@@ -12,7 +12,7 @@ import { construireParcours, outilsAllumes, type DonneesTaches } from "@/lib/tac
 
 type Ecran = "choix" | "paysage" | "parcours";
 
-export function ParcoursTaches({ donnees }: { donnees: DonneesTaches }) {
+export function ParcoursTaches({ donnees, paysage }: { donnees: DonneesTaches; paysage: string }) {
   const etat = useTaches();
   const cochees = useMemo(() => etat?.cochees ?? [], [etat]);
   const faites = useMemo(() => etat?.faites ?? [], [etat]);
@@ -38,7 +38,7 @@ export function ParcoursTaches({ donnees }: { donnees: DonneesTaches }) {
     basculerTache(id);
   };
 
-  if (ecran === "paysage") return <Paysage donnees={donnees} cochees={cochees} titre={titre} suite={() => aller("parcours")} />;
+  if (ecran === "paysage") return <Paysage donnees={donnees} cochees={cochees} titre={titre} chapo={paysage} suite={() => aller("parcours")} />;
   if (ecran === "parcours" && cochees.length > 0)
     return <Parcours donnees={donnees} cochees={cochees} faites={faites} titre={titre} modifier={() => aller("choix")} />;
   return <Choix donnees={donnees} cochees={cochees} titre={titre} cocher={cocher} valider={() => aller("paysage")} />;
@@ -114,7 +114,7 @@ function Choix({
 const APPARITION = 1400;
 const TRI = 1500;
 
-function Paysage({ donnees, cochees, titre, suite }: { donnees: DonneesTaches; cochees: string[]; titre: React.RefObject<HTMLHeadingElement | null>; suite: () => void }) {
+function Paysage({ donnees, cochees, titre, chapo, suite }: { donnees: DonneesTaches; cochees: string[]; titre: React.RefObject<HTMLHeadingElement | null>; chapo: string; suite: () => void }) {
   const allumes = useMemo(() => outilsAllumes(donnees, cochees), [donnees, cochees]);
   const [temps, setTemps] = useState<"apparition" | "tri" | "fini">("apparition");
 
@@ -136,7 +136,7 @@ function Paysage({ donnees, cochees, titre, suite }: { donnees: DonneesTaches; c
         <h1 ref={titre} tabIndex={-1}>
           {temps === "apparition" ? `${donnees.outils.length} outils dans le paysage.` : `${allumes.size} servent à vos tâches.`}
         </h1>
-        <p className="pt-chapeau">Du provisionnement au cœur 5G, voici les outils open source d’une plateforme telco cloud. Ceux qui restent allumés sont ceux de votre parcours.</p>
+        <p className="pt-chapeau">{chapo}</p>
       </header>
 
       <div className={`pt-paysage${temps !== "apparition" ? " pt-paysage-tri" : ""}`}>

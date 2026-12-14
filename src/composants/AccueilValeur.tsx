@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { Instance } from "@/lib/instance";
 import { useTaches } from "@/lib/stockage-taches";
 import { PupitreTrajet, SceneTrajet, useTrajet } from "./TrajetCnf";
 
@@ -8,7 +9,7 @@ import { PupitreTrajet, SceneTrajet, useTrajet } from "./TrajetCnf";
  * L'accueil s'affiche toujours, même pour qui a déjà commencé : pas de bascule automatique.
  * Le bouton principal ouvre le parcours par tâches (prototype, branche parcours-taches) ; avec des tâches cochées, il le reprend.
  */
-export function AccueilValeur() {
+export function AccueilValeur({ accueil }: { accueil: Instance["accueil"] }) {
   const taches = useTaches();
   const trajet = useTrajet();
   const dejaRepondu = !!taches && taches.cochees.length > 0;
@@ -18,8 +19,11 @@ export function AccueilValeur() {
       <section className="terre-ouverture" aria-labelledby="titre-accueil">
         <div className="terre-large terre-intro">
           <div className="terre-promesse">
-            <h1 id="titre-accueil">Qu’apprendre en telco cloud, <em>et dans quel ordre ?</em></h1>
-            <p>Déployer un cluster, automatiser le déploiement, superviser une fonction réseau… Cochez ce que vous voulez faire : TelcoSkills vous construit un parcours concret, une fiche par tâche.</p>
+            <h1 id="titre-accueil">
+              {accueil.titre[0]}
+              <em>{accueil.titre[1]}</em>
+            </h1>
+            <p>{accueil.chapo}</p>
             <div className="terre-actions">
               <Link className="terre-bouton terre-bouton-fort" href="/parcours">
                 {dejaRepondu ? "Reprendre mon parcours" : "Construire mon parcours"} <span aria-hidden="true">→</span>
@@ -40,9 +44,9 @@ export function AccueilValeur() {
           <p className="terre-rubrique">Ressources</p>
           <h2>Le travail sur le terrain.</h2>
           <div className="terre-portes">
-            <Link href="/projet"><h3>Le projet <span aria-hidden="true">↗</span></h3><p>Du cadrage à la mise en service, retrouvez les rôles et les livrables de chaque phase.</p></Link>
-            <Link href="/outils"><h3>Les outils <span aria-hidden="true">↗</span></h3><p>Retrouvez les outils open source utilisés pour intégrer, observer ou exploiter une plateforme.</p></Link>
-            <Link href="/competences"><h3>Les compétences <span aria-hidden="true">↗</span></h3><p>Entrez par un domaine et suivez les liens entre les prérequis et les fiches.</p></Link>
+            <Link href="/projet"><h3>Le projet <span aria-hidden="true">↗</span></h3><p>{accueil.portes.projet}</p></Link>
+            <Link href="/outils"><h3>Les outils <span aria-hidden="true">↗</span></h3><p>{accueil.portes.outils}</p></Link>
+            <Link href="/competences"><h3>Les compétences <span aria-hidden="true">↗</span></h3><p>{accueil.portes.competences}</p></Link>
           </div>
         </div>
       </section>

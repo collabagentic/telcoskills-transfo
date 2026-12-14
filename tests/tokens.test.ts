@@ -11,9 +11,12 @@ function jetons(bloc: string): Record<string, string> {
   for (const m of bloc.matchAll(/--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) r[m[1]] = m[2];
   return r;
 }
-const blocs = css.split("@media");
+const MOTIF_ORANGE = /html\[data-theme="orange"\]\s*\{([^}]*)\}/;
+const blocs = css.replace(MOTIF_ORANGE, "").split("@media");
 const sombre = jetons(blocs[0]);
 const clair = { ...sombre, ...jetons(blocs.find((b) => b.includes("prefers-color-scheme: light")) ?? "") };
+/** L'habillage Orange des instances internes : il surcharge les jetons par défaut. */
+const orange = { ...sombre, ...jetons(css.match(MOTIF_ORANGE)?.[1] ?? "") };
 
 function luminance(hex: string): number {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -40,7 +43,12 @@ const TEXTES: [string, string][] = [
 ];
 
 describe("jetons de design", () => {
-  for (const [nom, theme] of [["sombre", sombre], ["clair", clair]] as const) {
+  it("l'habillage Orange existe et garde l'orange pour les aplats, pas pour le petit texte", () => {
+    expect(orange["accent"]).toBe("#ff7900");
+    expect(orange["accent-texte"]).not.toBe("#ff7900");
+  });
+
+  for (const [nom, theme] of [["sombre", sombre], ["clair", clair], ["orange", orange]] as const) {
     it(`contraste AA du texte (4,5:1), thème ${nom}`, () => {
       for (const [fg, bg] of TEXTES) {
         expect(theme[fg], `${fg} existe`).toBeDefined();

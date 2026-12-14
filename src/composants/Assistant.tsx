@@ -174,7 +174,7 @@ export function Assistant({ donnees }: { donnees: DonneesPubliques }) {
             <small> / {donnees.graphe.length} compétences</small>
           </p>
           <p className="cockpit-texte">
-            {feuille.complete ? "Voici les dix domaines. Chaque réponse les resserre sur vous." : `${feuille.acquises.length} déjà acquises · ${donnees.graphe.length - feuille.etapes.length - feuille.acquises.length} hors de votre parcours`}
+            {feuille.complete ? `Voici les ${Object.keys(donnees.domaines).length} domaines. Chaque réponse les resserre sur vous.` : `${feuille.acquises.length} déjà acquises · ${donnees.graphe.length - feuille.etapes.length - feuille.acquises.length} hors de votre parcours`}
           </p>
         </div>
         <ul className="groupes">
