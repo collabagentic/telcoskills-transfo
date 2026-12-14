@@ -1,6 +1,7 @@
 {
   "phases": [
     { "id": "cadrage", "titre": "Cadrer l'arrivée d'une NF" },
-    { "id": "acces", "titre": "Accéder" }
+    { "id": "acces", "titre": "Accéder" },
+    { "id": "livrer", "titre": "Construire et livrer" }
   ]
 }

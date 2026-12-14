@@ -1,0 +1,22 @@
+# Publication d'une instance du site simple sur GitLab Pages (usage interne).
+# Prérequis : GitLab Pages activé par l'administrateur de l'instance GitLab.
+# Restreindre l'accès aux membres du projet : Paramètres > Général > Visibilité > Pages.
+# Le site sort sous https://<groupe>.<domaine-pages>/<projet>/ : d'où CHEMIN_BASE.
+
+pages:
+  image: node:22
+  stage: deploy
+  variables:
+    CONTENU: instances/briques
+  script:
+    - npm ci
+    - cd simple
+    - export CHEMIN_BASE="/$CI_PROJECT_NAME"
+    - node ../node_modules/vitest/vitest.mjs run
+    - node ../node_modules/next/dist/bin/next build --webpack
+    - mv out ../public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

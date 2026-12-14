@@ -121,6 +121,53 @@
         { "texte": "Le lire avec vault kv get ; une version précédente avec l'option -version.", "source": { "nom": "Vault : commande kv get", "url": "https://developer.hashicorp.com/vault/docs/commands/kv/get" } },
         { "texte": "Accès refusé ? Les politiques Vault interdisent tout par défaut : demander celle qui ouvre ce chemin.", "source": { "nom": "Vault : politiques", "url": "https://developer.hashicorp.com/vault/docs/concepts/policies" } }
       ]
+    },
+    {
+      "id": "construire-pousser-image",
+      "phase": "livrer",
+      "titre": "Construire l'image dans GitLab CI et la pousser dans Quay",
+      "competences": ["chaine-ci"],
+      "gestes": [
+        { "texte": "Choisir la façon de construire selon le runner : certaines demandent le mode privilégié, d'autres non.", "source": { "nom": "GitLab : construire des images Docker", "url": "https://docs.gitlab.com/ci/docker/using_docker_build/" } },
+        { "texte": "Pousser dans Quay avec un compte robot, fait pour l'intégration continue, jamais avec un compte personnel.", "source": { "nom": "Quay : comptes robots", "url": "https://docs.quay.io/glossary/robot-accounts.html" } },
+        { "texte": "Ranger le mot de passe du robot dans une variable CI/CD masquée, limitée aux branches et tags protégés.", "source": { "nom": "GitLab : variables CI/CD", "url": "https://docs.gitlab.com/ci/variables/" } },
+        { "texte": "Verrouiller les tags livrés en tags immuables : ni écrasés, ni supprimés, ni purgés.", "source": { "nom": "Project Quay : utiliser Quay", "url": "https://docs.projectquay.io/use_quay.html" } }
+      ]
+    },
+    {
+      "id": "controler-image",
+      "phase": "livrer",
+      "titre": "Contrôler l'image avant de la livrer",
+      "competences": ["chaine-ci"],
+      "gestes": [
+        { "texte": "Dans le pipeline, lancer roxctl image check : ACS confronte l'image aux politiques de build.", "source": { "nom": "Red Hat ACS : intégrer à la CI", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/integrating/index" } },
+        { "texte": "Pousser l'image d'abord, puis la contrôler : l'équipe continue ses tests pendant qu'elle traite les écarts.", "source": { "nom": "Red Hat ACS : intégrer à la CI", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/integrating/index" } },
+        { "texte": "Bloquer la fusion d'une merge request si l'étape de build, contrôle ACS compris, échoue.", "source": { "nom": "Red Hat ACS : intégrer à la CI", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/integrating/index" } },
+        { "texte": "Lire aussi le scan Clair de l'image dans Quay : ses vulnérabilités, tag par tag.", "source": { "nom": "Project Quay : utiliser Quay", "url": "https://docs.projectquay.io/use_quay.html" } }
+      ]
+    },
+    {
+      "id": "passer-par-nexus",
+      "phase": "livrer",
+      "titre": "Récupérer les images externes par Nexus",
+      "competences": ["chaine-ci"],
+      "gestes": [
+        { "texte": "Tirer les images publiques par un dépôt proxy Nexus de Docker Hub, pas en direct.", "source": { "nom": "Nexus : registre Docker", "url": "https://help.sonatype.com/en/docker-registry.html" } },
+        { "texte": "Ranger les images maison dans un dépôt hébergé (hosted) de Nexus.", "source": { "nom": "Nexus : registre Docker", "url": "https://help.sonatype.com/en/docker-registry.html" } },
+        { "texte": "Exposer proxy et hébergé derrière un dépôt groupe : une seule adresse pour les clients Docker.", "source": { "nom": "Nexus : registre Docker", "url": "https://help.sonatype.com/en/docker-registry.html" } }
+      ]
+    },
+    {
+      "id": "tirer-image-cluster",
+      "phase": "livrer",
+      "titre": "Permettre au cluster de tirer l'image",
+      "competences": ["chaine-ci"],
+      "gestes": [
+        { "texte": "Créer un Secret avec les identifiants du registre et le citer dans imagePullSecrets.", "source": { "nom": "Kubernetes : registre privé", "url": "https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/" } },
+        { "texte": "Pour ce Secret, un compte robot Quay qui n'a de droits que sur les dépôts de la NF.", "source": { "nom": "Quay : comptes robots", "url": "https://docs.quay.io/glossary/robot-accounts.html" } },
+        { "texte": "Déployer par digest plutôt que par tag : un tag peut bouger, un digest est immuable.", "source": { "nom": "Kubernetes : images", "url": "https://kubernetes.io/docs/concepts/containers/images/" } },
+        { "texte": "Régler imagePullPolicy en connaissance de cause : IfNotPresent ne retire pas une image déjà présente.", "source": { "nom": "Kubernetes : images", "url": "https://kubernetes.io/docs/concepts/containers/images/" } }
+      ]
     }
   ]
 }

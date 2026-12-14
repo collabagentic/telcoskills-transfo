@@ -2,11 +2,16 @@
   "categories": [
     { "id": "conformite", "libelle": "Conformité" },
     { "id": "plateforme", "libelle": "Plateforme" },
+    { "id": "livraison", "libelle": "Construction et livraison" },
     { "id": "reseau", "libelle": "Réseau" },
     { "id": "stockage", "libelle": "Stockage" },
     { "id": "securite", "libelle": "Secrets et certificats" }
   ],
   "outils": [
+    { "id": "gitlab", "nom": "GitLab CI", "categorie": "livraison", "competences": ["chaine-ci"] },
+    { "id": "quay", "nom": "Quay", "categorie": "livraison", "competences": ["chaine-ci"] },
+    { "id": "nexus", "nom": "Nexus", "categorie": "livraison", "competences": ["chaine-ci"] },
+    { "id": "acs", "nom": "Red Hat ACS", "categorie": "livraison", "competences": ["chaine-ci"] },
     { "id": "certsuite", "nom": "certsuite", "categorie": "conformite", "competences": ["exigences"] },
     { "id": "cnti", "nom": "CNTi Test Suite", "categorie": "conformite", "competences": ["exigences"] },
     { "id": "openshift", "nom": "OpenShift", "categorie": "plateforme", "competences": ["dimensionnement", "projet", "identite"] },
