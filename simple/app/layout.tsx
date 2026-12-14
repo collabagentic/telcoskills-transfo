@@ -4,23 +4,26 @@ import Link from "next/link";
 import "./globals.css";
 import { LienMesTaches } from "@/composants/LienMesTaches";
 import { chargerContenu } from "@/lib/contenu";
-import { SITE_EXISTANT } from "@/lib/vues";
 
 const geist = Geist({ subsets: ["latin"], variable: "--police-texte", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--police-mono", display: "swap" });
 
-export const metadata: Metadata = {
-  title: { default: "TelcoSkills · Les bons gestes pour déployer vos NF sur Kubernetes", template: "%s · TelcoSkills" },
-  description: "Cochez ce que vous voulez faire le long de la NF journey : TelcoSkills vous donne les gestes concrets, chacun avec sa documentation officielle.",
-  openGraph: { siteName: "TelcoSkills", locale: "fr_FR", type: "website" },
-  // Pas d'indexation tant que l'auteur n'a pas dit « on ouvre ».
-  robots: { index: false, follow: false },
-};
+export function generateMetadata(): Metadata {
+  const { site } = chargerContenu();
+  const nom = site.marque.join("");
+  return {
+    title: { default: site.titre, template: `%s · ${nom}` },
+    description: site.description,
+    openGraph: { siteName: nom, locale: "fr_FR", type: "website" },
+    // Pas d'indexation tant que l'auteur n'a pas dit « on ouvre ».
+    robots: { index: false, follow: false },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#f6f8fb" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const { statut } = chargerContenu();
+  const { statut, site } = chargerContenu();
   return (
     <html lang="fr" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
@@ -32,7 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link className="marque" href="/">
               <span className="marque-signe" aria-hidden="true" />
               <span>
-                Telco<span className="marque-accent">Skills</span>
+                {site.marque[0]}
+                <span className="marque-accent">{site.marque[1]}</span>
               </span>
             </Link>
             <nav className="entete-nav" aria-label="Principale">
@@ -50,8 +54,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="pied">
           <div className="cadre">
             <p>
-              Gratuit, sans compte, rien n'est envoyé : vos choix restent dans votre navigateur. Pour aller plus loin, les fiches du{" "}
-              <a href={SITE_EXISTANT}>site TelcoSkills complet</a>.
+              Gratuit, sans compte, rien n'est envoyé : vos choix restent dans votre navigateur.
+              {site.siteComplet ? (
+                <>
+                  {" "}
+                  Pour aller plus loin, les fiches du <a href={site.siteComplet}>site TelcoSkills complet</a>.
+                </>
+              ) : null}
             </p>
           </div>
         </footer>

@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { SITE_NF, siteSchema, type Site } from "./site";
 
 const identifiant = z.string().regex(/^[a-z0-9-]+$/);
 const texte = (max: number) => z.string().trim().min(1).max(max);
@@ -45,6 +46,7 @@ export type Outil = { id: string; nom: string; categorie: string; competences: s
 export type FicheLite = { id: string; titre: string; competences: string[] };
 
 export type Contenu = {
+  site: Site;
   statut: "brouillon" | "relu";
   phases: Phase[];
   taches: Tache[];
@@ -62,8 +64,17 @@ function titreFiche(f: z.infer<typeof ficheSchema>): string {
   return `${possessif} ${f.avant}, version ${f.apres}.`;
 }
 
-/** Cherche le dossier content/ en remontant depuis le dossier courant (simple/ en local comme sur Vercel). */
-export function trouverDossierContenu(depart = process.cwd()): string {
+/**
+ * Le dossier de contenu de l'instance. La variable CONTENU le désigne (chemin relatif au dépôt ou absolu) ;
+ * sans elle, on cherche content/ en remontant depuis le dossier courant (simple/ en local comme sur Vercel).
+ */
+export function trouverDossierContenu(depart = process.cwd(), choisi = process.env.CONTENU): string {
+  if (choisi) {
+    const candidats = [path.resolve(depart, choisi), path.resolve(depart, "..", choisi)];
+    const trouve = candidats.find((c) => fs.existsSync(path.join(c, "taches.json")));
+    if (!trouve) throw new Error(`CONTENU=${choisi} : aucun taches.json dans ${candidats.join(" ni ")}`);
+    return trouve;
+  }
   let d = depart;
   for (;;) {
     const c = path.join(d, "content");
@@ -92,6 +103,8 @@ export function verifier(c: Contenu): string[] {
     if (t.fiche && !fiches.has(t.fiche)) erreurs.push(`${t.id} : fiche inconnue « ${t.fiche} »`);
   }
   for (const p of c.phases) if (!c.taches.some((t) => t.phase === p.id)) erreurs.push(`Phase sans tâche : ${p.id}`);
+  if (!c.taches.some((t) => t.id === c.site.exemple)) erreurs.push(`site.json : tâche d'exemple inconnue « ${c.site.exemple} »`);
+  for (const p of c.site.profils) if (p.a > c.phases.length || p.de > p.a) erreurs.push(`site.json : profil « ${p.titre} » hors des phases`);
   return erreurs;
 }
 
@@ -103,9 +116,10 @@ export function chargerContenu(dossier = trouverDossierContenu()): Contenu {
   const taches = tachesSchema.parse(lire(path.join(dossier, "taches.json")));
   const projet = projetSchema.parse(lire(path.join(dossier, "projet.json")));
   const outils = outilsSchema.parse(lire(path.join(dossier, "outils.json")));
+  const fichierSite = path.join(dossier, "site.json");
+  const site = fs.existsSync(fichierSite) ? siteSchema.parse(lire(fichierSite)) : SITE_NF;
   const dossierFiches = path.join(dossier, "fiches");
-  const fiches = fs
-    .readdirSync(dossierFiches)
+  const fiches = (fs.existsSync(dossierFiches) ? fs.readdirSync(dossierFiches) : [])
     .filter((f) => f.endsWith(".json"))
     .map((f) => ficheSchema.parse(lire(path.join(dossierFiches, f))))
     .map((f) => ({ id: f.id, titre: titreFiche(f), competences: f.competences ?? [] }));
@@ -117,6 +131,7 @@ export function chargerContenu(dossier = trouverDossierContenu()): Contenu {
     .map((k) => k.id);
 
   const contenu: Contenu = {
+    site,
     statut: taches.statut,
     phases: projet.phases.map((p) => ({ id: p.id, titre: p.titre })),
     taches: taches.taches,

@@ -1,0 +1,102 @@
+{
+  "statut": "brouillon",
+  "source": "Cadrage de l'instance Briques (docs/cadrage-telcoskills-briques.md, 2026-12-14). Chaque geste confronté au texte de sa page avant écriture.",
+  "taches": [
+    {
+      "id": "envoyer-questionnaire",
+      "phase": "cadrage",
+      "titre": "Envoyer à l'éditeur un questionnaire d'exigences complet",
+      "competences": ["exigences"],
+      "gestes": [
+        { "texte": "Demander, conteneur par conteneur, les requests et les limits de CPU et de mémoire.", "source": { "nom": "Kubernetes : ressources des conteneurs", "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" } },
+        { "texte": "Demander les HugePages par taille : les nœuds doivent les pré-allouer avant que la NF puisse s'en servir.", "source": { "nom": "Kubernetes : gérer les HugePages", "url": "https://kubernetes.io/docs/tasks/manage-hugepages/scheduling-hugepages/" } },
+        { "texte": "Demander les réseaux secondaires attendus et leur type de plugin (macvlan, ipvlan…).", "source": { "nom": "OKD : comprendre les réseaux multiples", "url": "https://docs.okd.io/latest/networking/multiple_networks/understanding-multiple-networks.html" } },
+        { "texte": "Demander les capacités Linux requises (NET_ADMIN, IPC_LOCK…) et pourquoi : le guide Red Hat les traite une à une.", "source": { "nom": "Red Hat Best Practices for Kubernetes", "url": "https://redhat-best-practices-for-k8s.github.io/guide/" } },
+        { "texte": "Demander les volumes persistants et leur mode d'accès : ReadWriteOnce, ReadWriteMany…", "source": { "nom": "Kubernetes : volumes persistants", "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/" } }
+      ]
+    },
+    {
+      "id": "controler-exigences",
+      "phase": "cadrage",
+      "titre": "Contrôler les exigences reçues avant de les accepter",
+      "competences": ["exigences"],
+      "gestes": [
+        { "texte": "Prendre le guide Red Hat Best Practices for Kubernetes comme liste de vérification.", "source": { "nom": "Red Hat Best Practices for Kubernetes", "url": "https://redhat-best-practices-for-k8s.github.io/guide/" } },
+        { "texte": "Refuser un conteneur sans requests : le planificateur s'en sert pour choisir le nœud du pod.", "source": { "nom": "Kubernetes : ressources des conteneurs", "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" } },
+        { "texte": "Vérifier que chaque conteneur expose ses sondes de santé (liveness, readiness).", "source": { "nom": "Red Hat Best Practices for Kubernetes", "url": "https://redhat-best-practices-for-k8s.github.io/guide/" } },
+        { "texte": "Vérifier que les HugePages demandées ont une request égale à la limit.", "source": { "nom": "Kubernetes : gérer les HugePages", "url": "https://kubernetes.io/docs/tasks/manage-hugepages/scheduling-hugepages/" } }
+      ]
+    },
+    {
+      "id": "matrice-conformite",
+      "phase": "cadrage",
+      "titre": "Tenir une matrice de conformité avec l'éditeur",
+      "competences": ["exigences"],
+      "gestes": [
+        { "texte": "Faire tourner certsuite sur la NF : il produit un rapport (claim.json) à joindre à la matrice.", "source": { "nom": "certsuite", "url": "https://redhat-best-practices-for-k8s.github.io/certsuite/" } },
+        { "texte": "Ou faire passer la CNTi Test Suite : elle installe la NF sur Kubernetes, la teste et dit quoi corriger.", "source": { "nom": "CNTi Test Suite", "url": "https://github.com/lfn-cnti/testsuite" } },
+        { "texte": "Rattacher chaque écart à une section du guide Red Hat Best Practices, pour que l'éditeur sache quoi corriger.", "source": { "nom": "Red Hat Best Practices for Kubernetes", "url": "https://redhat-best-practices-for-k8s.github.io/guide/" } }
+      ]
+    },
+    {
+      "id": "dimensionner",
+      "phase": "cadrage",
+      "titre": "Dimensionner la plateforme pour la NF",
+      "competences": ["dimensionnement", "stockage"],
+      "gestes": [
+        { "texte": "Additionner les requests : sur chaque nœud, leur somme doit rester sous la capacité du nœud.", "source": { "nom": "Kubernetes : ressources des conteneurs", "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" } },
+        { "texte": "Compter sur l'allocatable, pas sur la capacité brute : une part de chaque nœud est réservée au système.", "source": { "nom": "Kubernetes : réserver des ressources au système", "url": "https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/" } },
+        { "texte": "Faire grandir ODF par multiples de trois nœuds, un dans chaque domaine de panne.", "source": { "nom": "Red Hat ODF : planifier le déploiement", "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/4.18/html-single/planning_your_deployment/index" } },
+        { "texte": "Plafonner la consommation totale du projet par un ResourceQuota.", "source": { "nom": "Kubernetes : quotas de ressources", "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/" } }
+      ]
+    },
+    {
+      "id": "matrice-flux",
+      "phase": "cadrage",
+      "titre": "Écrire la matrice de flux de la NF",
+      "competences": ["flux"],
+      "gestes": [
+        { "texte": "Pour chaque flux, noter source, destination, port et protocole (TCP, UDP, SCTP) : les champs d'une NetworkPolicy.", "source": { "nom": "Kubernetes : NetworkPolicy", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/" } },
+        { "texte": "Partir d'un refus par défaut (default deny), puis ouvrir flux par flux.", "source": { "nom": "Kubernetes : NetworkPolicy", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/" } },
+        { "texte": "Pour les flux SCTP, vérifier que le plugin réseau du cluster applique les NetworkPolicy SCTP.", "source": { "nom": "Kubernetes : NetworkPolicy", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/" } },
+        { "texte": "Pour un flux entrant qui n'est pas du HTTP, prévoir une adresse de LoadBalancer ; sur bare metal, MetalLB la fournit.", "source": { "nom": "MetalLB", "url": "https://metallb.io/" } }
+      ]
+    },
+    {
+      "id": "reseaux-ip-dns",
+      "phase": "cadrage",
+      "titre": "Spécifier les réseaux secondaires, le plan d'IP et le DNS",
+      "competences": ["reseau-secondaire"],
+      "gestes": [
+        { "texte": "Déclarer chaque réseau secondaire par une NetworkAttachmentDefinition, que Multus attache au pod.", "source": { "nom": "OKD : comprendre les réseaux multiples", "url": "https://docs.okd.io/latest/networking/multiple_networks/understanding-multiple-networks.html" } },
+        { "texte": "Pour SR-IOV, découper la carte en fonctions virtuelles (VF), vues par le pod comme des interfaces réseau.", "source": { "nom": "OKD : à propos de SR-IOV", "url": "https://docs.okd.io/latest/networking/hardware_networks/about-sriov.html" } },
+        { "texte": "Décider qui attribue les adresses des réseaux secondaires ; Whereabouts le fait à l'échelle du cluster.", "source": { "nom": "Whereabouts", "url": "https://github.com/k8snetworkplumbingwg/whereabouts" } },
+        { "texte": "Nommer les services internes par leur DNS : service.namespace.svc.cluster.local.", "source": { "nom": "Kubernetes : DNS des services et des pods", "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/" } }
+      ]
+    },
+    {
+      "id": "certificats-secrets",
+      "phase": "cadrage",
+      "titre": "Définir les certificats et les secrets de la NF",
+      "competences": ["certificats", "secrets"],
+      "gestes": [
+        { "texte": "Faire signer les certificats par Vault, avec un Issuer cert-manager de type Vault.", "source": { "nom": "cert-manager : émetteur Vault", "url": "https://cert-manager.io/docs/configuration/vault/" } },
+        { "texte": "Pour recevoir un secret de Vault en Secret Kubernetes : un ExternalSecret le synchronise.", "source": { "nom": "External Secrets : HashiCorp Vault", "url": "https://external-secrets.io/latest/provider/hashicorp-vault/" } },
+        { "texte": "Ou l'agent Vault injecté écrit les secrets dans un volume partagé du pod : l'application n'a pas à connaître Vault.", "source": { "nom": "Vault : Agent Injector", "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/injector" } },
+        { "texte": "Ou l'opérateur Vault (VSO) les expose en Secrets Kubernetes natifs.", "source": { "nom": "Vault : Secrets Operator", "url": "https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso" } }
+      ]
+    },
+    {
+      "id": "preparer-projet",
+      "phase": "cadrage",
+      "titre": "Préparer le projet de la NF sur le cluster",
+      "competences": ["projet"],
+      "gestes": [
+        { "texte": "Créer un projet dédié à la NF (oc new-project), jamais dans les projets par défaut.", "source": { "nom": "OKD : travailler avec les projets", "url": "https://docs.okd.io/latest/applications/projects/working-with-projects.html" } },
+        { "texte": "Borner la consommation du projet par un ResourceQuota.", "source": { "nom": "Kubernetes : quotas de ressources", "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/" } },
+        { "texte": "Donner les droits par Role et RoleBinding : un Role ne vaut que dans son namespace.", "source": { "nom": "Kubernetes : RBAC", "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/" } },
+        { "texte": "Accorder à la NF les privilèges dont elle a besoin par une SCC (security context constraint).", "source": { "nom": "OKD : gérer les SCC", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html" } }
+      ]
+    }
+  ]
+}

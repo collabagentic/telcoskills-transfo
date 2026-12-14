@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = vuesTaches(chargerContenu()).find((x) => x.id === id);
   if (!t) return { title: "Tâche" };
   const description = `Phase ${t.phase.numero} · ${t.phase.titre}. ${t.gestes.length} gestes concrets, chacun avec sa documentation officielle.`;
+
   return { title: t.titre, description, openGraph: { title: t.titre, description } };
 }
 
@@ -47,7 +48,7 @@ export default async function PageTache({ params }: Props) {
       <aside className="page-tache-cote" aria-label="Autour de cette tâche">
         <ActionsTache id={t.id} />
         <div className="bloc">
-          <h2 className="etiquette">Dans la NF journey</h2>
+          <h2 className="etiquette">Dans la {c.site.chemin}</h2>
           <ol className="mini-journey">
             {phases.map((p) => (
               <li key={p.id} className={p.id === t.phase.id ? "mini-ici" : undefined} aria-current={p.id === t.phase.id ? "step" : undefined}>

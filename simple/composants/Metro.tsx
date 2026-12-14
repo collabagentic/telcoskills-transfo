@@ -5,6 +5,8 @@ type Props = {
   /** Les tâches choisies, déjà dans l'ordre de la NF journey. */
   choisies: VueTache[];
   faites: Set<string>;
+  /** Le nom du chemin de l'instance (« NF journey »…). */
+  chemin: string;
 };
 
 /**
@@ -12,12 +14,12 @@ type Props = {
  * les tâches choisies y sont des stations, faites en vert, la prochaine à faire entourée.
  * Chaque station mène à sa carte plus bas dans la page.
  */
-export function Metro({ phases, choisies, faites }: Props) {
+export function Metro({ phases, choisies, faites, chemin }: Props) {
   const prochaine = choisies.find((t) => !faites.has(t.id))?.id;
   return (
     <nav className="metro" aria-label="Plan de ligne de vos tâches">
       <div className="metro-tete">
-        <p className="etiquette">Votre ligne, sur la NF journey</p>
+        <p className="etiquette">Votre ligne, sur la {chemin}</p>
         <p className="metro-legende" aria-hidden="true">
           <span className="legende legende-afaire">À faire</span>
           <span className="legende legende-faite">Faite</span>

@@ -1,0 +1,23 @@
+{
+  "categories": [
+    { "id": "conformite", "libelle": "Conformité" },
+    { "id": "plateforme", "libelle": "Plateforme" },
+    { "id": "reseau", "libelle": "Réseau" },
+    { "id": "stockage", "libelle": "Stockage" },
+    { "id": "securite", "libelle": "Secrets et certificats" }
+  ],
+  "outils": [
+    { "id": "certsuite", "nom": "certsuite", "categorie": "conformite", "competences": ["exigences"] },
+    { "id": "cnti", "nom": "CNTi Test Suite", "categorie": "conformite", "competences": ["exigences"] },
+    { "id": "openshift", "nom": "OpenShift", "categorie": "plateforme", "competences": ["dimensionnement", "projet"] },
+    { "id": "odf", "nom": "OpenShift Data Foundation", "categorie": "stockage", "competences": ["stockage"] },
+    { "id": "metallb", "nom": "MetalLB", "categorie": "reseau", "competences": ["flux"] },
+    { "id": "f5", "nom": "F5", "categorie": "reseau", "competences": ["flux"] },
+    { "id": "multus", "nom": "Multus", "categorie": "reseau", "competences": ["reseau-secondaire"] },
+    { "id": "sriov", "nom": "SR-IOV", "categorie": "reseau", "competences": ["reseau-secondaire"] },
+    { "id": "whereabouts", "nom": "Whereabouts", "categorie": "reseau", "competences": ["reseau-secondaire"] },
+    { "id": "cert-manager", "nom": "cert-manager", "categorie": "securite", "competences": ["certificats"] },
+    { "id": "vault", "nom": "HashiCorp Vault", "categorie": "securite", "competences": ["certificats", "secrets"] },
+    { "id": "external-secrets", "nom": "External Secrets", "categorie": "securite", "competences": ["secrets"] }
+  ]
+}

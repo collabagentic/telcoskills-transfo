@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Geste } from "@/lib/contenu";
-import { lienSignaler, type VueTache } from "@/lib/vues";
+import type { VueTache } from "@/lib/vues";
 
 /** Les gestes d'une tâche, en étapes numérotées, chacune avec sa source en étiquette. */
 export function Gestes({ gestes }: { gestes: Geste[] }) {
@@ -57,7 +57,7 @@ export function Comprendre({ t }: { t: VueTache }) {
 
 export function Signaler({ t }: { t: VueTache }) {
   return (
-    <a className="signaler" href={lienSignaler(t)} target="_blank" rel="noopener noreferrer">
+    <a className="signaler" href={t.signaler} target="_blank" rel="noopener noreferrer">
       Signaler une erreur
       <span className="sr-only"> (ouvre GitHub dans un nouvel onglet)</span>
     </a>

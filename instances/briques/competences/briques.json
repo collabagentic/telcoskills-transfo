@@ -1,0 +1,10 @@
+[
+  { "id": "exigences" },
+  { "id": "dimensionnement" },
+  { "id": "stockage" },
+  { "id": "flux" },
+  { "id": "reseau-secondaire" },
+  { "id": "certificats" },
+  { "id": "secrets" },
+  { "id": "projet" }
+]

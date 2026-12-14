@@ -18,7 +18,7 @@ export function CaseFait({ id, faite }: { id: string; faite: boolean }) {
 }
 
 /** Écran « Mes tâches » : les tâches cochées, rangées sur la NF journey. */
-export function MesTaches({ taches, toutesPhases }: { taches: VueTache[]; toutesPhases: VuePhase[] }) {
+export function MesTaches({ taches, toutesPhases, chemin }: { taches: VueTache[]; toutesPhases: VuePhase[]; chemin: string }) {
   const pret = useHydrate();
   const etat = useEtat();
   if (!pret) return <p className="attente">Chargement de vos tâches…</p>;
@@ -58,7 +58,7 @@ export function MesTaches({ taches, toutesPhases }: { taches: VueTache[]; toutes
         </div>
       </div>
 
-      <Metro phases={toutesPhases} choisies={choisies} faites={faites} />
+      <Metro phases={toutesPhases} choisies={choisies} faites={faites} chemin={chemin} />
 
       <ol className="journey journey-taches">
         {phases.map((p) => (

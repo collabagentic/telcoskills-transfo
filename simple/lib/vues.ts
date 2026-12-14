@@ -2,11 +2,13 @@
 // les types servent aussi aux composants client.
 import type { Contenu, Geste } from "./contenu";
 
-/** Adresse du site existant, où vivent les fiches « Pour comprendre ». */
-export const SITE_EXISTANT = "https://telcoskills-transfo.vercel.app";
+import { SITE_NF } from "./site";
 
-/** Dépôt public où l'on signale une erreur. */
-export const DEPOT = "https://github.com/collabagentic/telcoskills-transfo";
+/** Adresse du site TelcoSkills complet, où vivent les fiches « Pour comprendre » de l'instance NF. */
+export const SITE_EXISTANT = SITE_NF.siteComplet as string;
+
+/** Dépôt public où l'on signale une erreur, par défaut. */
+export const DEPOT = SITE_NF.depot;
 
 export type VuePhase = { id: string; numero: number; titre: string };
 
@@ -19,6 +21,8 @@ export type VueTache = {
   outils: string[];
   /** La fiche du site existant pour comprendre, ou null si aucune ne traite la tâche. */
   comprendre: { titre: string; url: string } | null;
+  /** Lien vers un ticket prérempli, sur le dépôt de l'instance. */
+  signaler: string;
 };
 
 const alphabetique = (a: string, b: string) => a.localeCompare(b, "fr", { sensitivity: "base" });
@@ -39,7 +43,8 @@ export function vuesTaches(c: Contenu): VueTache[] {
         phase,
         gestes: t.gestes,
         outils,
-        comprendre: fiche ? { titre: fiche.titre, url: `${SITE_EXISTANT}/fiche/${fiche.id}` } : null,
+        comprendre: fiche && c.site.siteComplet ? { titre: fiche.titre, url: `${c.site.siteComplet}/fiche/${fiche.id}` } : null,
+        signaler: lienSignaler({ id: t.id, titre: t.titre }, c.site.depot),
       });
     }
   });
@@ -52,10 +57,10 @@ export function vuesPhases(c: Contenu): VuePhase[] {
 }
 
 /** Lien vers une issue GitHub préremplie pour signaler une erreur sur une tâche. Ne contient que le titre de la tâche. */
-export function lienSignaler(t: Pick<VueTache, "id" | "titre">): string {
+export function lienSignaler(t: Pick<VueTache, "id" | "titre">, depot = DEPOT): string {
   const titre = `Erreur sur la tâche « ${t.titre} »`;
   const corps = `Tâche : ${t.id}\n\nCe qui est faux ou manque :\n\nSource qui le montre (lien) :\n`;
-  return `${DEPOT}/issues/new?title=${encodeURIComponent(titre)}&body=${encodeURIComponent(corps)}`;
+  return `${depot}/issues/new?title=${encodeURIComponent(titre)}&body=${encodeURIComponent(corps)}`;
 }
 
 /** Garde, parmi des identifiants, ceux qui existent, dans l'ordre de la NF journey. */

@@ -1,0 +1,34 @@
+{
+  "marque": ["TelcoSkills ", "Briques"],
+  "titre": "TelcoSkills Briques · Les bons gestes avec les briques de la plateforme",
+  "description": "Cochez ce que vous avez à faire avec les briques de la plateforme : les gestes concrets, chacun avec sa documentation officielle.",
+  "chemin": "NF journey",
+  "hero": {
+    "surtitre": "Pour l'équipe qui accueille les NF sur la plateforme",
+    "titre": ["Faire arriver une NF sur la plateforme, ", "sans allers-retours", "."],
+    "chapo": "Cochez ce que vous avez à faire. Pour chaque tâche : 3 à 5 gestes concrets avec les briques en place (OpenShift, Vault, cert-manager, ODF…), chacun avec le lien vers sa documentation officielle."
+  },
+  "exemple": "matrice-flux",
+  "pourQui": {
+    "titre": "Les exigences arrivent incomplètes. Les flux, le dimensionnement, les secrets se règlent à coups d'allers-retours.",
+    "chapo": "Ce site range ce qu'il faut demander, vérifier et préparer, dans l'ordre, avec les briques de la plateforme."
+  },
+  "profils": [
+    { "titre": "Vous cadrez l'arrivée d'une NF", "texte": "Questionnaire à l'éditeur, contrôle des exigences, conformité, dimensionnement, flux, réseaux, secrets, projet.", "de": 1, "a": 1 }
+  ],
+  "journeyTitre": "Première phase rédigée : le cadrage. Les sept autres suivent.",
+  "garanties": [
+    { "titre": "Une source par geste", "texte": "Chaque geste a été confronté au texte de sa page : Kubernetes, OKD et Red Hat, HashiCorp, cert-manager, External Secrets." },
+    { "titre": "Les briques en place, sans comparatif", "texte": "On nomme les briques parce qu'elles sont celles de la plateforme. Quand deux font la même chose, on dit à quoi sert chacune, sans trancher." },
+    { "titre": "Rien d'interne", "texte": "Aucun nom de serveur, de zone, d'adresse ni de client : seulement des produits publics et leur documentation publique." }
+  ],
+  "questions": [
+    { "q": "Faut-il créer un compte ?", "r": "Non. Les tâches que vous cochez restent dans votre navigateur : rien n'est envoyé." },
+    { "q": "D'où viennent les gestes ?", "r": "De la documentation officielle de chaque brique : Kubernetes, OKD (la version communautaire d'OpenShift), Red Hat, HashiCorp, cert-manager, External Secrets, MetalLB. Cliquez la source pour vérifier." },
+    { "q": "Où sont les adresses de nos outils ?", "r": "Dans le portail interne. Ce site ne contient volontairement aucune adresse, aucun nom de serveur ni de zone." },
+    { "q": "Le contenu est-il validé ?", "r": "Non, il est en relecture par l'équipe. Une erreur ? Le lien « Signaler une erreur » de chaque tâche ouvre un ticket." }
+  ],
+  "final": { "titre": "Une NF arrive bientôt ?", "texte": "Cochez ce qu'il reste à cadrer. Les gestes suivent." },
+  "siteComplet": null,
+  "depot": "https://github.com/collabagentic/telcoskills-transfo"
+}
