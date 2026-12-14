@@ -6,5 +6,6 @@
   { "id": "reseau-secondaire" },
   { "id": "certificats" },
   { "id": "secrets" },
-  { "id": "projet" }
+  { "id": "projet" },
+  { "id": "identite" }
 ]

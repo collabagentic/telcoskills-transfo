@@ -1,0 +1,169 @@
+/*
+ * Habillage Orange, pour les instances à usage interne (site.json : "theme": "orange").
+ * Repris des principes de la charte : orange #ff7900, noir et blanc, angles droits, typographie Helvetica,
+ * boutons orange à texte noir. Le orange n'est jamais une couleur de petit texte sur blanc (contraste insuffisant) :
+ * le petit texte reste noir, l'orange accessible #f16e00 est réservé aux grands titres.
+ */
+[data-theme="orange"] {
+  --fond: #ffffff;
+  --surface-1: #ffffff;
+  --filet: #dddddd;
+  --filet-fort: #999999;
+
+  --encre: #000000;
+  --encre-2: #333333;
+  --encre-3: #595959;
+
+  --accent: #ff7900;
+  --accent-encre: #000000;
+  --accent-texte: #000000;
+  --focus: #000000;
+  --accent-lueur: rgba(255, 121, 0, 0.3);
+  --accent-surface-1: #fff3e6;
+  --accent-filet: #ffc999;
+
+  --teinte-ok: #1b7a1b;
+
+  --r-s: 0;
+  --r-m: 0;
+  --r-l: 0;
+
+  --barre-fond: #000000;
+  --nuit: #000000;
+  --nuit-encre: #ffffff;
+  --nuit-encre-2: #cccccc;
+  --nuit-verre: rgba(255, 255, 255, 0.15);
+  --degrade: linear-gradient(90deg, #f16e00 0%, #f16e00 100%);
+  --etiquette-fond: #f4f4f4;
+  --ombre-menu: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --ombre-fine: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="orange"] body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+[data-theme="orange"] h1,
+[data-theme="orange"] h2,
+[data-theme="orange"] h3 {
+  font-weight: 700;
+}
+
+/* En-tête noir, nom en blanc, accent orange */
+[data-theme="orange"] .entete {
+  backdrop-filter: none;
+  border-bottom: 0;
+}
+[data-theme="orange"] .marque,
+[data-theme="orange"] .entete-lien {
+  color: #ffffff;
+}
+[data-theme="orange"] .marque-accent,
+[data-theme="orange"] .entete-lien:hover {
+  color: #ff7900;
+}
+[data-theme="orange"] .marque-signe {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: #ff7900;
+}
+[data-theme="orange"] .etat {
+  border-color: #595959;
+  color: #cccccc;
+}
+
+/* Liens : noirs soulignés, orange au survol */
+[data-theme="orange"] .lien-fort,
+[data-theme="orange"] .apercu-lien,
+[data-theme="orange"] .avancement-lien,
+[data-theme="orange"] .faq-plus a {
+  color: #000000;
+  text-decoration: underline;
+}
+[data-theme="orange"] .lien-fort:hover,
+[data-theme="orange"] .apercu-lien:hover,
+[data-theme="orange"] .avancement-lien:hover,
+[data-theme="orange"] .source:hover,
+[data-theme="orange"] .station:hover .station-nom {
+  color: #f16e00;
+}
+
+/* Angles droits partout sauf les pastilles numérotées */
+[data-theme="orange"] .bouton,
+[data-theme="orange"] .bouton-discret,
+[data-theme="orange"] .barre,
+[data-theme="orange"] .barre-effacer,
+[data-theme="orange"] .fait,
+[data-theme="orange"] .puces li,
+[data-theme="orange"] .etat,
+[data-theme="orange"] .jauge,
+[data-theme="orange"] .jauge span {
+  border-radius: 0;
+}
+
+/* Boutons : orange à texte noir, noir à texte blanc au survol */
+[data-theme="orange"] .bouton {
+  background: #ff7900;
+  color: #000000;
+}
+[data-theme="orange"] .bouton:hover {
+  background: #000000;
+  color: #ffffff;
+  transform: none;
+  box-shadow: none;
+}
+[data-theme="orange"] .bouton-inactif,
+[data-theme="orange"] .bouton-inactif:hover {
+  background: #eeeeee;
+  color: #595959;
+}
+[data-theme="orange"] .bouton-clair {
+  background: #ff7900;
+  color: #000000;
+}
+[data-theme="orange"] .bouton-clair:hover {
+  background: #ffffff;
+  color: #000000;
+}
+[data-theme="orange"] .bouton-discret {
+  border-color: #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Pastilles et repères : orange plein, chiffre noir */
+[data-theme="orange"] .pastille,
+[data-theme="orange"] .etapes-num,
+[data-theme="orange"] .frise-num,
+[data-theme="orange"] .etape-active .etape-num,
+[data-theme="orange"] .mini-ici .mini-num,
+[data-theme="orange"] .station-badge {
+  color: #000000;
+}
+[data-theme="orange"] .geste-num {
+  background: #000000;
+  color: #ffffff;
+}
+[data-theme="orange"] .surtitre,
+[data-theme="orange"] .sous-titre,
+[data-theme="orange"] .profil-phases {
+  color: #000000;
+}
+[data-theme="orange"] .surtitre::before,
+[data-theme="orange"] .sous-titre::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.5rem;
+  background: #ff7900;
+}
+[data-theme="orange"] .tuile-cochee {
+  border-color: #ff7900;
+  box-shadow: inset 0 0 0 1px #ff7900;
+}
+[data-theme="orange"] .garanties li {
+  border-top-color: #ff7900;
+}
+[data-theme="orange"] .metro-phase-faite .metro-corresp {
+  color: #ffffff;
+}

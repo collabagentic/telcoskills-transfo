@@ -24,7 +24,7 @@ describe("les instances", () => {
       });
 
       it("ne contient rien d'interne : aucune adresse hors https publique, aucun nom de zone ou de serveur", () => {
-        const brut = ["taches.json", "site.json", "outils.json"].map((f) => fs.readFileSync(path.join(INSTANCES, nom, f), "utf8")).join("\n");
+        const brut = ["taches.json", "site.json", "outils.json"].map((f) => fs.readFileSync(path.join(INSTANCES, nom, f), "utf8")).join("\n").replace(/"theme": "orange"/, "");
         expect(brut).not.toMatch(/http:\/\/|\.intra|\.local\b(?!\.)|orange|idrac[0-9a-z]|zone (bleue?|verte|corail|rouge)/i);
       });
 

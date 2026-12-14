@@ -9,7 +9,8 @@
   "outils": [
     { "id": "certsuite", "nom": "certsuite", "categorie": "conformite", "competences": ["exigences"] },
     { "id": "cnti", "nom": "CNTi Test Suite", "categorie": "conformite", "competences": ["exigences"] },
-    { "id": "openshift", "nom": "OpenShift", "categorie": "plateforme", "competences": ["dimensionnement", "projet"] },
+    { "id": "openshift", "nom": "OpenShift", "categorie": "plateforme", "competences": ["dimensionnement", "projet", "identite"] },
+    { "id": "keycloak", "nom": "Keycloak", "categorie": "securite", "competences": ["identite"] },
     { "id": "odf", "nom": "OpenShift Data Foundation", "categorie": "stockage", "competences": ["stockage"] },
     { "id": "metallb", "nom": "MetalLB", "categorie": "reseau", "competences": ["flux"] },
     { "id": "f5", "nom": "F5", "categorie": "reseau", "competences": ["flux"] },

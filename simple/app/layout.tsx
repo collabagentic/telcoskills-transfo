@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import "./theme-orange.css";
 import { LienMesTaches } from "@/composants/LienMesTaches";
 import { chargerContenu } from "@/lib/contenu";
 
@@ -25,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#f6f8fb" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { statut, site } = chargerContenu();
   return (
-    <html lang="fr" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="fr" className={`${geist.variable} ${geistMono.variable}`} data-theme={site.theme}>
       <body>
         <a className="evitement" href="#contenu">
           Aller au contenu

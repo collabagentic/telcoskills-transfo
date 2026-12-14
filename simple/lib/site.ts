@@ -25,6 +25,8 @@ export const siteSchema = z
     siteComplet: url.nullable(),
     /** Le dépôt public où l'on signale une erreur. */
     depot: url,
+    /** L'habillage : « standard » (clair, accent bleu) ou « orange » (charte Orange, usage interne). */
+    theme: z.enum(["standard", "orange"]).default("standard"),
   })
   .strict();
 
@@ -84,4 +86,5 @@ export const SITE_NF: Site = {
   final: { titre: "Qu'avez-vous à faire cette semaine ?", texte: "Cochez-le. Les gestes suivent." },
   siteComplet: "https://telcoskills-transfo.vercel.app",
   depot: "https://github.com/collabagentic/telcoskills-transfo",
+  theme: "standard",
 };
