@@ -17,9 +17,9 @@
     { "titre": "Vous cadrez l'arrivée d'une NF", "texte": "Questionnaire à l'éditeur, contrôle des exigences, conformité, dimensionnement, flux, réseaux, secrets, projet.", "de": 1, "a": 1 },
     { "titre": "Vous arrivez sur la plateforme", "texte": "Se connecter aux consoles par le SSO, lire et ranger ses secrets.", "de": 2, "a": 2 },
     { "titre": "Vous livrez la NF", "texte": "Construire l'image dans GitLab CI, la contrôler avec ACS, la ranger dans Quay, passer par Nexus.", "de": 3, "a": 3 },
-    { "titre": "Vous la déployez et la connectez", "texte": "ACM, Helm, Argo CD, diagnostic avec oc ; réseaux secondaires (Multus, SR-IOV), MetalLB ou F5, maillage.", "de": 4, "a": 5 }
+    { "titre": "Vous la déployez et la sécurisez", "texte": "ACM, Helm, Argo CD, oc ; réseaux secondaires, MetalLB ou F5, maillage ; cert-manager, SCC, violations ACS.", "de": 4, "a": 6 }
   ],
-  "journeyTitre": "Cinq phases rédigées : cadrer, accéder, livrer, déployer, connecter.",
+  "journeyTitre": "Six phases rédigées, de cadrer à sécuriser. Les autres suivent.",
   "garanties": [
     { "titre": "Une source par geste", "texte": "Chaque geste a été confronté au texte de sa page : Kubernetes, OKD et Red Hat, HashiCorp, cert-manager, External Secrets." },
     { "titre": "Les briques en place, sans comparatif", "texte": "On nomme les briques parce qu'elles sont celles de la plateforme. Quand deux font la même chose, on dit à quoi sert chacune, sans trancher." },

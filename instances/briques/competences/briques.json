@@ -126,7 +126,7 @@
     ],
     "origine": [],
     "statut": "brouillon",
-    "objectifs": ["Lire et ranger un secret dans Vault"]
+    "objectifs": ["Lire et ranger un secret dans Vault", "Garder les secrets du cluster à jour depuis Vault"]
   },
   {
     "id": "certificats",
@@ -140,7 +140,7 @@
     ],
     "origine": [],
     "statut": "brouillon",
-    "objectifs": ["Définir les certificats et les secrets de la NF"]
+    "objectifs": ["Définir les certificats et les secrets de la NF", "Émettre et renouveler les certificats avec cert-manager"]
   },
   {
     "id": "chaine-ci",
@@ -256,5 +256,20 @@
     "origine": [],
     "statut": "brouillon",
     "objectifs": ["Faire entrer une application dans le maillage de services"]
+  },
+  {
+    "id": "securite-cluster",
+    "titre": "Respecter les règles de sécurité du cluster",
+    "domaine": "securite",
+    "niveau": "intermediaire",
+    "prerequis": ["projet"],
+    "resume": "Faire tourner la NF sous les contraintes de sécurité d'OpenShift (SCC restricted-v2 par défaut, anyuid si l'image exige un UID) et traiter les violations de politique ACS, bloquées à l'admission ou ramenées à zéro réplica.",
+    "ressources": [
+      { "type": "doc", "nom": "OKD : contraintes de sécurité (SCC)", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Red Hat ACS : exploitation", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/operating/index", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Faire tourner la NF sous les contraintes de sécurité d'OpenShift", "Traiter une violation de politique ACS"]
   }
 ]

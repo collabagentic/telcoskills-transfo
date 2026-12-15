@@ -2,7 +2,7 @@
   "id": "accueil-nf",
   "titre": "Accueillir une NF sur la plateforme",
   "resume": "De la première demande à l'éditeur à l'image livrée sur le cluster : qui fait quoi, avec quelles briques, à chaque phase.",
-  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Cinq phases rédigées sur huit.",
+  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Six phases rédigées sur huit.",
   "source": "Cadrage de l'instance Briques avec l'équipe (2026-12-14) : phases, rôles et difficultés rapportés par l'équipe. Organisation à relire par l'auteur ; les gestes techniques sont sourcés dans chaque tâche.",
   "statut": "brouillon",
   "roles": [
@@ -78,6 +78,19 @@
       ],
       "jalon": { "titre": "NF joignable", "criteres": ["Chaque interface prévue apparaît dans l'annotation network-status", "Chaque flux de la matrice passe"] },
       "risques": ["Fonctions virtuelles SR-IOV en nombre insuffisant sur les nœuds", "Trafic en clair refusé au passage en mTLS STRICT"]
+    },
+    {
+      "id": "securiser",
+      "titre": "Sécuriser",
+      "objectif": "La NF tourne sans privilège non justifié, ses certificats et ses secrets se renouvellent seuls, ses violations ACS sont traitées.",
+      "livrables": ["Certificates cert-manager de la NF", "ExternalSecrets de la NF", "Liste des exceptions de sécurité justifiées"],
+      "activites": [
+        { "titre": "Mettre les certificats sous cert-manager", "roles": ["securite", "plateforme"], "competences": ["certificats"] },
+        { "titre": "Synchroniser les secrets depuis Vault", "roles": ["securite", "integrateur"], "competences": ["secrets"] },
+        { "titre": "Faire admettre la NF par les SCC et ACS", "roles": ["integrateur", "securite"], "competences": ["securite-cluster"] }
+      ],
+      "jalon": { "titre": "NF sécurisée", "criteres": ["Aucune violation ACS ouverte sans exception justifiée", "Chaque certificat de la NF a une Certificate prête"] },
+      "risques": ["Image qui exige root ou des capacités non déclarées au cadrage", "Secret mis à jour dans Vault mais pas vu par le pod"]
     }
   ]
 }

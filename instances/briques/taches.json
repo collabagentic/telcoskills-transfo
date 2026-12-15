@@ -254,6 +254,53 @@
         { "texte": "Par défaut, le mode PERMISSIVE accepte le clair et le mTLS ; passer en STRICT pour n'accepter que le mTLS.", "source": { "nom": "Istio : migration vers le mTLS", "url": "https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/" } },
         { "texte": "Router les requêtes avec un VirtualService, régler la destination avec une DestinationRule.", "source": { "nom": "Istio : gestion du trafic", "url": "https://istio.io/latest/docs/concepts/traffic-management/" } }
       ]
+    },
+    {
+      "id": "renouveler-certificats",
+      "phase": "securiser",
+      "titre": "Émettre et renouveler les certificats avec cert-manager",
+      "competences": ["certificats"],
+      "gestes": [
+        { "texte": "Un Issuer sert un seul namespace ; un ClusterIssuer émet pour tous les namespaces.", "source": { "nom": "cert-manager : Issuer", "url": "https://cert-manager.io/docs/concepts/issuer/" } },
+        { "texte": "Décrire le certificat par une Certificate : le Secret qui le recevra (secretName), sa durée, le délai de renouvellement (renewBefore).", "source": { "nom": "cert-manager : Certificate", "url": "https://cert-manager.io/docs/usage/certificate/" } },
+        { "texte": "Sans renewBefore, cert-manager renouvelle aux deux tiers de la durée du certificat.", "source": { "nom": "cert-manager : Certificate", "url": "https://cert-manager.io/docs/usage/certificate/" } },
+        { "texte": "Un certificat bloqué : cmctl status certificate montre la demande, le Secret et l'émetteur ; cmctl renew force le renouvellement.", "source": { "nom": "cert-manager : cmctl", "url": "https://cert-manager.io/docs/reference/cmctl/" } }
+      ]
+    },
+    {
+      "id": "synchroniser-secrets",
+      "phase": "securiser",
+      "titre": "Garder les secrets du cluster à jour depuis Vault",
+      "competences": ["secrets"],
+      "gestes": [
+        { "texte": "Un ExternalSecret dit quelles données lire et comment les écrire dans un Secret Kubernetes.", "source": { "nom": "External Secrets : ExternalSecret", "url": "https://external-secrets.io/latest/api/externalsecret/" } },
+        { "texte": "Par défaut (Periodic), il resynchronise à chaque refreshInterval ; en CreatedOnce, le Secret n'est jamais mis à jour.", "source": { "nom": "External Secrets : ExternalSecret", "url": "https://external-secrets.io/latest/api/externalsecret/" } },
+        { "texte": "Monté en volume, un Secret modifié arrive dans le pod avec un délai ; monté en subPath, jamais.", "source": { "nom": "Kubernetes : Secrets", "url": "https://kubernetes.io/docs/concepts/configuration/secret/" } }
+      ]
+    },
+    {
+      "id": "traiter-violation-acs",
+      "phase": "securiser",
+      "titre": "Traiter une violation de politique ACS",
+      "competences": ["securite-cluster"],
+      "gestes": [
+        { "texte": "Ouvrir la violation depuis la page Violations : son détail montre la règle enfreinte, le déploiement et la politique.", "source": { "nom": "Red Hat ACS : exploitation", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/operating/index" } },
+        { "texte": "Application stricte : le contrôleur d'admission bloque le déploiement non conforme.", "source": { "nom": "Red Hat ACS : exploitation", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/operating/index" } },
+        { "texte": "Application souple : Sensor ramène les réplicas à 0, le déploiement reste mais ne démarre pas.", "source": { "nom": "Red Hat ACS : exploitation", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/operating/index" } },
+        { "texte": "Exception justifiée : exclure le déploiement de la politique, ou ajouter une portée d'exclusion.", "source": { "nom": "Red Hat ACS : exploitation", "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html-single/operating/index" } }
+      ]
+    },
+    {
+      "id": "respecter-scc",
+      "phase": "securiser",
+      "titre": "Faire tourner la NF sous les contraintes de sécurité d'OpenShift",
+      "competences": ["securite-cluster"],
+      "gestes": [
+        { "texte": "La SCC par défaut, restricted-v2, retire toutes les capacités et interdit l'élévation de privilège.", "source": { "nom": "OKD : contraintes de sécurité (SCC)", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html" } },
+        { "texte": "Seule NET_BIND_SERVICE peut y être rajoutée explicitement : une NF qui en veut d'autres doit le dire au cadrage.", "source": { "nom": "OKD : contraintes de sécurité (SCC)", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html" } },
+        { "texte": "Une image qui exige un UID précis relève d'anyuid : même chose que restricted, avec n'importe quel UID et GID.", "source": { "nom": "OKD : contraintes de sécurité (SCC)", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html" } },
+        { "texte": "Voir sous quelle SCC un pod a été admis : son annotation openshift.io/scc.", "source": { "nom": "OKD : contraintes de sécurité (SCC)", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html" } }
+      ]
     }
   ]
 }
