@@ -218,6 +218,42 @@
         { "texte": "Ouvrir une copie du pod pour le déboguer avec oc debug.", "source": { "nom": "OKD : commandes de la CLI", "url": "https://docs.okd.io/latest/cli_reference/openshift_cli/developer-cli-commands.html" } },
         { "texte": "Pour un ticket au support, joindre la collecte de oc adm must-gather.", "source": { "nom": "OKD : collecter les données du cluster", "url": "https://docs.okd.io/latest/support/gathering-cluster-data.html" } }
       ]
+    },
+    {
+      "id": "attacher-reseau-secondaire",
+      "phase": "connecter",
+      "titre": "Attacher un réseau secondaire à un pod",
+      "competences": ["reseau-secondaire"],
+      "gestes": [
+        { "texte": "Annoter le pod avec k8s.v1.cni.cncf.io/networks : les noms des NetworkAttachmentDefinition, séparés par des virgules.", "source": { "nom": "Multus : démarrage rapide", "url": "https://github.com/k8snetworkplumbingwg/multus-cni/blob/master/docs/quickstart.md" } },
+        { "texte": "Vérifier l'attachement : l'annotation network-status du pod liste chaque interface et ses adresses.", "source": { "nom": "Multus : démarrage rapide", "url": "https://github.com/k8snetworkplumbingwg/multus-cni/blob/master/docs/quickstart.md" } },
+        { "texte": "SR-IOV : une SriovNetworkNodePolicy crée les fonctions virtuelles (numVfs) sur les nœuds choisis.", "source": { "nom": "OKD : configurer un périphérique SR-IOV", "url": "https://docs.okd.io/latest/networking/hardware_networks/configuring-sriov-device.html" } },
+        { "texte": "Puis une SriovNetwork : l'opérateur en tire la NetworkAttachmentDefinition. Ne pas la toucher tant que des pods l'utilisent.", "source": { "nom": "OKD : attacher un réseau SR-IOV", "url": "https://docs.okd.io/latest/networking/hardware_networks/configuring-sriov-net-attach.html" } }
+      ]
+    },
+    {
+      "id": "exposer-service",
+      "phase": "connecter",
+      "titre": "Exposer un service en dehors du cluster",
+      "competences": ["exposition"],
+      "gestes": [
+        { "texte": "Donner à MetalLB les adresses qu'il peut attribuer, par un IPAddressPool.", "source": { "nom": "MetalLB : configuration", "url": "https://metallb.io/configuration/" } },
+        { "texte": "Les annoncer : en couche 2 (L2Advertisement), un seul nœud porte l'adresse ; en BGP, le trafic se répartit sur plusieurs nœuds.", "source": { "nom": "MetalLB : concepts", "url": "https://metallb.io/concepts/" } },
+        { "texte": "Demander une adresse précise pour un service avec l'annotation metallb.io/loadBalancerIPs.", "source": { "nom": "MetalLB : utilisation", "url": "https://metallb.io/usage/" } },
+        { "texte": "Avec F5, CIS crée les services L4/L7 sur le BIG-IP et suit les changements du cluster.", "source": { "nom": "F5 BIG-IP Container Ingress Services", "url": "https://clouddocs.f5.com/containers/latest/" } }
+      ]
+    },
+    {
+      "id": "entrer-maillage",
+      "phase": "connecter",
+      "titre": "Faire entrer une application dans le maillage de services",
+      "competences": ["maillage"],
+      "gestes": [
+        { "texte": "OpenShift Service Mesh 3 se pilote par des ressources Istio (Istio, IstioCNI) ; Kiali montre le maillage et sa santé.", "source": { "nom": "Red Hat OpenShift Service Mesh 3", "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/3.0/html-single/about/index" } },
+        { "texte": "Étiqueter le namespace istio-injection=enabled : les nouveaux pods reçoivent leur sidecar.", "source": { "nom": "Istio : injection du sidecar", "url": "https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/" } },
+        { "texte": "Par défaut, le mode PERMISSIVE accepte le clair et le mTLS ; passer en STRICT pour n'accepter que le mTLS.", "source": { "nom": "Istio : migration vers le mTLS", "url": "https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/" } },
+        { "texte": "Router les requêtes avec un VirtualService, régler la destination avec une DestinationRule.", "source": { "nom": "Istio : gestion du trafic", "url": "https://istio.io/latest/docs/concepts/traffic-management/" } }
+      ]
     }
   ]
 }

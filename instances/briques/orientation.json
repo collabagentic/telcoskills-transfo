@@ -30,7 +30,8 @@
         { "id": "acceder", "libelle": "Prendre en main la plateforme", "raison": "objectif : prendre en main", "effets": { "cible": ["identite", "projet", "secrets"] } },
         { "id": "livrer", "libelle": "Livrer une NF", "raison": "objectif : livrer", "effets": { "cible": ["chaine-ci"] } },
         { "id": "deployer", "libelle": "Installer et déployer une NF", "raison": "objectif : déployer", "effets": { "cible": ["helm", "gitops", "diagnostic"] } },
-        { "id": "parc", "libelle": "Gérer un parc de clusters", "raison": "objectif : parc de clusters", "effets": { "cible": ["multicluster"] } },
+        { "id": "connecter", "libelle": "Connecter une NF", "raison": "objectif : connecter", "effets": { "cible": ["reseau-secondaire", "exposition", "maillage"] } },
+        { "id": "parc","libelle": "Gérer un parc de clusters", "raison": "objectif : parc de clusters", "effets": { "cible": ["multicluster"] } },
         { "id": "securiser", "libelle": "Sécuriser secrets et certificats", "raison": "objectif : sécuriser", "effets": { "cible": ["secrets", "certificats"] } }
       ]
     },

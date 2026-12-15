@@ -76,7 +76,7 @@
     ],
     "origine": [],
     "statut": "brouillon",
-    "objectifs": ["Spécifier les réseaux secondaires, le plan d'IP et le DNS"]
+    "objectifs": ["Spécifier les réseaux secondaires, le plan d'IP et le DNS", "Attacher un réseau secondaire à un pod"]
   },
   {
     "id": "identite",
@@ -223,5 +223,38 @@
     "origine": [],
     "statut": "brouillon",
     "objectifs": ["Créer, importer et suivre un cluster avec ACM"]
+  },
+  {
+    "id": "exposition",
+    "titre": "Exposer un service hors du cluster",
+    "domaine": "reseau",
+    "niveau": "intermediaire",
+    "prerequis": ["flux"],
+    "resume": "Donner une adresse externe à un service de type LoadBalancer : MetalLB l'attribue depuis un IPAddressPool et l'annonce en couche 2 (un nœud porte l'adresse) ou en BGP (répartition sur plusieurs nœuds) ; avec F5, CIS configure le BIG-IP d'après le cluster.",
+    "ressources": [
+      { "type": "doc", "nom": "MetalLB : concepts", "url": "https://metallb.io/concepts/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "MetalLB : configuration", "url": "https://metallb.io/configuration/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "F5 BIG-IP Container Ingress Services", "url": "https://clouddocs.f5.com/containers/latest/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Exposer un service en dehors du cluster"]
+  },
+  {
+    "id": "maillage",
+    "titre": "Faire entrer une application dans le maillage de services",
+    "domaine": "reseau",
+    "niveau": "avance",
+    "prerequis": ["flux"],
+    "resume": "OpenShift Service Mesh 3 repose sur des ressources Istio. Injecter les sidecars par un label de namespace, passer le mTLS de PERMISSIVE à STRICT, router avec VirtualService et DestinationRule, observer avec Kiali.",
+    "ressources": [
+      { "type": "doc", "nom": "Red Hat OpenShift Service Mesh 3", "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/3.0/html-single/about/index", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Istio : injection du sidecar", "url": "https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Istio : migration vers le mTLS", "url": "https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Istio : gestion du trafic", "url": "https://istio.io/latest/docs/concepts/traffic-management/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Faire entrer une application dans le maillage de services"]
   }
 ]

@@ -2,7 +2,7 @@
   "id": "accueil-nf",
   "titre": "Accueillir une NF sur la plateforme",
   "resume": "De la première demande à l'éditeur à l'image livrée sur le cluster : qui fait quoi, avec quelles briques, à chaque phase.",
-  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Quatre phases rédigées sur huit.",
+  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Cinq phases rédigées sur huit.",
   "source": "Cadrage de l'instance Briques avec l'équipe (2026-12-14) : phases, rôles et difficultés rapportés par l'équipe. Organisation à relire par l'auteur ; les gestes techniques sont sourcés dans chaque tâche.",
   "statut": "brouillon",
   "roles": [
@@ -65,6 +65,19 @@
       ],
       "jalon": { "titre": "NF déployée", "criteres": ["L'Application Argo CD de la NF est synchronisée", "Tous les pods de la NF sont prêts"] },
       "risques": ["Réglages du chart découverts au déploiement", "Écart entre Git et le cluster après une intervention à la main"]
+    },
+    {
+      "id": "connecter",
+      "titre": "Connecter",
+      "objectif": "La NF a ses interfaces secondaires, ses adresses externes et, si elle en a besoin, sa place dans le maillage de services.",
+      "livrables": ["Réseaux secondaires attachés aux pods", "Services exposés avec leurs adresses", "Politique mTLS du namespace"],
+      "activites": [
+        { "titre": "Attacher les réseaux secondaires", "roles": ["plateforme", "integrateur"], "competences": ["reseau-secondaire"] },
+        { "titre": "Exposer les services", "roles": ["plateforme"], "competences": ["exposition"] },
+        { "titre": "Faire entrer la NF dans le maillage", "roles": ["integrateur", "plateforme"], "competences": ["maillage"] }
+      ],
+      "jalon": { "titre": "NF joignable", "criteres": ["Chaque interface prévue apparaît dans l'annotation network-status", "Chaque flux de la matrice passe"] },
+      "risques": ["Fonctions virtuelles SR-IOV en nombre insuffisant sur les nœuds", "Trafic en clair refusé au passage en mTLS STRICT"]
     }
   ]
 }
