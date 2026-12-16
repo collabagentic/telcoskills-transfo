@@ -1,0 +1,286 @@
+{
+  "id": "dimensionnement-ressources",
+  "genre": "transposition",
+  "categorie": "decider",
+  "avant": "dimensionnement en vCPU et RAM",
+  "apres": "requests, limits et CPU pinning",
+  "resume": {
+    "avant": "Des vCPU et de la RAM alloués à une VM, dimensionnés avec une marge de surdimensionnement.",
+    "apres": "Une demande (request) pour le placement, une limite (limit) appliquée à l'exécution, et des CPU exclusifs pour les fonctions exigeantes."
+  },
+  "resteVrai": [
+    "Dimensionner à partir de la charge réelle et de la marge voulue reste le travail.",
+    "Les fonctions de plan usager restent sensibles à la latence et au débit.",
+    "Les ressources d'un nœud restent finies : il faut toujours les compter."
+  ],
+  "change": [
+    "Les « requests » servent à placer le pod sur un nœud ; les « limits » sont appliquées pendant l'exécution.",
+    "Politique static : un conteneur Guaranteed (requests = limits) en CPU entiers reçoit des CPU exclusifs.",
+    "Les hugepages se demandent explicitement ; l'alignement NUMA est une politique du kubelet (Topology Manager)."
+  ],
+  "reflexe": "Un vCPU alloué est un vCPU réservé.",
+  "pourquoiNouveau": null,
+  "piege": "Fixer des limites sans en connaître l'effet : une limite mémoire dépassée expose le conteneur à être tué par le noyau (OOM kill) sous pression mémoire ; une limite CPU le ralentit sans le tuer. Sans requests ni limits, le scheduler ne compte rien pour ce conteneur ; avec une limite seule, la request en est copiée.",
+  "exemple": "Une fonction de plan usager exigeante, comme un UPF, peut demander des CPU entiers, des hugepages et un alignement NUMA de ses CPU avec ses périphériques réseau.",
+  "epreuve": {
+    "cas": "Vous dimensionnez une charge de plan usager de type UPF. À quoi sert la request d'un conteneur, que provoque une limite mémoire dépassée, et quels réglages Kubernetes une charge exigeante appelle-t-elle en plus ?",
+    "raisonnement": "La request sert à choisir le nœud : le scheduler veille à ce que la somme des requests déjà placées, plus celle du pod, reste sous la capacité du nœud ; le plafond appliqué à l'exécution est la limit. Une limite mémoire dépassée expose à un OOM kill par le noyau, une limite CPU ralentit sans tuer. Une charge exigeante peut demander des CPU entiers (pod Guaranteed, politique static), des hugepages explicites et un alignement NUMA via le Topology Manager.",
+    "source": "Kubernetes (kubernetes.io/docs) : gérer les ressources des conteneurs ; politiques de gestion du CPU ; hugepages ; Topology Manager"
+  },
+  "schema": {
+    "legende": "De l'allocation à la demande",
+    "avant": [
+      {
+        "texte": "VM",
+        "detail": "vCPU et RAM alloués"
+      },
+      {
+        "texte": "Hyperviseur",
+        "detail": "surdimensionnement toléré"
+      }
+    ],
+    "apres": [
+      {
+        "texte": "Requests",
+        "detail": "servent au placement"
+      },
+      {
+        "texte": "Limits",
+        "detail": "plafond à l'exécution"
+      },
+      {
+        "texte": "CPU exclusifs",
+        "detail": "static, Guaranteed, CPU entiers"
+      }
+    ]
+  },
+  "diagramme": {
+    "legende": "Un nœud, deux types de pods : CPU exclusifs pour le plan usager, pool partagé pour le reste",
+    "largeur": 828,
+    "hauteur": 362,
+    "zones": [
+      {
+        "id": "noeud",
+        "titre": "Nœud de calcul (exemple)",
+        "x": 254,
+        "y": 32,
+        "w": 554,
+        "h": 310
+      }
+    ],
+    "noeuds": [
+      {
+        "id": "sched",
+        "texte": "Scheduler",
+        "detail": "selon les requests",
+        "x": 20,
+        "y": 170,
+        "w": 150,
+        "h": 56
+      },
+      {
+        "id": "outils",
+        "texte": "Pod d'outils",
+        "detail": "Burstable",
+        "x": 270,
+        "y": 70,
+        "w": 130,
+        "h": 56,
+        "zone": "noeud"
+      },
+      {
+        "id": "partage",
+        "texte": "Pool partagé",
+        "detail": "CPU restants",
+        "x": 456,
+        "y": 70,
+        "w": 130,
+        "h": 56,
+        "zone": "noeud"
+      },
+      {
+        "id": "upf",
+        "texte": "Pod UPF",
+        "detail": "requests = limits",
+        "ton": "chaud",
+        "x": 270,
+        "y": 170,
+        "w": 140,
+        "h": 56,
+        "zone": "noeud"
+      },
+      {
+        "id": "excl",
+        "texte": "CPU exclusifs",
+        "detail": "politique static",
+        "ton": "chaud",
+        "x": 466,
+        "y": 170,
+        "w": 140,
+        "h": 56,
+        "zone": "noeud"
+      },
+      {
+        "id": "nic",
+        "texte": "Périphérique",
+        "detail": "même NUMA",
+        "ton": "froid",
+        "x": 662,
+        "y": 170,
+        "w": 130,
+        "h": 56,
+        "zone": "noeud"
+      },
+      {
+        "id": "hp",
+        "texte": "Hugepages",
+        "detail": "pré-allouées",
+        "ton": "ok",
+        "x": 270,
+        "y": 270,
+        "w": 130,
+        "h": 56,
+        "zone": "noeud"
+      },
+      {
+        "id": "tm",
+        "texte": "Topology Manager",
+        "detail": "aligne CPU et périph.",
+        "ton": "froid",
+        "x": 556,
+        "y": 270,
+        "w": 150,
+        "h": 56,
+        "zone": "noeud"
+      }
+    ],
+    "liens": [
+      {
+        "de": "sched",
+        "vers": "outils",
+        "texte": "place"
+      },
+      {
+        "de": "sched",
+        "vers": "upf",
+        "texte": "place"
+      },
+      {
+        "de": "outils",
+        "vers": "partage",
+        "texte": "utilise"
+      },
+      {
+        "de": "upf",
+        "vers": "excl",
+        "texte": "obtient"
+      },
+      {
+        "de": "upf",
+        "vers": "hp",
+        "texte": "mémoire"
+      },
+      {
+        "de": "tm",
+        "vers": "excl",
+        "texte": "aligne"
+      },
+      {
+        "de": "tm",
+        "vers": "nic",
+        "texte": "aligne"
+      }
+    ],
+    "source": {
+      "nom": "Kubernetes : gérer les ressources des conteneurs",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+    }
+  },
+  "statut": "brouillon",
+  "misAJour": "2026-12-16",
+  "historique": [
+    {
+      "date": "2026-12-16",
+      "changement": "Reprise du site principal pour l'instance Briques, rattachée à ses compétences ; texte inchangé.",
+      "par": "Reprise",
+      "lien": null
+    },
+    {
+      "date": "2026-11-21",
+      "changement": "Relecture sourcée : limite mémoire nuancée, conditions des CPU exclusifs, NUMA reformulé, UPF en exemple, avis étiquetés, sources ajoutées, lien drain retiré.",
+      "par": "Relecture sourcée (lots B à D)",
+      "lien": null
+    },
+    {
+      "date": "2026-11-09",
+      "changement": "Première version, brouillon assisté par IA, à relire par l'auteur.",
+      "par": "Brouillon assisté par IA",
+      "lien": null
+    }
+  ],
+  "competences": [
+    "dimensionnement"
+  ],
+  "technos": [
+    "kubernetes"
+  ],
+  "plusLoin": [
+    {
+      "type": "doc",
+      "nom": "Kubernetes : gérer les ressources des conteneurs",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "Kubernetes : politiques de gestion du CPU",
+      "url": "https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "Kubernetes : Topology Manager",
+      "url": "https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Kubernetes"
+    },
+    {
+      "type": "video",
+      "nom": "Learn k6 Series",
+      "url": "https://www.youtube.com/playlist?list=PLJ9A48W0kpRJKmVeurt7ltKfrOdr8ZBdt",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "QAInsights"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "Kubernetes : gérer les ressources des conteneurs",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+    },
+    {
+      "nom": "Kubernetes : politiques de gestion du CPU",
+      "url": "https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/"
+    },
+    {
+      "nom": "Kubernetes : hugepages",
+      "url": "https://kubernetes.io/docs/tasks/manage-hugepages/scheduling-hugepages/"
+    },
+    {
+      "nom": "Kubernetes : Topology Manager",
+      "url": "https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/"
+    }
+  ],
+  "avisAuteur": [
+    "resume",
+    "schema",
+    "resteVrai.0",
+    "resteVrai.1",
+    "resteVrai.2",
+    "reflexe",
+    "exemple"
+  ]
+}

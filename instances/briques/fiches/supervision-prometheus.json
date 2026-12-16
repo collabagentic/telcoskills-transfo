@@ -1,0 +1,253 @@
+{
+  "id": "supervision-prometheus",
+  "genre": "transposition",
+  "categorie": "integrer",
+  "avant": "compteurs et alarmes",
+  "apres": "métriques et alertes sur symptômes",
+  "resume": {
+    "avant": "Des compteurs propriétaires remontés par l'équipementier, des seuils fixes, une alarme par cause possible.",
+    "apres": "Des métriques ouvertes interrogées par Prometheus, des alertes sur ce que voit l'utilisateur, regroupées pour limiter le bruit."
+  },
+  "resteVrai": [
+    "Une alarme doit toujours conduire à une action, sinon elle ne doit pas exister.",
+    "Latence, trafic, erreurs et saturation restent les signaux de base à suivre.",
+    "Un seuil se règle sur le service réel, pas sur une valeur par défaut."
+  ],
+  "change": [
+    "Prometheus évalue les règles à intervalle régulier (1 min par défaut) ; « for » impose que la condition dure avant d'alerter.",
+    "On alerte de préférence sur les symptômes (taux d'erreurs vu par l'utilisateur) plutôt que sur chaque cause possible.",
+    "Alertmanager regroupe les alertes similaires en une notification, selon les labels choisis dans la configuration."
+  ],
+  "reflexe": "Une alarme par cause possible.",
+  "pourquoiNouveau": null,
+  "piege": "Reproduire la logique de l'ancien nœud : beaucoup de règles sur des causes, qui se déclenchent ensemble. Résultat : du bruit, et les vraies alertes se perdent. Partez de ce que l'utilisateur ressent, puis creusez vers les causes.",
+  "exemple": "Pour une SMF, une alerte part si le taux d'échec d'établissement de session PDU dépasse un seuil pendant plusieurs minutes, au lieu d'une alarme par pod redémarré.",
+  "epreuve": {
+    "cas": "Pour une SMF, votre ancienne supervision déclenche beaucoup d'alarmes sur des causes (CPU élevé, pod redémarré). Sur quoi alertez-vous dans Prometheus à la place, et pourquoi ?",
+    "raisonnement": "Sur les symptômes que l'utilisateur subit, par exemple un taux d'échec d'établissement de session PDU au-dessus d'un seuil pendant plusieurs minutes. Le CPU est une cause possible, pas ce que l'utilisateur subit. Des règles sur les causes font du bruit où les vraies alertes se perdent ; les causes servent au diagnostic, une fois l'alerte levée sur le symptôme.",
+    "source": "Google SRE : Monitoring Distributed Systems, symptômes et causes (sre.google/sre-book/monitoring-distributed-systems/)"
+  },
+  "schema": {
+    "legende": "De l'alarme par cause à l'alerte sur symptôme",
+    "avant": [
+      {
+        "texte": "Nœud",
+        "detail": "compteurs propriétaires"
+      },
+      {
+        "texte": "Seuil fixe",
+        "detail": "une alarme par cause"
+      },
+      {
+        "texte": "Console",
+        "detail": "bruit"
+      }
+    ],
+    "apres": [
+      {
+        "texte": "Métriques",
+        "detail": "exposées par les pods"
+      },
+      {
+        "texte": "Prometheus",
+        "detail": "règles d'alerte, clause for"
+      },
+      {
+        "texte": "Alertmanager",
+        "detail": "regroupe par labels"
+      }
+    ]
+  },
+  "diagramme": {
+    "legende": "Supervision : métriques ouvertes, règles sur symptômes, alertes regroupées",
+    "largeur": 898,
+    "hauteur": 156,
+    "zones": [
+      {
+        "id": "cluster",
+        "titre": "Cluster",
+        "x": 20,
+        "y": 22,
+        "w": 452,
+        "h": 110
+      }
+    ],
+    "noeuds": [
+      {
+        "id": "pods",
+        "texte": "Pods",
+        "detail": "métriques en HTTP",
+        "x": 36,
+        "y": 60,
+        "w": 140,
+        "h": 56,
+        "zone": "cluster"
+      },
+      {
+        "id": "prom",
+        "texte": "Prometheus",
+        "detail": "règles d'alerte, clause for",
+        "ton": "chaud",
+        "x": 246,
+        "y": 60,
+        "w": 210,
+        "h": 56,
+        "zone": "cluster"
+      },
+      {
+        "id": "am",
+        "texte": "Alertmanager",
+        "detail": "regroupe et route",
+        "x": 512,
+        "y": 60,
+        "w": 140,
+        "h": 56
+      },
+      {
+        "id": "astreinte",
+        "texte": "Astreinte",
+        "detail": "e-mail, chat, astreinte",
+        "ton": "ok",
+        "x": 708,
+        "y": 60,
+        "w": 170,
+        "h": 56
+      }
+    ],
+    "liens": [
+      {
+        "de": "prom",
+        "vers": "pods",
+        "texte": "scrape"
+      },
+      {
+        "de": "prom",
+        "vers": "am",
+        "texte": "alertes"
+      },
+      {
+        "de": "am",
+        "vers": "astreinte",
+        "texte": "notifie"
+      }
+    ],
+    "source": {
+      "nom": "Prometheus : règles d'alerte",
+      "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+    }
+  },
+  "statut": "brouillon",
+  "misAJour": "2026-12-16",
+  "historique": [
+    {
+      "date": "2026-12-16",
+      "changement": "Reprise du site principal pour l'instance Briques, rattachée à ses compétences ; texte inchangé.",
+      "par": "Reprise",
+      "lien": null
+    },
+    {
+      "date": "2026-11-21",
+      "changement": "Relecture sourcée : signaux de base, évaluation des règles, regroupement et notifications reformulés ; nœud Grafana retiré ; avis d'auteur étiquetés ; sources ajoutées.",
+      "par": "Relecture sourcée (lots B à D)",
+      "lien": null
+    },
+    {
+      "date": "2026-11-09",
+      "changement": "Première version, brouillon assisté par IA, à relire par l'auteur.",
+      "par": "Brouillon assisté par IA",
+      "lien": null
+    }
+  ],
+  "competences": [
+    "metriques"
+  ],
+  "technos": [
+    "prometheus"
+  ],
+  "plusLoin": [
+    {
+      "type": "doc",
+      "nom": "Prometheus : règles d'alerte",
+      "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "Alertmanager : documentation",
+      "url": "https://prometheus.io/docs/alerting/latest/alertmanager/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "video",
+      "nom": "PROMETHEUS / GRAFANA : tutos et formation sur l'observabilité",
+      "url": "https://www.youtube.com/playlist?list=PLn6POgpklwWo3_2pj5Jflqwla62P5OI8n",
+      "langue": "fr",
+      "acces": "gratuit",
+      "auteur": "xavki"
+    },
+    {
+      "type": "video",
+      "nom": "Prometheus Fundamentals",
+      "url": "https://www.youtube.com/playlist?list=PLyBW7UHmEXgylLwxdVbrBQJ-fJ_jMvh8h",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Prometheus Monitoring with Julius | PromLabs"
+    },
+    {
+      "type": "cours",
+      "nom": "Grafana : tutoriels pas à pas (dont « Grafana fundamentals »)",
+      "url": "https://grafana.com/tutorials/",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Grafana Labs"
+    },
+    {
+      "type": "cours",
+      "nom": "Grafana : parcours d'apprentissage guidés (Learning Journeys)",
+      "url": "https://grafana.com/docs/learning-journeys/",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Grafana Labs"
+    },
+    {
+      "type": "cours",
+      "nom": "Google SRE : ressources, livres gratuits et études de cas",
+      "url": "https://sre.google/resources/",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Google"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "Prometheus : règles d'alerte",
+      "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+    },
+    {
+      "nom": "Alertmanager",
+      "url": "https://prometheus.io/docs/alerting/latest/alertmanager/"
+    },
+    {
+      "nom": "Google SRE : superviser les systèmes distribués (symptômes et causes)",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+    },
+    {
+      "nom": "Prometheus : configuration (evaluation_interval)",
+      "url": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+    },
+    {
+      "nom": "Alertmanager : configuration (récepteurs)",
+      "url": "https://prometheus.io/docs/alerting/latest/configuration/"
+    }
+  ],
+  "avisAuteur": [
+    "resume",
+    "schema",
+    "reflexe",
+    "piege",
+    "exemple",
+    "resteVrai.2"
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "id": "lb-services",
+  "genre": "transposition",
+  "categorie": "comprendre",
+  "avant": "load balancer (F5)",
+  "apres": "Service, Ingress et MetalLB",
+  "resume": {
+    "avant": "Un F5 devant les serveurs : virtual servers, pools, persistance, tout configuré sur l'équipement.",
+    "apres": "Un Service répartit le trafic entre pods ; Ingress pour le HTTP ; MetalLB pour exposer des adresses en L4."
+  },
+  "resteVrai": [
+    "Répartir la charge et supprimer les points uniques reste le but.",
+    "Les adresses de service restent à réserver et à documenter.",
+    "Le L4 et le L7 se distinguent toujours."
+  ],
+  "change": [
+    "Un Service est une adresse virtuelle stable devant des pods ; la liste des pods prêts se tient à jour sans pool à maintenir à la main.",
+    "Un Ingress ne gère que HTTP et HTTPS (avec TLS) ; les autres protocoles passent par un Service NodePort ou LoadBalancer.",
+    "MetalLB expose des Services de type LoadBalancer sur du bare metal, notamment en mode BGP.",
+    "L'API Ingress est figée : le projet Kubernetes recommande désormais Gateway API."
+  ],
+  "reflexe": "Le répartiteur de charge est un équipement qu'on configure à la main.",
+  "pourquoiNouveau": null,
+  "piege": "Faire passer le SCTP par un Ingress : il ne gère que HTTP et HTTPS. Le SCTP se déclare comme protocole du port d'un Service (TCP, UDP ou SCTP), exposé par exemple en NodePort ou en LoadBalancer.",
+  "exemple": "On pourrait exposer le port NGAP d'une AMF en SCTP par un Service LoadBalancer dont MetalLB annonce l'adresse en BGP aux routeurs de la RAN.",
+  "epreuve": {
+    "cas": "Une AMF doit exposer le port NGAP en SCTP vers la RAN. Votre réflexe est un répartiteur de charge configuré à la main. Quel type d'objet Kubernetes envisagez-vous, et pourquoi pas un Ingress ?",
+    "raisonnement": "Un Ingress ne gère que HTTP et HTTPS : le SCTP n'en fait pas partie. Le SCTP se déclare comme protocole du port d'un Service, exposé par exemple en LoadBalancer (avec MetalLB sur du bare metal, l'adresse est annoncée en BGP aux routeurs) ou en NodePort. Le Service suit lui-même les pods prêts, sans pool à maintenir à la main.",
+    "source": "Kubernetes : Service et Ingress (kubernetes.io/docs/concepts/services-networking/) ; MetalLB : mode BGP (metallb.io/concepts/bgp/)"
+  },
+  "schema": {
+    "legende": "Répartir le trafic",
+    "avant": [
+      {
+        "texte": "Client"
+      },
+      {
+        "texte": "F5",
+        "detail": "virtual server et pool"
+      },
+      {
+        "texte": "Serveurs",
+        "detail": "pool tenu à la main"
+      }
+    ],
+    "apres": [
+      {
+        "texte": "Client"
+      },
+      {
+        "texte": "Service LoadBalancer",
+        "detail": "MetalLB, BGP"
+      },
+      {
+        "texte": "Pods",
+        "detail": "endpoints suivis seuls"
+      }
+    ]
+  },
+  "diagramme": {
+    "legende": "Deux chemins vers les pods : L4 (SCTP) avec MetalLB, HTTP avec Ingress",
+    "largeur": 886,
+    "hauteur": 302,
+    "zones": [
+      {
+        "id": "cluster",
+        "titre": "Cluster",
+        "x": 424,
+        "y": 32,
+        "w": 442,
+        "h": 250,
+        "ton": "chaud"
+      }
+    ],
+    "noeuds": [
+      {
+        "id": "ran",
+        "texte": "RAN",
+        "detail": "trafic SCTP",
+        "x": 20,
+        "y": 70,
+        "w": 130,
+        "h": 56
+      },
+      {
+        "id": "routeur",
+        "texte": "Routeur",
+        "detail": "reçoit les routes en BGP",
+        "x": 210,
+        "y": 70,
+        "w": 170,
+        "h": 56
+      },
+      {
+        "id": "svclb",
+        "texte": "Service LoadBalancer",
+        "detail": "IP annoncée par MetalLB",
+        "ton": "chaud",
+        "x": 440,
+        "y": 70,
+        "w": 210,
+        "h": 56,
+        "zone": "cluster"
+      },
+      {
+        "id": "amf",
+        "texte": "Pods AMF",
+        "detail": "écoutent en SCTP",
+        "ton": "ok",
+        "x": 710,
+        "y": 70,
+        "w": 140,
+        "h": 56,
+        "zone": "cluster"
+      },
+      {
+        "id": "web",
+        "texte": "Client",
+        "detail": "HTTPS",
+        "x": 20,
+        "y": 210,
+        "w": 130,
+        "h": 56
+      },
+      {
+        "id": "ing",
+        "texte": "Ingress",
+        "detail": "HTTP, HTTPS, TLS",
+        "x": 210,
+        "y": 210,
+        "w": 170,
+        "h": 56
+      },
+      {
+        "id": "svc",
+        "texte": "Service ClusterIP",
+        "detail": "adresse virtuelle",
+        "x": 440,
+        "y": 210,
+        "w": 210,
+        "h": 56,
+        "zone": "cluster"
+      },
+      {
+        "id": "pw",
+        "texte": "Pods web",
+        "detail": "répliqués",
+        "ton": "ok",
+        "x": 710,
+        "y": 210,
+        "w": 140,
+        "h": 56,
+        "zone": "cluster"
+      }
+    ],
+    "liens": [
+      {
+        "de": "ran",
+        "vers": "routeur",
+        "texte": "SCTP"
+      },
+      {
+        "de": "routeur",
+        "vers": "svclb",
+        "texte": "SCTP"
+      },
+      {
+        "de": "svclb",
+        "vers": "amf",
+        "texte": "dirige"
+      },
+      {
+        "de": "web",
+        "vers": "ing",
+        "texte": "HTTPS"
+      },
+      {
+        "de": "ing",
+        "vers": "svc",
+        "texte": "route"
+      },
+      {
+        "de": "svc",
+        "vers": "pw",
+        "texte": "dirige"
+      }
+    ],
+    "source": {
+      "nom": "Kubernetes : Services",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+    }
+  },
+  "statut": "brouillon",
+  "misAJour": "2026-12-16",
+  "historique": [
+    {
+      "date": "2026-12-16",
+      "changement": "Reprise du site principal pour l'instance Briques, rattachée à ses compétences ; texte inchangé.",
+      "par": "Reprise",
+      "lien": null
+    },
+    {
+      "date": "2026-11-20",
+      "changement": "Relecture sourcée : Route et SCTP via LoadBalancer retirés des faits (non sourcés), source VMware illisible retirée, Gateway API mentionnée, liens de diagramme corrigés, avis d'auteur étiquetés.",
+      "par": "Relecture sourcée (lot A2)",
+      "lien": null
+    },
+    {
+      "date": "2026-11-09",
+      "changement": "Première version, brouillon assisté par IA, à relire par l'auteur.",
+      "par": "Brouillon assisté par IA",
+      "lien": null
+    }
+  ],
+  "competences": [
+    "exposition"
+  ],
+  "technos": [
+    "kubernetes",
+    "metallb"
+  ],
+  "plusLoin": [
+    {
+      "type": "doc",
+      "nom": "Kubernetes : Services",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "MetalLB : mode BGP",
+      "url": "https://metallb.io/concepts/bgp/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "video",
+      "nom": "Kubernetes v2 : formation et tutoriels pour débuter",
+      "url": "https://www.youtube.com/playlist?list=PLn6POgpklwWo6wiy2G3SjBubF6zXjksap",
+      "langue": "fr",
+      "acces": "gratuit",
+      "auteur": "xavki"
+    },
+    {
+      "type": "video",
+      "nom": "La meilleure formation kubernetes en français (LMFK)",
+      "url": "https://www.youtube.com/playlist?list=PL1CpaUw4aBIxTPvr5l_pKoHxI0Tz2qoyK",
+      "langue": "fr",
+      "acces": "gratuit",
+      "auteur": "khgcode"
+    },
+    {
+      "type": "cours",
+      "nom": "Killercoda : laboratoires Kubernetes interactifs dans le navigateur",
+      "url": "https://killercoda.com/",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Killercoda"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "Kubernetes : Services",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+    },
+    {
+      "nom": "Kubernetes : Ingress",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+    },
+    {
+      "nom": "MetalLB : mode BGP",
+      "url": "https://metallb.io/concepts/bgp/"
+    }
+  ],
+  "avisAuteur": [
+    "resteVrai",
+    "reflexe",
+    "exemple",
+    "resume",
+    "schema"
+  ]
+}

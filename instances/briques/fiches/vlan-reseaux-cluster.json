@@ -1,0 +1,251 @@
+{
+  "id": "vlan-reseaux-cluster",
+  "genre": "transposition",
+  "categorie": "comprendre",
+  "avant": "découpage en VLAN",
+  "apres": "réseaux du cluster",
+  "resume": {
+    "avant": "Un VLAN par usage, tagué sur le portgroup de chaque VM. L'isolation passe par le découpage en sous-réseaux.",
+    "apres": "Un réseau plat pour les pods, isolé par des règles. Les VLAN reviennent sur les réseaux secondaires (Multus, SR-IOV)."
+  },
+  "resteVrai": [
+    "Séparer signalisation, données et administration reste une exigence d'architecture.",
+    "Le VLAN et la MTU existent toujours, sur les réseaux secondaires (plan data, et selon le cas signalisation).",
+    "Chaque interface demande toujours un plan d'adressage."
+  ],
+  "change": [
+    "Sur le réseau primaire des pods, l'isolation passe par des NetworkPolicy en labels plutôt que par des sous-réseaux.",
+    "Les réseaux additionnels (Multus) portent le plan data ; NMState déclare VLAN et MTU, le SR-IOV Network Operator les VF.",
+    "L'adressage des interfaces secondaires est géré à part de celui des pods."
+  ],
+  "reflexe": "Isoler, c'est mettre dans un autre sous-réseau.",
+  "pourquoiNouveau": null,
+  "piege": "Appliquer le bon réflexe au mauvais plan. Sur le réseau primaire des pods, s'appuyer sur des sous-réseaux est fragile : l'IP d'un pod change. L'erreur inverse : ignorer les réseaux secondaires, là où le VLAN reste légitime.",
+  "exemple": "Dans un cœur 5G déployé en CNF, selon les fonctions, la signalisation passe par un réseau secondaire (Multus en MACVLAN ou SR-IOV) ; d'autres s'appuient sur OVN-Kubernetes. Le trafic d'une UPF passe par exemple par une interface SR-IOV avec son VLAN et sa MTU.",
+  "epreuve": {
+    "cas": "Vous déployez un cœur 5G en CNF. Découper le réseau primaire des pods en sous-réseaux est-il un bon moyen de les isoler ? Où garde-t-on ses VLAN, et à quoi sert Multus ?",
+    "raisonnement": "C'est fragile : l'IP d'un pod est éphémère, on isole plutôt par des règles sur les labels (avis d'auteur, non établi par la source). Le VLAN reste légitime sur les réseaux secondaires : le trafic d'un UPF passe par exemple par une interface SR-IOV avec son VLAN et sa MTU. Multus attache plusieurs interfaces à un pod en appelant plusieurs plugins CNI ; par défaut un pod n'a qu'une interface en plus du loopback.",
+    "source": "Multus CNI : README (github.com/k8snetworkplumbingwg/multus-cni) ; Red Hat, OpenShift 4.20 : telco core reference design"
+  },
+  "schema": {
+    "legende": "Deux plans de réseau dans un cluster",
+    "avant": [
+      {
+        "texte": "VM",
+        "detail": "portgroup tagué VLAN"
+      },
+      {
+        "texte": "Commutateur",
+        "detail": "trunk 802.1Q"
+      },
+      {
+        "texte": "Pare-feu",
+        "detail": "règles entre VLAN"
+      }
+    ],
+    "apres": [
+      {
+        "texte": "Pod",
+        "detail": "IP éphémère, réseau plat"
+      },
+      {
+        "texte": "Réseau primaire",
+        "detail": "OVN-Kubernetes, NetworkPolicy"
+      },
+      {
+        "texte": "Interface secondaire",
+        "detail": "Multus, SR-IOV, VLAN"
+      }
+    ]
+  },
+  "diagramme": {
+    "legende": "Deux plans de réseau pour un même pod : primaire et secondaire",
+    "largeur": 760,
+    "hauteur": 340,
+    "zones": [
+      {
+        "id": "noeud",
+        "titre": "Nœud OpenShift",
+        "x": 20,
+        "y": 20,
+        "w": 470,
+        "h": 300
+      }
+    ],
+    "noeuds": [
+      {
+        "id": "pod",
+        "texte": "Pod CNF",
+        "detail": "eth0 et net1",
+        "x": 40,
+        "y": 130,
+        "w": 150,
+        "h": 70,
+        "zone": "noeud",
+        "ton": "chaud"
+      },
+      {
+        "id": "ovn",
+        "texte": "Réseau primaire",
+        "detail": "OVN-Kubernetes",
+        "x": 270,
+        "y": 50,
+        "w": 200,
+        "h": 60,
+        "zone": "noeud"
+      },
+      {
+        "id": "multus",
+        "texte": "Réseau secondaire",
+        "detail": "Multus + SR-IOV (VF)",
+        "x": 270,
+        "y": 230,
+        "w": 200,
+        "h": 60,
+        "zone": "noeud",
+        "ton": "froid"
+      },
+      {
+        "id": "services",
+        "texte": "Autres pods, Services",
+        "detail": "règles par labels",
+        "x": 560,
+        "y": 50,
+        "w": 180,
+        "h": 60
+      },
+      {
+        "id": "commutateur",
+        "texte": "Commutateur",
+        "detail": "VLAN, MTU, plan data",
+        "x": 560,
+        "y": 230,
+        "w": 180,
+        "h": 60,
+        "ton": "froid"
+      }
+    ],
+    "liens": [
+      {
+        "de": "pod",
+        "vers": "ovn",
+        "texte": "eth0"
+      },
+      {
+        "de": "pod",
+        "vers": "multus",
+        "texte": "net1"
+      },
+      {
+        "de": "ovn",
+        "vers": "services",
+        "texte": "trafic"
+      },
+      {
+        "de": "multus",
+        "vers": "commutateur",
+        "texte": "VLAN"
+      }
+    ],
+    "source": {
+      "nom": "Red Hat, OpenShift 4.20 : telco core reference design",
+      "url": "https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/scalability_and_performance/telco-core-ref-design-specs"
+    }
+  },
+  "statut": "brouillon",
+  "misAJour": "2026-12-16",
+  "historique": [
+    {
+      "date": "2026-12-16",
+      "changement": "Reprise du site principal pour l'instance Briques, rattachée à ses compétences ; texte inchangé.",
+      "par": "Reprise",
+      "lien": null
+    },
+    {
+      "date": "2026-11-20",
+      "changement": "Relecture sourcée : signalisation corrigée d'après Red Hat, NMState et SR-IOV Network Operator distingués, sources illisibles retirées, avis d'auteur étiquetés.",
+      "par": "Relecture sourcée (lot A2)",
+      "lien": null
+    },
+    {
+      "date": "2026-11-08",
+      "changement": "Première version, brouillon assisté par IA, à relire par l'auteur.",
+      "par": "Brouillon assisté par IA",
+      "lien": null
+    }
+  ],
+  "competences": [
+    "reseau-secondaire"
+  ],
+  "technos": [
+    "kubernetes",
+    "ovn-kubernetes",
+    "multus"
+  ],
+  "plusLoin": [
+    {
+      "type": "opensource",
+      "nom": "Multus CNI (dépôt et documentation)",
+      "url": "https://github.com/k8snetworkplumbingwg/multus-cni",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "Red Hat, OpenShift 4.20 : référence de conception telco core",
+      "url": "https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/scalability_and_performance/telco-core-ref-design-specs",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "video",
+      "nom": "Kubernetes Security and Networking",
+      "url": "https://www.youtube.com/playlist?list=PLtO_OYBiEo6klZcU3HVfbrSgolnvnkCCB",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Packet Pushers"
+    },
+    {
+      "type": "video",
+      "nom": "Networking | DPDK / SR-IOV",
+      "url": "https://www.youtube.com/playlist?list=PL-E57_RQ89Wcr8qLKLxPLW6pNVOCzYzFg",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "David Walter"
+    },
+    {
+      "type": "doc",
+      "nom": "Multus CNI : guide de démarrage (interfaces multiples par pod)",
+      "url": "https://github.com/k8snetworkplumbingwg/multus-cni/blob/master/docs/quickstart.md",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Kubernetes Network Plumbing WG"
+    },
+    {
+      "type": "doc",
+      "nom": "SR-IOV Network Device Plugin : documentation du projet",
+      "url": "https://github.com/k8snetworkplumbingwg/sriov-network-device-plugin",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Kubernetes Network Plumbing WG"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "Red Hat, OpenShift 4.20 : telco core reference design",
+      "url": "https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/scalability_and_performance/telco-core-ref-design-specs"
+    },
+    {
+      "nom": "Multus CNI : README",
+      "url": "https://github.com/k8snetworkplumbingwg/multus-cni"
+    }
+  ],
+  "avisAuteur": [
+    "resume",
+    "schema",
+    "reflexe",
+    "resteVrai.2",
+    "change.0",
+    "piege"
+  ]
+}

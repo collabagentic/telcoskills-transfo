@@ -1,0 +1,279 @@
+{
+  "id": "acces-rbac",
+  "genre": "transposition",
+  "categorie": "comprendre",
+  "avant": "gestion des comptes et accès root",
+  "apres": "RBAC et comptes de service",
+  "resume": {
+    "avant": "Des comptes nominatifs, du sudo, un accès root partagé pour les urgences.",
+    "apres": "Des rôles qui listent ce qu'on peut faire, liés à des personnes ou des applications, dans un périmètre."
+  },
+  "resteVrai": [
+    "Le moindre privilège et la séparation des rôles restent la règle.",
+    "Les accès se revoient régulièrement.",
+    "Un accès d'urgence doit rester tracé."
+  ],
+  "change": [
+    "Les permissions RBAC sont purement additives : il n'existe pas de règle de refus ; ce qu'aucune règle n'accorde n'est pas accordé par RBAC.",
+    "Un Role vaut dans un namespace ; un ClusterRole peut valoir pour tout le cluster.",
+    "Un RoleBinding qui référence un ClusterRole n'accorde ses droits que dans son propre namespace."
+  ],
+  "reflexe": "Un accès root partagé règle les urgences.",
+  "pourquoiNouveau": null,
+  "piege": "Lier un ClusterRole avec un ClusterRoleBinding alors qu'on voulait un seul namespace : les droits s'appliquent alors à tout le cluster.",
+  "exemple": "Un exploitant du cœur 5G reçoit un rôle de lecture sur le namespace de l'UPF ; l'outil de supervision a son propre compte de service, limité à la lecture des métriques.",
+  "epreuve": {
+    "cas": "Votre outil de supervision doit lire les métriques du seul namespace de l'UPF. Un collègue propose un ClusterRole lié par un ClusterRoleBinding « pour aller vite ». Que répondez-vous, et que décide RBAC pour une requête qu'aucune règle n'autorise ?",
+    "raisonnement": "Un ClusterRoleBinding applique les droits à tout le cluster, pas à un namespace : pour un seul namespace, on lie le droit à ce namespace (Role et binding), avec un compte de service dédié à l'outil. Pour la seconde question : RBAC ne l'autorise pas. Ses permissions sont purement additives, il n'existe pas de règle de refus ; seul un autre mode d'autorisation configuré pourrait l'accepter.",
+    "source": "Kubernetes : contrôle d'accès RBAC (kubernetes.io/docs/reference/access-authn-authz/rbac/)"
+  },
+  "schema": {
+    "legende": "Qui peut faire quoi, où",
+    "avant": [
+      {
+        "texte": "Compte nominatif"
+      },
+      {
+        "texte": "sudo",
+        "detail": "droits sur la machine"
+      },
+      {
+        "texte": "Root partagé",
+        "detail": "pour les urgences"
+      }
+    ],
+    "apres": [
+      {
+        "texte": "Sujet",
+        "detail": "personne ou compte de service"
+      },
+      {
+        "texte": "RoleBinding",
+        "detail": "lie le sujet au rôle"
+      },
+      {
+        "texte": "Role",
+        "detail": "verbes sur des ressources"
+      }
+    ]
+  },
+  "diagramme": {
+    "legende": "Qui peut faire quoi, et où : sujets, liaisons, rôles, ressources",
+    "largeur": 836,
+    "hauteur": 346,
+    "zones": [
+      {
+        "id": "ns",
+        "titre": "Namespace 5gc",
+        "x": 194,
+        "y": 80,
+        "w": 622,
+        "h": 110,
+        "ton": "chaud"
+      }
+    ],
+    "noeuds": [
+      {
+        "id": "user",
+        "texte": "Utilisateur",
+        "detail": "identité externe",
+        "x": 20,
+        "y": 70,
+        "w": 120,
+        "h": 56
+      },
+      {
+        "id": "sa",
+        "texte": "Compte de service",
+        "detail": "identité d'un pod",
+        "x": 20,
+        "y": 186,
+        "w": 170,
+        "h": 56
+      },
+      {
+        "id": "rb",
+        "texte": "RoleBinding",
+        "detail": "lie sujet et rôle",
+        "x": 210,
+        "y": 118,
+        "w": 140,
+        "h": 56,
+        "zone": "ns"
+      },
+      {
+        "id": "role",
+        "texte": "Role",
+        "detail": "verbes sur ressources",
+        "ton": "chaud",
+        "x": 430,
+        "y": 118,
+        "w": 170,
+        "h": 56,
+        "zone": "ns"
+      },
+      {
+        "id": "res",
+        "texte": "Ressources",
+        "detail": "pods, secrets",
+        "ton": "ok",
+        "x": 680,
+        "y": 118,
+        "w": 120,
+        "h": 56,
+        "zone": "ns"
+      },
+      {
+        "id": "crb",
+        "texte": "ClusterRoleBinding",
+        "detail": "portée : tout le cluster",
+        "ton": "faible",
+        "x": 210,
+        "y": 270,
+        "w": 190,
+        "h": 56
+      },
+      {
+        "id": "cr",
+        "texte": "ClusterRole",
+        "detail": "droits sans namespace",
+        "ton": "faible",
+        "x": 480,
+        "y": 270,
+        "w": 200,
+        "h": 56
+      }
+    ],
+    "liens": [
+      {
+        "de": "user",
+        "vers": "rb",
+        "texte": "visé par"
+      },
+      {
+        "de": "sa",
+        "vers": "rb"
+      },
+      {
+        "de": "rb",
+        "vers": "role",
+        "texte": "référence"
+      },
+      {
+        "de": "role",
+        "vers": "res",
+        "texte": "get, list"
+      },
+      {
+        "de": "sa",
+        "vers": "crb",
+        "texte": "piège : tout le cluster",
+        "style": "pointille"
+      },
+      {
+        "de": "crb",
+        "vers": "cr",
+        "texte": "référence",
+        "style": "pointille"
+      }
+    ],
+    "source": {
+      "nom": "Kubernetes : contrôle d'accès RBAC",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+    }
+  },
+  "statut": "brouillon",
+  "misAJour": "2026-12-16",
+  "historique": [
+    {
+      "date": "2026-12-16",
+      "changement": "Reprise du site principal pour l'instance Briques, rattachée à ses compétences ; texte inchangé.",
+      "par": "Reprise",
+      "lien": null
+    },
+    {
+      "date": "2026-11-20",
+      "changement": "Relecture sourcée : « refusé par défaut » reformulé d'après la page (permissions additives), diagramme corrigé (identité externe, ClusterRole), avis d'auteur étiquetés.",
+      "par": "Relecture sourcée (lot A2)",
+      "lien": null
+    },
+    {
+      "date": "2026-11-08",
+      "changement": "Première version, brouillon assisté par IA, à relire par l'auteur.",
+      "par": "Brouillon assisté par IA",
+      "lien": null
+    }
+  ],
+  "competences": [
+    "identite",
+    "projet"
+  ],
+  "technos": [
+    "kubernetes"
+  ],
+  "plusLoin": [
+    {
+      "type": "doc",
+      "nom": "Kubernetes : contrôle d'accès RBAC",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "Kubernetes : comptes de service",
+      "url": "https://kubernetes.io/docs/concepts/security/service-accounts/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "video",
+      "nom": "Kubernetes Security and Networking",
+      "url": "https://www.youtube.com/playlist?list=PLtO_OYBiEo6klZcU3HVfbrSgolnvnkCCB",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Packet Pushers"
+    },
+    {
+      "type": "cours",
+      "nom": "Killercoda : laboratoires Kubernetes interactifs dans le navigateur",
+      "url": "https://killercoda.com/",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Killercoda"
+    },
+    {
+      "type": "cours",
+      "nom": "Kubernetes Goat : laboratoire de vulnérabilités Kubernetes pour s'entraîner",
+      "url": "https://github.com/madhuakula/kubernetes-goat",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Madhu Akula"
+    },
+    {
+      "type": "cours",
+      "nom": "Parcours d'apprentissage HashiCorp Vault",
+      "url": "https://developer.hashicorp.com/vault/tutorials",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "HashiCorp"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "Kubernetes : contrôle d'accès RBAC",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+    },
+    {
+      "nom": "Kubernetes : comptes de service",
+      "url": "https://kubernetes.io/docs/concepts/security/service-accounts/"
+    }
+  ],
+  "avisAuteur": [
+    "resteVrai",
+    "reflexe",
+    "exemple",
+    "resume",
+    "schema"
+  ]
+}

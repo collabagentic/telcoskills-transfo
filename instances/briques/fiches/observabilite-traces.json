@@ -1,0 +1,269 @@
+{
+  "id": "observabilite-traces",
+  "genre": "nouveaute",
+  "categorie": "integrer",
+  "avant": null,
+  "apres": "Les traces distribuées (OpenTelemetry)",
+  "resume": {
+    "avant": null,
+    "apres": "Une requête traverse plusieurs services : une trace en suit le chemin de bout en bout."
+  },
+  "resteVrai": [
+    "Les journaux et les compteurs restent utiles : la trace s'ajoute, elle ne les remplace pas.",
+    "Reconstituer un déroulé d'appel pour comprendre un incident est déjà votre geste."
+  ],
+  "change": [
+    "Les signaux principaux d'OpenTelemetry sont les traces, les métriques et les journaux.",
+    "Le Collector reçoit, traite et exporte la télémétrie vers les outils d'analyse.",
+    "La trace relie entre elles les étapes d'une même requête."
+  ],
+  "reflexe": null,
+  "pourquoiNouveau": "Quand une session traverse plusieurs fonctions qui s'appellent entre elles, aucun journal pris seul ne montre où le temps est perdu. La trace distribuée suit la requête d'une fonction à l'autre. Dans l'ancien nœud monolithique, on s'appuyait surtout sur des journaux et des compteurs.",
+  "piege": "Tout tracer. La télémétrie a un coût en stockage et en réseau : on échantillonne et on choisit ce qui est instrumenté. Le Collector peut aussi filtrer des données, par exemple sensibles, avant de les envoyer.",
+  "exemple": "Exemple illustratif : une création de session PDU passe par plusieurs fonctions du cœur 5G (AMF, SMF, PCF). Une trace montre le chemin de la requête d'une étape à l'autre, ce qui aide à repérer la lenteur.",
+  "avisAuteur": [
+    "resteVrai.0",
+    "resteVrai.1",
+    "pourquoiNouveau",
+    "piege",
+    "exemple"
+  ],
+  "epreuve": {
+    "cas": "Une création de session PDU passe par plusieurs fonctions du cœur 5G, et elle est lente. Quels signaux collectez-vous avec OpenTelemetry, lequel aide à localiser la lenteur, et quel est le piège ?",
+    "raisonnement": "Les signaux principaux sont les traces (chemin d'une requête), les métriques (mesures) et les journaux (événements). La trace suit la requête d'une fonction à l'autre : c'est elle qui aide à localiser l'étape lente (lecture de l'auteur). Piège (avis de l'auteur) : tout tracer a un coût en stockage et en réseau ; on échantillonne et on choisit ce qui est instrumenté. Le Collector peut aussi filtrer des données avant l'export.",
+    "source": "OpenTelemetry : signaux (opentelemetry.io/docs/concepts/signals/) ; Collector (opentelemetry.io/docs/collector/)"
+  },
+  "schema": {
+    "legende": "Suivre une requête de bout en bout",
+    "avant": null,
+    "apres": [
+      {
+        "texte": "Services",
+        "detail": "instrumentés"
+      },
+      {
+        "texte": "Collector",
+        "detail": "reçoit et traite"
+      },
+      {
+        "texte": "Trace",
+        "detail": "chemin de la requête"
+      }
+    ]
+  },
+  "diagramme": {
+    "legende": "Une requête traverse trois services : le Collector rassemble ce qu'ils émettent",
+    "largeur": 682,
+    "hauteur": 412,
+    "zones": [
+      {
+        "id": "apps",
+        "titre": "Applications instrumentées",
+        "x": 20,
+        "y": 22,
+        "w": 472,
+        "h": 110
+      },
+      {
+        "id": "analyse",
+        "titre": "Outils d'analyse",
+        "x": 440,
+        "y": 138,
+        "w": 222,
+        "h": 254,
+        "ton": "froid"
+      }
+    ],
+    "noeuds": [
+      {
+        "id": "a",
+        "texte": "Service A",
+        "detail": "instrumenté",
+        "x": 36,
+        "y": 60,
+        "w": 100,
+        "h": 56,
+        "zone": "apps"
+      },
+      {
+        "id": "b",
+        "texte": "Service B",
+        "detail": "instrumenté",
+        "x": 206,
+        "y": 60,
+        "w": 100,
+        "h": 56,
+        "zone": "apps"
+      },
+      {
+        "id": "c",
+        "texte": "Service C",
+        "detail": "instrumenté",
+        "x": 376,
+        "y": 60,
+        "w": 100,
+        "h": 56,
+        "zone": "apps"
+      },
+      {
+        "id": "collector",
+        "texte": "Collector",
+        "detail": "reçoit, traite, exporte",
+        "ton": "chaud",
+        "x": 146,
+        "y": 242,
+        "w": 220,
+        "h": 56
+      },
+      {
+        "id": "bt",
+        "texte": "Outil d'analyse 1",
+        "detail": "destination d'export",
+        "x": 456,
+        "y": 176,
+        "w": 190,
+        "h": 56,
+        "zone": "analyse"
+      },
+      {
+        "id": "bm",
+        "texte": "Outil d'analyse 2",
+        "detail": "destination d'export",
+        "x": 456,
+        "y": 248,
+        "w": 190,
+        "h": 56,
+        "zone": "analyse"
+      },
+      {
+        "id": "bl",
+        "texte": "Outil d'analyse 3",
+        "detail": "destination d'export",
+        "x": 456,
+        "y": 320,
+        "w": 190,
+        "h": 56,
+        "zone": "analyse"
+      }
+    ],
+    "liens": [
+      {
+        "de": "a",
+        "vers": "b",
+        "texte": "requête"
+      },
+      {
+        "de": "b",
+        "vers": "c",
+        "texte": "requête"
+      },
+      {
+        "de": "a",
+        "vers": "collector",
+        "texte": "OTLP",
+        "sortie": "b",
+        "entree": "h",
+        "decalageEntree": -70
+      },
+      {
+        "de": "b",
+        "vers": "collector",
+        "sortie": "b",
+        "entree": "h"
+      },
+      {
+        "de": "c",
+        "vers": "collector",
+        "sortie": "b",
+        "entree": "h",
+        "decalageEntree": 70
+      },
+      {
+        "de": "collector",
+        "vers": "bt"
+      },
+      {
+        "de": "collector",
+        "vers": "bm"
+      },
+      {
+        "de": "collector",
+        "vers": "bl"
+      }
+    ],
+    "source": {
+      "nom": "OpenTelemetry : signaux",
+      "url": "https://opentelemetry.io/docs/concepts/signals/"
+    }
+  },
+  "statut": "brouillon",
+  "misAJour": "2026-12-16",
+  "historique": [
+    {
+      "date": "2026-12-16",
+      "changement": "Reprise du site principal pour l'instance Briques, rattachée à ses compétences ; texte inchangé.",
+      "par": "Reprise",
+      "lien": null
+    },
+    {
+      "date": "2026-11-21",
+      "changement": "Relecture sourcée : trois signaux nuancés, HTTP/2 et UPF retirés, durée par étape et Collector qui échantillonne retirés, avis étiquetés, Wireshark retiré de plusLoin.",
+      "par": "Relecture sourcée (lots B à D)",
+      "lien": null
+    },
+    {
+      "date": "2026-11-09",
+      "changement": "Première version, brouillon assisté par IA, à relire par l'auteur.",
+      "par": "Brouillon assisté par IA",
+      "lien": null
+    }
+  ],
+  "competences": [
+    "journaux-traces"
+  ],
+  "technos": [
+    "opentelemetry"
+  ],
+  "plusLoin": [
+    {
+      "type": "doc",
+      "nom": "OpenTelemetry : signaux",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "doc",
+      "nom": "OpenTelemetry : Collector",
+      "url": "https://opentelemetry.io/docs/collector/",
+      "langue": "en",
+      "acces": "gratuit"
+    },
+    {
+      "type": "cours",
+      "nom": "ShareTechnote : références détaillées 4G/5G (procédures, messages)",
+      "url": "https://www.sharetechnote.com/",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "ShareTechnote"
+    },
+    {
+      "type": "video",
+      "nom": "OpenTelemetry Bootcamp Tutorials | Complete Course",
+      "url": "https://www.youtube.com/playlist?list=PLNxnp_rzlqf6z1cC0IkIwp6yjsBboX945",
+      "langue": "en",
+      "acces": "gratuit",
+      "auteur": "Aspecto"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "OpenTelemetry : signaux",
+      "url": "https://opentelemetry.io/docs/concepts/signals/"
+    },
+    {
+      "nom": "OpenTelemetry : Collector",
+      "url": "https://opentelemetry.io/docs/collector/"
+    }
+  ]
+}

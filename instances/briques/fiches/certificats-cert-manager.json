@@ -1,0 +1,63 @@
+{
+  "id": "certificats-cert-manager",
+  "genre": "transposition",
+  "categorie": "pratique",
+  "avant": "renouvellement des certificats à la main",
+  "apres": "certificats émis et renouvelés par cert-manager",
+  "resume": {
+    "avant": "Un tableur des échéances, une demande à l'autorité, un certificat posé à la main sur chaque équipement ; un oubli, et le service tombe.",
+    "apres": "Le certificat est décrit par une ressource Certificate ; cert-manager le demande à l'émetteur, le range dans un Secret et le renouvelle seul."
+  },
+  "resteVrai": [
+    "Une autorité de certification signe, et la confiance en elle se gère.",
+    "La durée de vie d'un certificat reste un choix de sécurité.",
+    "Un certificat expiré coupe le service."
+  ],
+  "change": [
+    "Un Issuer émet dans un seul namespace ; un ClusterIssuer émet pour tous les namespaces.",
+    "Le certificat émis est rangé dans le Secret nommé par secretName, que le pod monte.",
+    "Sans renewBefore, cert-manager renouvelle aux deux tiers de la durée du certificat.",
+    "Vault peut servir d'émetteur à cert-manager, avec un Issuer de type Vault."
+  ],
+  "reflexe": "Je surveille les échéances dans un tableur.",
+  "pourquoiNouveau": null,
+  "piege": "Croire le certificat renouvelé parce que la Certificate existe. Si l'émetteur refuse la demande, la Certificate reste non prête et l'ancien certificat finit par expirer. cmctl status certificate montre la Certificate et ses ressources liées (CertificateRequest, Secret, émetteur) : c'est là qu'on lit le refus.",
+  "exemple": "Le certificat serveur de la NF est décrit par une Certificate de 90 jours, émise par le ClusterIssuer Vault de la plateforme. Sans renewBefore, cert-manager le renouvelle vers le 60e jour et met à jour le Secret que la NF monte.",
+  "epreuve": {
+    "cas": "Une Certificate de durée 2160h (90 jours) n'a pas de renewBefore. Quand cert-manager la renouvellera-t-il ? Et si elle reste non prête à quelques jours de l'échéance, que faites-vous ?",
+    "raisonnement": "Sans renewBefore, le renouvellement est calculé aux deux tiers de la durée : vers le 60e jour. Si la Certificate reste non prête, cmctl status certificate donne l'état de la demande et de l'émetteur, donc la cause du refus. Une fois la cause corrigée, cmctl renew relance l'émission sans attendre.",
+    "source": "cert-manager : Certificate (cert-manager.io/docs/usage/certificate/) ; cert-manager : cmctl (cert-manager.io/docs/reference/cmctl/)"
+  },
+  "schema": {
+    "legende": "Du certificat posé à la main au certificat tenu à jour par le cluster",
+    "avant": [
+      { "texte": "Tableur des échéances" },
+      { "texte": "Demande à l'AC", "detail": "par courriel ou ticket" },
+      { "texte": "Pose à la main", "detail": "sur chaque équipement" }
+    ],
+    "apres": [
+      { "texte": "Certificate", "detail": "durée, secretName" },
+      { "texte": "Issuer", "detail": "Vault ou autre AC" },
+      { "texte": "Secret", "detail": "renouvelé seul, monté par le pod" }
+    ]
+  },
+  "competences": ["certificats"],
+  "technos": [],
+  "plusLoin": [
+    { "type": "doc", "nom": "cert-manager : Certificate", "url": "https://cert-manager.io/docs/usage/certificate/", "langue": "en", "acces": "gratuit" },
+    { "type": "doc", "nom": "cert-manager : émetteur Vault", "url": "https://cert-manager.io/docs/configuration/vault/", "langue": "en", "acces": "gratuit" },
+    { "type": "doc", "nom": "cert-manager : cmctl", "url": "https://cert-manager.io/docs/reference/cmctl/", "langue": "en", "acces": "gratuit" }
+  ],
+  "sources": [
+    { "nom": "cert-manager : Issuer", "url": "https://cert-manager.io/docs/concepts/issuer/" },
+    { "nom": "cert-manager : Certificate", "url": "https://cert-manager.io/docs/usage/certificate/" },
+    { "nom": "cert-manager : émetteur Vault", "url": "https://cert-manager.io/docs/configuration/vault/" },
+    { "nom": "cert-manager : cmctl", "url": "https://cert-manager.io/docs/reference/cmctl/" }
+  ],
+  "avisAuteur": ["resteVrai", "reflexe", "exemple", "resume", "schema"],
+  "statut": "brouillon",
+  "misAJour": "2026-12-16",
+  "historique": [
+    { "date": "2026-12-16", "changement": "Première version pour l'instance Briques, brouillon assisté par IA, à relire par l'auteur.", "par": "Brouillon assisté par IA", "lien": null }
+  ]
+}
