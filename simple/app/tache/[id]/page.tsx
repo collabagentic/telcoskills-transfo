@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const t = vuesTaches(chargerContenu()).find((x) => x.id === id);
   if (!t) return { title: "Tâche" };
-  const description = `Phase ${t.phase.numero} · ${t.phase.titre}. ${t.gestes.length} gestes concrets, chacun avec sa documentation officielle.`;
+  const description = `Phase ${t.phase.numero} · ${t.phase.titre}. ${t.gestes.length} gestes, chacun avec sa documentation officielle.`;
 
   return { title: t.titre, description, openGraph: { title: t.titre, description } };
 }

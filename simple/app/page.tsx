@@ -68,7 +68,7 @@ export default function Accueil() {
           <strong>{taches.length}</strong> tâches
         </p>
         <p>
-          <strong>{nbGestes}</strong> gestes concrets
+          <strong>{nbGestes}</strong> gestes
         </p>
         <p>
           <strong>{nbSources}</strong> pages de documentation citées
