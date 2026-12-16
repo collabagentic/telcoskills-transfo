@@ -2,7 +2,7 @@
   "id": "accueil-nf",
   "titre": "Accueillir une NF sur la plateforme",
   "resume": "De la première demande à l'éditeur à l'image livrée sur le cluster : qui fait quoi, avec quelles briques, à chaque phase.",
-  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Six phases rédigées sur huit.",
+  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Sept phases rédigées sur huit.",
   "source": "Cadrage de l'instance Briques avec l'équipe (2026-12-14) : phases, rôles et difficultés rapportés par l'équipe. Organisation à relire par l'auteur ; les gestes techniques sont sourcés dans chaque tâche.",
   "statut": "brouillon",
   "roles": [
@@ -91,6 +91,19 @@
       ],
       "jalon": { "titre": "NF sécurisée", "criteres": ["Aucune violation ACS ouverte sans exception justifiée", "Chaque certificat de la NF a une Certificate prête"] },
       "risques": ["Image qui exige root ou des capacités non déclarées au cadrage", "Secret mis à jour dans Vault mais pas vu par le pod"]
+    },
+    {
+      "id": "observer",
+      "titre": "Observer et alerter",
+      "objectif": "La NF est mesurée, ses alertes arrivent à la bonne équipe, et on sait enquêter dans ses journaux et ses traces.",
+      "livrables": ["ServiceMonitor et règles d'alerte de la NF", "Tableau de bord Grafana de la NF", "Routes Alertmanager de la NF"],
+      "activites": [
+        { "titre": "Collecter les métriques et écrire les alertes", "roles": ["integrateur", "plateforme"], "competences": ["metriques"] },
+        { "titre": "Router les alertes vers l'équipe", "roles": ["plateforme"], "competences": ["alertes"] },
+        { "titre": "Retrouver la NF dans les journaux et les traces", "roles": ["integrateur", "plateforme"], "competences": ["journaux-traces"] }
+      ],
+      "jalon": { "titre": "NF observée", "criteres": ["Les métriques de la NF sont collectées", "Une alerte de test arrive au bon destinataire"] },
+      "risques": ["NF sans métriques exposées", "Alertes en cascade qui noient la cause"]
     }
   ]
 }

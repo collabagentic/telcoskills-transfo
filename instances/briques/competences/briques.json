@@ -271,5 +271,52 @@
     "origine": [],
     "statut": "brouillon",
     "objectifs": ["Faire tourner la NF sous les contraintes de sécurité d'OpenShift", "Traiter une violation de politique ACS"]
+  },
+  {
+    "id": "metriques",
+    "titre": "Mesurer une NF avec Prometheus et Grafana",
+    "domaine": "observabilite",
+    "niveau": "intermediaire",
+    "prerequis": ["projet"],
+    "resume": "Faire collecter les métriques de la NF (ServiceMonitor), les interroger en PromQL (rate() pour un compteur), écrire des règles d'alerte qui portent sur les symptômes, et les montrer dans un tableau de bord Grafana à variables.",
+    "ressources": [
+      { "type": "doc", "nom": "Prometheus Operator : démarrage", "url": "https://prometheus-operator.dev/docs/developer/getting-started/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Prometheus : règles d'alerte", "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Grafana : variables", "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/variables/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Écrire une requête et une règle d'alerte Prometheus", "Construire un tableau de bord Grafana"]
+  },
+  {
+    "id": "alertes",
+    "titre": "Router les alertes avec Alertmanager",
+    "domaine": "observabilite",
+    "niveau": "intermediaire",
+    "prerequis": ["metriques"],
+    "resume": "Regrouper les alertes, les envoyer au bon destinataire par l'arbre de routage, faire taire les alertes en cascade par des inhibitions et les interventions prévues par des silences ; les suivre dans Karma.",
+    "ressources": [
+      { "type": "doc", "nom": "Alertmanager", "url": "https://prometheus.io/docs/alerting/latest/alertmanager/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Alertmanager : configuration", "url": "https://prometheus.io/docs/alerting/latest/configuration/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Router et faire taire les alertes"]
+  },
+  {
+    "id": "journaux-traces",
+    "titre": "Enquêter avec les journaux et les traces",
+    "domaine": "observabilite",
+    "niveau": "intermediaire",
+    "prerequis": ["diagnostic"],
+    "resume": "Filtrer les journaux dans Kibana (KQL pour filtrer, ES|QL pour agréger) et suivre une requête de bout en bout par son trace ID, du span racine aux étapes, avec TraceQL dans Tempo.",
+    "ressources": [
+      { "type": "doc", "nom": "Kibana : KQL", "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "Grafana Tempo : introduction", "url": "https://grafana.com/docs/tempo/latest/introduction/", "langue": "en", "acces": "gratuit" },
+      { "type": "doc", "nom": "OpenTelemetry : traces", "url": "https://opentelemetry.io/docs/concepts/signals/traces/", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Chercher dans les journaux avec Kibana", "Suivre une requête de bout en bout grâce aux traces"]
   }
 ]

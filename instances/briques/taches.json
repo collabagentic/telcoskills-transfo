@@ -301,6 +301,65 @@
         { "texte": "Une image qui exige un UID précis relève d'anyuid : même chose que restricted, avec n'importe quel UID et GID.", "source": { "nom": "OKD : contraintes de sécurité (SCC)", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html" } },
         { "texte": "Voir sous quelle SCC un pod a été admis : son annotation openshift.io/scc.", "source": { "nom": "OKD : contraintes de sécurité (SCC)", "url": "https://docs.okd.io/latest/authentication/managing-security-context-constraints.html" } }
       ]
+    },
+    {
+      "id": "ecrire-alerte",
+      "phase": "observer",
+      "titre": "Écrire une requête et une règle d'alerte Prometheus",
+      "competences": ["metriques"],
+      "gestes": [
+        { "texte": "Faire collecter les métriques de la NF : un ServiceMonitor sélectionne ses Services par label.", "source": { "nom": "Prometheus Operator : démarrage", "url": "https://prometheus-operator.dev/docs/developer/getting-started/" } },
+        { "texte": "rate() donne le taux moyen par seconde d'un compteur sur une fenêtre, redémarrages compris.", "source": { "nom": "Prometheus : fonctions", "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/" } },
+        { "texte": "Une règle d'alerte : une expression, et for pour attendre avant de déclencher ; entre-temps l'alerte est pending.", "source": { "nom": "Prometheus : règles d'alerte", "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/" } },
+        { "texte": "Alerter sur les symptômes que voient les utilisateurs, pas sur chaque cause possible.", "source": { "nom": "Prometheus : bonnes pratiques d'alerte", "url": "https://prometheus.io/docs/practices/alerting/" } }
+      ]
+    },
+    {
+      "id": "tableau-grafana",
+      "phase": "observer",
+      "titre": "Construire un tableau de bord Grafana",
+      "competences": ["metriques"],
+      "gestes": [
+        { "texte": "Connaître le langage de requête de la source avant de commencer : PromQL pour Prometheus.", "source": { "nom": "Grafana : créer un tableau de bord", "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/" } },
+        { "texte": "Ajouter un panneau par + Add visualization : il part de la source de données par défaut.", "source": { "nom": "Grafana : créer un tableau de bord", "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/" } },
+        { "texte": "Remplacer le namespace ou le pod par une variable : la changer met à jour tout le tableau.", "source": { "nom": "Grafana : variables", "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/variables/" } }
+      ]
+    },
+    {
+      "id": "router-alertes",
+      "phase": "observer",
+      "titre": "Router et faire taire les alertes",
+      "competences": ["alertes"],
+      "gestes": [
+        { "texte": "Alertmanager regroupe les alertes semblables en une seule notification.", "source": { "nom": "Alertmanager", "url": "https://prometheus.io/docs/alerting/latest/alertmanager/" } },
+        { "texte": "L'arbre de routage choisit le destinataire ; group_by, group_wait, repeat_interval s'héritent du nœud parent.", "source": { "nom": "Alertmanager : configuration", "url": "https://prometheus.io/docs/alerting/latest/configuration/" } },
+        { "texte": "Une inhibition fait taire des alertes quand une autre plus large est active, un cluster injoignable par exemple.", "source": { "nom": "Alertmanager", "url": "https://prometheus.io/docs/alerting/latest/alertmanager/" } },
+        { "texte": "Une intervention prévue : poser un silence, pour une durée, sur les alertes qui correspondent à ses critères.", "source": { "nom": "Alertmanager", "url": "https://prometheus.io/docs/alerting/latest/alertmanager/" } },
+        { "texte": "Karma affiche les alertes d'Alertmanager dans un tableau de bord.", "source": { "nom": "Karma", "url": "https://github.com/prymitive/karma" } }
+      ]
+    },
+    {
+      "id": "chercher-journaux",
+      "phase": "observer",
+      "titre": "Chercher dans les journaux avec Kibana",
+      "competences": ["journaux-traces"],
+      "gestes": [
+        { "texte": "Dans Discover, choisir une data view et filtrer en KQL, ou écrire une requête ES|QL.", "source": { "nom": "Kibana : Discover", "url": "https://www.elastic.co/docs/explore-analyze/discover" } },
+        { "texte": "Une condition KQL : un champ, un opérateur, une valeur ; les combiner par AND, OR, NOT.", "source": { "nom": "Kibana : KQL", "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql" } },
+        { "texte": "Plusieurs valeurs d'un champ : http.response.status_code: (400 OR 401 OR 404).", "source": { "nom": "Kibana : KQL", "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql" } },
+        { "texte": "KQL ne fait que filtrer : pour compter, agréger ou trier, passer en ES|QL.", "source": { "nom": "Kibana : KQL", "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql" } }
+      ]
+    },
+    {
+      "id": "suivre-trace",
+      "phase": "observer",
+      "titre": "Suivre une requête de bout en bout grâce aux traces",
+      "competences": ["journaux-traces"],
+      "gestes": [
+        { "texte": "Un trace ID naît au début de la requête et se retrouve sur chaque étape (span) qu'elle traverse.", "source": { "nom": "Grafana Tempo : introduction", "url": "https://grafana.com/docs/tempo/latest/introduction/" } },
+        { "texte": "Le span racine, sans parent_id, couvre l'opération entière : partir de lui.", "source": { "nom": "OpenTelemetry : traces", "url": "https://opentelemetry.io/docs/concepts/signals/traces/" } },
+        { "texte": "Chercher les traces dans Tempo avec TraceQL, dont la syntaxe reprend celle de PromQL.", "source": { "nom": "Grafana Tempo : TraceQL", "url": "https://grafana.com/docs/tempo/latest/traceql/" } }
+      ]
     }
   ]
 }

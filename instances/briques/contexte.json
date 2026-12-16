@@ -4,7 +4,7 @@
     { "texte": "Une NetworkPolicy filtre trois protocoles : TCP, UDP et SCTP.", "source": { "nom": "Kubernetes : NetworkPolicy", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/" } }
   ],
   "limites": [
-    "Six phases sur huit sont rédigées : cadrer, accéder, construire et livrer, installer et déployer, connecter, sécuriser.",
+    "Sept phases sur huit sont rédigées : cadrer, accéder, construire et livrer, installer et déployer, connecter, sécuriser, observer et alerter.",
     "Les gestes citent la documentation publique des produits ; les procédures et adresses internes n'y sont pas encore.",
     "Tout le contenu est en brouillon, à relire par l'équipe."
   ]

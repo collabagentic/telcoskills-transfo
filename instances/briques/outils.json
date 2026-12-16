@@ -8,7 +8,8 @@
     { "id": "livraison", "libelle": "Construction et livraison", "intro": "Construire les images, les contrôler, les ranger et les servir au cluster.", "sous_categories": [{ "id": "ci", "libelle": "Intégration continue" }, { "id": "registres", "libelle": "Registres" }, { "id": "controle", "libelle": "Contrôle des images" }] },
     { "id": "reseau", "libelle": "Réseau", "intro": "Exposer la NF, la brancher sur ses réseaux, lui donner ses adresses.", "sous_categories": [{ "id": "exposition", "libelle": "Exposition" }, { "id": "secondaire", "libelle": "Réseaux secondaires" }, { "id": "maillage", "libelle": "Maillage de services" }] },
     { "id": "stockage", "libelle": "Stockage", "intro": "Les volumes persistants des NF.", "sous_categories": [{ "id": "persistant", "libelle": "Stockage persistant" }] },
-    { "id": "securite", "libelle": "Identité, secrets et certificats", "intro": "Qui se connecte, où vivent les secrets, qui signe les certificats.", "sous_categories": [{ "id": "identite", "libelle": "Identité" }, { "id": "secrets", "libelle": "Secrets" }, { "id": "certificats", "libelle": "Certificats" }] }
+    { "id": "securite", "libelle": "Identité, secrets et certificats", "intro": "Qui se connecte, où vivent les secrets, qui signe les certificats.", "sous_categories": [{ "id": "identite", "libelle": "Identité" }, { "id": "secrets", "libelle": "Secrets" }, { "id": "certificats", "libelle": "Certificats" }] },
+    { "id": "observabilite", "libelle": "Observation et alertes", "intro": "Mesurer la NF, être prévenu à temps, enquêter.", "sous_categories": [{ "id": "metriques", "libelle": "Métriques et tableaux de bord" }, { "id": "alertes", "libelle": "Alertes" }, { "id": "journaux", "libelle": "Journaux et traces" }] }
   ],
   "outils": [
     { "id": "gitlab", "nom": "GitLab CI", "categorie": "livraison", "sousCategorie": "ci", "url": "https://about.gitlab.com/", "roles": ["integrateur"], "competences": ["chaine-ci"] },
@@ -31,6 +32,12 @@
     { "id": "whereabouts", "nom": "Whereabouts", "categorie": "reseau", "sousCategorie": "secondaire", "url": "https://github.com/k8snetworkplumbingwg/whereabouts", "roles": ["plateforme"], "competences": ["reseau-secondaire"] },
     { "id": "cert-manager", "nom": "cert-manager", "categorie": "securite", "sousCategorie": "certificats", "url": "https://cert-manager.io/", "roles": ["securite", "plateforme"], "competences": ["certificats"] },
     { "id": "vault", "nom": "HashiCorp Vault", "categorie": "securite", "sousCategorie": "secrets", "url": "https://developer.hashicorp.com/vault", "roles": ["securite", "integrateur"], "competences": ["certificats", "secrets"] },
-    { "id": "external-secrets", "nom": "External Secrets", "categorie": "securite", "sousCategorie": "secrets", "url": "https://external-secrets.io/", "roles": ["securite", "integrateur"], "competences": ["secrets"] }
+    { "id": "external-secrets", "nom": "External Secrets", "categorie": "securite", "sousCategorie": "secrets", "url": "https://external-secrets.io/", "roles": ["securite", "integrateur"], "competences": ["secrets"] },
+    { "id": "prometheus", "nom": "Prometheus", "categorie": "observabilite", "sousCategorie": "metriques", "url": "https://prometheus.io/", "roles": ["plateforme", "integrateur"], "competences": ["metriques"] },
+    { "id": "grafana", "nom": "Grafana", "categorie": "observabilite", "sousCategorie": "metriques", "url": "https://grafana.com/oss/grafana/", "roles": ["plateforme", "integrateur"], "competences": ["metriques", "journaux-traces"] },
+    { "id": "alertmanager", "nom": "Alertmanager", "categorie": "observabilite", "sousCategorie": "alertes", "url": "https://prometheus.io/docs/alerting/latest/alertmanager/", "roles": ["plateforme"], "competences": ["alertes"] },
+    { "id": "karma", "nom": "Karma", "categorie": "observabilite", "sousCategorie": "alertes", "url": "https://github.com/prymitive/karma", "roles": ["plateforme"], "competences": ["alertes"] },
+    { "id": "kibana", "nom": "Kibana", "categorie": "observabilite", "sousCategorie": "journaux", "url": "https://www.elastic.co/kibana", "roles": ["plateforme", "integrateur"], "competences": ["journaux-traces"] },
+    { "id": "tempo", "nom": "Grafana Tempo", "categorie": "observabilite", "sousCategorie": "journaux", "url": "https://grafana.com/oss/tempo/", "roles": ["plateforme", "integrateur"], "competences": ["journaux-traces"] }
   ]
 }
