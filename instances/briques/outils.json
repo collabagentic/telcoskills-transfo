@@ -9,7 +9,8 @@
     { "id": "reseau", "libelle": "Réseau", "intro": "Exposer la NF, la brancher sur ses réseaux, lui donner ses adresses.", "sous_categories": [{ "id": "exposition", "libelle": "Exposition" }, { "id": "secondaire", "libelle": "Réseaux secondaires" }, { "id": "maillage", "libelle": "Maillage de services" }] },
     { "id": "stockage", "libelle": "Stockage", "intro": "Les volumes persistants des NF.", "sous_categories": [{ "id": "persistant", "libelle": "Stockage persistant" }] },
     { "id": "securite", "libelle": "Identité, secrets et certificats", "intro": "Qui se connecte, où vivent les secrets, qui signe les certificats.", "sous_categories": [{ "id": "identite", "libelle": "Identité" }, { "id": "secrets", "libelle": "Secrets" }, { "id": "certificats", "libelle": "Certificats" }] },
-    { "id": "observabilite", "libelle": "Observation et alertes", "intro": "Mesurer la NF, être prévenu à temps, enquêter.", "sous_categories": [{ "id": "metriques", "libelle": "Métriques et tableaux de bord" }, { "id": "alertes", "libelle": "Alertes" }, { "id": "journaux", "libelle": "Journaux et traces" }] }
+    { "id": "observabilite", "libelle": "Observation et alertes", "intro": "Mesurer la NF, être prévenu à temps, enquêter.", "sous_categories": [{ "id": "metriques", "libelle": "Métriques et tableaux de bord" }, { "id": "alertes", "libelle": "Alertes" }, { "id": "journaux", "libelle": "Journaux et traces" }] },
+    { "id": "materiel", "libelle": "Matériel", "intro": "Les serveurs sous le cluster, joints par leur contrôleur de gestion.", "sous_categories": [{ "id": "gestion", "libelle": "Gestion à distance" }] }
   ],
   "outils": [
     { "id": "gitlab", "nom": "GitLab CI", "categorie": "livraison", "sousCategorie": "ci", "url": "https://about.gitlab.com/", "roles": ["integrateur"], "competences": ["chaine-ci"] },
@@ -38,6 +39,9 @@
     { "id": "alertmanager", "nom": "Alertmanager", "categorie": "observabilite", "sousCategorie": "alertes", "url": "https://prometheus.io/docs/alerting/latest/alertmanager/", "roles": ["plateforme"], "competences": ["alertes"] },
     { "id": "karma", "nom": "Karma", "categorie": "observabilite", "sousCategorie": "alertes", "url": "https://github.com/prymitive/karma", "roles": ["plateforme"], "competences": ["alertes"] },
     { "id": "kibana", "nom": "Kibana", "categorie": "observabilite", "sousCategorie": "journaux", "url": "https://www.elastic.co/kibana", "roles": ["plateforme", "integrateur"], "competences": ["journaux-traces"] },
-    { "id": "tempo", "nom": "Grafana Tempo", "categorie": "observabilite", "sousCategorie": "journaux", "url": "https://grafana.com/oss/tempo/", "roles": ["plateforme", "integrateur"], "competences": ["journaux-traces"] }
+    { "id": "tempo", "nom": "Grafana Tempo", "categorie": "observabilite", "sousCategorie": "journaux", "url": "https://grafana.com/oss/tempo/", "roles": ["plateforme", "integrateur"], "competences": ["journaux-traces"] },
+    { "id": "idrac", "nom": "Dell iDRAC", "categorie": "materiel", "sousCategorie": "gestion", "url": "https://github.com/dell/iDRAC-Redfish-Scripting", "roles": ["plateforme"], "competences": ["materiel"] },
+    { "id": "ipmitool", "nom": "ipmitool", "categorie": "materiel", "sousCategorie": "gestion", "url": "https://github.com/ipmitool/ipmitool", "roles": ["plateforme"], "competences": ["materiel"] },
+    { "id": "redfish", "nom": "Redfish (DMTF)", "categorie": "materiel", "sousCategorie": "gestion", "url": "https://redfish.dmtf.org/", "roles": ["plateforme"], "competences": ["materiel"] }
   ]
 }

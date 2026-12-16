@@ -32,7 +32,8 @@
         { "id": "deployer", "libelle": "Installer et déployer une NF", "raison": "objectif : déployer", "effets": { "cible": ["helm", "gitops", "diagnostic"] } },
         { "id": "connecter", "libelle": "Connecter une NF", "raison": "objectif : connecter", "effets": { "cible": ["reseau-secondaire", "exposition", "maillage"] } },
         { "id": "observer", "libelle": "Observer une NF et ses alertes", "raison": "objectif : observer", "effets": { "cible": ["metriques", "alertes", "journaux-traces"] } },
-        { "id": "parc","libelle": "Gérer un parc de clusters", "raison": "objectif : parc de clusters", "effets": { "cible": ["multicluster"] } },
+        { "id": "materiel", "libelle": "Intervenir sur les serveurs", "raison": "objectif : matériel", "effets": { "cible": ["materiel"] } },
+        { "id": "parc", "libelle": "Gérer un parc de clusters", "raison": "objectif : parc de clusters", "effets": { "cible": ["multicluster"] } },
         { "id": "securiser", "libelle": "Sécuriser une NF", "raison": "objectif : sécuriser", "effets": { "cible": ["secrets", "certificats", "securite-cluster"] } }
       ]
     },

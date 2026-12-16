@@ -2,7 +2,7 @@
   "id": "accueil-nf",
   "titre": "Accueillir une NF sur la plateforme",
   "resume": "De la première demande à l'éditeur à l'image livrée sur le cluster : qui fait quoi, avec quelles briques, à chaque phase.",
-  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Sept phases rédigées sur huit.",
+  "contexte": "Une NF arrive d'un éditeur. Les exigences sont souvent incomplètes, le dimensionnement et les flux se règlent à coups d'allers-retours. Ce projet range le travail en phases, chacune avec ses livrables et son jalon. Les huit phases sont rédigées.",
   "source": "Cadrage de l'instance Briques avec l'équipe (2026-12-14) : phases, rôles et difficultés rapportés par l'équipe. Organisation à relire par l'auteur ; les gestes techniques sont sourcés dans chaque tâche.",
   "statut": "brouillon",
   "roles": [
@@ -104,6 +104,18 @@
       ],
       "jalon": { "titre": "NF observée", "criteres": ["Les métriques de la NF sont collectées", "Une alerte de test arrive au bon destinataire"] },
       "risques": ["NF sans métriques exposées", "Alertes en cascade qui noient la cause"]
+    },
+    {
+      "id": "materiel",
+      "titre": "Opérer le matériel",
+      "objectif": "Une panne de serveur se diagnostique à distance, sans couper la NF plus que nécessaire.",
+      "livrables": ["Procédure d'intervention sur un nœud", "Accès aux contrôleurs de gestion des serveurs"],
+      "activites": [
+        { "titre": "Vider le nœud avant l'intervention", "roles": ["plateforme"], "competences": ["materiel"] },
+        { "titre": "Lire capteurs et journaux du serveur", "roles": ["plateforme"], "competences": ["materiel"] }
+      ],
+      "jalon": { "titre": "Intervention maîtrisée", "criteres": ["Le nœud a été vidé puis rendu au cluster", "La cause matérielle est lue dans le journal du contrôleur"] },
+      "risques": ["Nœud arrêté sans avoir été vidé", "Accès au contrôleur de gestion non ouvert le jour de la panne"]
     }
   ]
 }

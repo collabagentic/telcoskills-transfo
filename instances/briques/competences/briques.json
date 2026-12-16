@@ -318,5 +318,21 @@
     "origine": [],
     "statut": "brouillon",
     "objectifs": ["Chercher dans les journaux avec Kibana", "Suivre une requête de bout en bout grâce aux traces"]
+  },
+  {
+    "id": "materiel",
+    "titre": "Opérer les serveurs à distance",
+    "domaine": "materiel",
+    "niveau": "intermediaire",
+    "prerequis": ["diagnostic"],
+    "resume": "Vider le nœud avant d'intervenir, puis interroger le contrôleur de gestion du serveur (l'iDRAC chez Dell) : capteurs et journal des événements par ipmitool, inventaire et alimentation par l'API Redfish ; côté cluster, l'inventaire du BareMetalHost.",
+    "ressources": [
+      { "type": "doc", "nom": "Kubernetes : vider un nœud", "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/", "langue": "en", "acces": "gratuit" },
+      { "type": "opensource", "nom": "Dell : scripts Redfish pour l'iDRAC", "url": "https://github.com/dell/iDRAC-Redfish-Scripting", "langue": "en", "acces": "gratuit" },
+      { "type": "opensource", "nom": "ipmitool", "url": "https://github.com/ipmitool/ipmitool", "langue": "en", "acces": "gratuit" }
+    ],
+    "origine": [],
+    "statut": "brouillon",
+    "objectifs": ["Diagnostiquer un serveur à distance par son iDRAC"]
   }
 ]

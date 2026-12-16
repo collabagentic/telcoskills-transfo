@@ -6,5 +6,6 @@
   { "id": "securite", "nom": "Identité, secrets et certificats" },
   { "id": "livraison", "nom": "Construction et livraison" },
   { "id": "deploiement", "nom": "Installation et déploiement" },
-  { "id": "observabilite", "nom": "Observation et alertes" }
+  { "id": "observabilite", "nom": "Observation et alertes" },
+  { "id": "materiel", "nom": "Matériel" }
 ]

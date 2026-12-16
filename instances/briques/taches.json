@@ -360,6 +360,19 @@
         { "texte": "Le span racine, sans parent_id, couvre l'opération entière : partir de lui.", "source": { "nom": "OpenTelemetry : traces", "url": "https://opentelemetry.io/docs/concepts/signals/traces/" } },
         { "texte": "Chercher les traces dans Tempo avec TraceQL, dont la syntaxe reprend celle de PromQL.", "source": { "nom": "Grafana Tempo : TraceQL", "url": "https://grafana.com/docs/tempo/latest/traceql/" } }
       ]
+    },
+    {
+      "id": "diagnostiquer-serveur",
+      "phase": "materiel",
+      "titre": "Diagnostiquer un serveur à distance par son iDRAC",
+      "competences": ["materiel"],
+      "gestes": [
+        { "texte": "Avant d'intervenir sur un nœud : le vider avec drain, qui évince ses pods proprement ; uncordon une fois fini.", "source": { "nom": "Kubernetes : vider un nœud", "url": "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/" } },
+        { "texte": "Lire les capteurs et le journal des événements système (SEL) du contrôleur de gestion : ipmitool sait le faire.", "source": { "nom": "ipmitool", "url": "https://github.com/ipmitool/ipmitool" } },
+        { "texte": "L'iDRAC répond aussi à l'API REST Redfish : Dell publie des scripts Python et PowerShell pour s'en servir.", "source": { "nom": "Dell : scripts Redfish pour l'iDRAC", "url": "https://github.com/dell/iDRAC-Redfish-Scripting" } },
+        { "texte": "Par Redfish : l'inventaire, les capteurs (ventilateurs…), l'allumage, l'arrêt et le redémarrage du serveur.", "source": { "nom": "DMTF : redfishtool", "url": "https://github.com/DMTF/Redfishtool" } },
+        { "texte": "Serveur installé par Metal3 : c'est un BareMetalHost, qui porte l'inventaire du matériel (CPU, mémoire, disques, cartes).", "source": { "nom": "Metal3 : Bare Metal Operator", "url": "https://book.metal3.io/bmo/introduction.html" } }
+      ]
     }
   ]
 }
