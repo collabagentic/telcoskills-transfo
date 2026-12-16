@@ -5,13 +5,13 @@
   "description": "Pour l'équipe qui accueille les NF sur la plateforme : ce qu'il faut savoir faire avec chaque brique, dans quel ordre, avec sa documentation.",
   "accueil": {
     "titre": ["Faire arriver une NF sur la plateforme, ", "sans allers-retours."],
-    "chapo": "Cochez ce que vous avez à faire : cadrer, accéder, livrer, déployer. Vous obtenez les gestes concrets avec les briques en place (OpenShift, Vault, Quay, ACM, Argo CD…), chacun avec sa documentation.",
+    "chapo": "Cochez ce que vous avez à faire : cadrer, accéder, livrer, déployer. Vous obtenez les gestes à faire sur les briques en place (OpenShift, Vault, Quay, ACM, Argo CD…), chacun avec sa documentation.",
     "portes": {
       "projet": "Du cadrage à la livraison : les rôles, les livrables et les jalons de chaque phase.",
       "outils": "Les briques de la plateforme, rangées par fonction, avec les compétences qu'elles demandent.",
       "competences": "Entrez par un domaine et suivez les prérequis, du SSO aux réseaux secondaires."
     }
   },
-  "paysage": "Voici les briques de la plateforme. Celles qui restent allumées servent à votre parcours.",
+  "paysage": "Les briques de la plateforme : celles qui restent allumées servent à votre parcours.",
   "theme": "orange"
 }

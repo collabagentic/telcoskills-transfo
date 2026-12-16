@@ -5,7 +5,7 @@
   "avant": "renouvellement des certificats à la main",
   "apres": "certificats émis et renouvelés par cert-manager",
   "resume": {
-    "avant": "Un tableur des échéances, une demande à l'autorité, un certificat posé à la main sur chaque équipement ; un oubli, et le service tombe.",
+    "avant": "Un tableur des échéances, une demande à l'autorité, puis le certificat posé à la main sur chaque équipement. Une échéance oubliée coupe le service.",
     "apres": "Le certificat est décrit par une ressource Certificate ; cert-manager le demande à l'émetteur, le range dans un Secret et le renouvelle seul."
   },
   "resteVrai": [

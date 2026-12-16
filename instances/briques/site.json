@@ -1,12 +1,12 @@
 {
   "marque": ["TelcoSkills ", "Briques"],
   "titre": "TelcoSkills Briques · Les bons gestes avec les briques de la plateforme",
-  "description": "Cochez ce que vous avez à faire avec les briques de la plateforme : les gestes concrets, chacun avec sa documentation officielle.",
+  "description": "Cochez ce que vous avez à faire avec les briques de la plateforme : vous obtenez les gestes, chacun avec sa documentation officielle.",
   "chemin": "NF journey",
   "hero": {
     "surtitre": "Pour l'équipe qui accueille les NF sur la plateforme",
     "titre": ["Faire arriver une NF sur la plateforme, ", "sans allers-retours", "."],
-    "chapo": "Cochez ce que vous avez à faire. Pour chaque tâche : 3 à 5 gestes concrets avec les briques en place (OpenShift, Vault, cert-manager, ODF…), chacun avec le lien vers sa documentation officielle."
+    "chapo": "Cochez ce que vous avez à faire. Chaque tâche vient avec 3 à 5 gestes sur les briques en place (OpenShift, Vault, cert-manager, ODF…), chacun avec le lien vers sa documentation officielle."
   },
   "exemple": "matrice-flux",
   "pourQui": {
@@ -31,7 +31,7 @@
     { "q": "Où sont les adresses de nos outils ?", "r": "Dans le portail interne. Ce site ne contient volontairement aucune adresse, aucun nom de serveur ni de zone." },
     { "q": "Le contenu est-il validé ?", "r": "Non, il est en relecture par l'équipe. Une erreur ? Le lien « Signaler une erreur » de chaque tâche ouvre un ticket." }
   ],
-  "final": { "titre": "Une NF arrive bientôt ?", "texte": "Cochez ce qu'il reste à cadrer. Les gestes suivent." },
+  "final": { "titre": "Une NF arrive bientôt ?", "texte": "Cochez ce qu'il reste à cadrer : chaque tâche cochée vient avec ses gestes." },
   "siteComplet": null,
   "depot": "https://github.com/collabagentic/telcoskills-transfo",
   "theme": "orange"
